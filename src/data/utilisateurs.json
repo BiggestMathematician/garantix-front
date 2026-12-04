@@ -1,0 +1,45 @@
+[
+  {
+    "email": "camille@garantix.demo",
+    "motDePasse": "garantix",
+    "achats": [
+      "casque-sony-wh-1000xm5",
+      "iphone-15",
+      "pixel-9",
+      "aspirateur-dyson-v15",
+      "macbook-air-13",
+      "ipad-air-11",
+      "refrigerateur-liebherr",
+      "expresso-delonghi-magnifica",
+      "lave-linge-bosch-serie-6",
+      "velo-cargo-tern-gsd",
+      "trottinette-xiaomi-4-pro",
+      "televiseur-lg-oled-c3",
+      "enceinte-sonos-era-100",
+      "imprimante-epson-ecotank",
+      "canape-soderhamn",
+      "perceuse-bosch-gsr-18v"
+    ]
+  },
+  {
+    "email": "yanis@garantix.demo",
+    "motDePasse": "garantix",
+    "achats": [
+      "pixel-9",
+      "macbook-air-13",
+      "velo-cargo-tern-gsd",
+      "trottinette-xiaomi-4-pro",
+      "perceuse-bosch-gsr-18v"
+    ]
+  },
+  {
+    "email": "lea@garantix.demo",
+    "motDePasse": "garantix",
+    "achats": [
+      "refrigerateur-liebherr",
+      "lave-linge-bosch-serie-6",
+      "expresso-delonghi-magnifica",
+      "canape-soderhamn"
+    ]
+  }
+]
