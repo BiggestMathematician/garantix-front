@@ -1,17 +1,17 @@
 # Design system — Garantix
 
-Direction retenue le 4 décembre 2026 : **la Ligne de couverture** (choix fait dans l'atelier `docs/design/atelier.html`, parmi trois directions).
+Direction retenue le 4 décembre 2026, après essai : **le Registre**. La palette et les polices viennent de la direction « Ligne de couverture » de l'atelier (`docs/design/atelier.html`) ; la frise a été retirée car elle surchargeait la lecture. La Rosette de Garantix revient comme signature de la page détail.
 
 ## L'idée
-Une garantie est une durée : on la dessine comme telle. Chaque achat est une barre, du jour d'achat à l'échéance. Une aiguille « aujourd'hui » traverse tout le coffre : ce qu'elle touche est couvert, ce qui est à sa gauche est fini. On répond à la question de l'app (« qu'est-ce qui est encore couvert ? ») d'un seul regard, avant de lire.
+Le coffre se lit comme un registre : une ligne par achat, son nom à gauche, sa garantie résumée en une phrase à droite (« Expire bientôt, jusqu'au 9 déc. 2026, plus que 5 jours »). Toute la ligne s'ouvre d'un clic. Le détail montre la Rosette guilloché : ses anneaux s'éteignent à mesure que la garantie se consomme.
 
-La palette vient du cyanotype, un tirage photographique dont l'image dépend d'un temps d'exposition : le temps rendu visible. Bleu de Prusse sur papier en clair ; papier sur bleu de Prusse en sombre.
+La palette vient du cyanotype, un tirage photographique dont l'image dépend d'un temps d'exposition. Bleu de Prusse sur papier en clair ; papier sur bleu de Prusse en sombre.
 
 ## Principes
-1. **Le temps est l'axe.** Une position horizontale est toujours une date. Rien d'autre ne se place sur cet axe.
-2. **Toujours écrit, jamais seulement dessiné.** Chaque barre a son équivalent texte : statut, échéance, jours restants. La frise est un élément de liste, jamais un `canvas`.
-3. **Trois statuts, trois formes.** Couvert : barre pleine. Expire bientôt : barre pleine ocre. Expiré : barre hachurée. La couleur n'est jamais seule.
-4. **Une seule audace.** L'aiguille, en couleur d'accent, est le seul élément vif de la page. Le reste est calme.
+1. **Sobre d'abord.** Un nom, une phrase, une flèche. Aucun trait, aucune graduation qui ne porte pas d'information.
+2. **Toujours écrit.** Le statut est une phrase complète ; la pastille et la Rosette ne font que l'appuyer.
+3. **Trois statuts, trois formes.** Couvert : pastille pleine verte. Expire bientôt : pastille pleine ocre. Expiré : pastille hachurée rouge. La couleur n'est jamais seule.
+4. **Une seule audace.** La Rosette, sur la page détail. La liste reste calme.
 
 ## Tokens (`src/styles/tokens.css`)
 Deux niveaux : les **primitives** (valeurs brutes nommées par teinte, utilisées uniquement dans `tokens.css`) et les **sémantiques** (nommées par rôle, les seules autorisées dans les composants). Le mode sombre ne redéfinit que les sémantiques. Stylelint refuse toute valeur en dur dans `src/components/` et `src/pages/`.
@@ -23,8 +23,8 @@ Deux niveaux : les **primitives** (valeurs brutes nommées par teinte, utilisée
 | `--color-raised` | `#ffffff` | `#133258` | Panneaux, champs |
 | `--color-text` | `#0e1f3a` | `#eef4ff` | Texte principal |
 | `--color-muted` | `#4a5b78` | `#a9bedf` | Texte secondaire, bordures de champ |
-| `--color-decor` | `#b9c8de` | `#2e5583` | Graduations de la frise, jamais du texte |
-| `--color-accent` | `#1f4fa3` | `#9fd0ff` | Aiguille, liens, actions, focus |
+| `--color-decor` | `#b9c8de` | `#2e5583` | Anneaux éteints de la Rosette, jamais du texte |
+| `--color-accent` | `#1f4fa3` | `#9fd0ff` | Liens, flèches, actions, focus |
 | `--color-on-accent` | `#ffffff` | `#0d2747` | Texte sur fond d'accent |
 | `--color-danger` | `#b4232f` | `#ff9b9b` | Statut Expiré |
 | `--color-warning` | `#8a5d00` | `#ffd27a` | Statut Expire bientôt |
@@ -68,25 +68,26 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--focus-ring` · `--focus-offset` | `2px solid var(--color-accent)` · `3px` |
 | `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
-| `--bar-height` · `--needle-width` | `1rem` · `2px` |
-| `--frise-label-width` | `clamp(11rem, 22cqi, 16rem)` : colonne des libellés, relative au conteneur |
+| `--rosette-size` | `18rem` |
+| `--rosette-stroke` · `--rosette-stroke-lit` · `--rosette-stroke-progress` | `0.6` · `0.9` · `2` (unités du viewBox SVG) |
+| `--text-numeral` | `clamp(3.5rem, …, 5.5rem)` : jours restants sur le détail |
+| `--duration-slow` | `1200ms` : remplissage de l'anneau de la Rosette |
 | `--hatch` | hachures à 45° dans la couleur du texte courant (`currentcolor`) de l'élément |
 
 ### Thèmes
 Clair par défaut, sombre si le système le demande. L'attribut `data-theme="clair"` ou `"sombre"` sur `<html>` force un thème (bonus, lot 9).
 
 ### Mise en page
-Mobile d'abord. La frise passe de deux colonnes (libellé | piste) à une seule sous `35rem` de conteneur, avec des container queries : le composant s'adapte à sa place, pas à l'écran.
+Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous le nom quand la place manque (`flex-wrap`), sans media query. Le détail passe en deux colonnes (Rosette | fiche) à partir de `48rem`, seule rupture nommée.
 
 ## Composants
 | Composant | Rôle | Lot |
 |---|---|---|
-| `Button` | Action. Variantes `primary` et `ghost`. Rendu en `<a>` si `href` | 0 |
-| `StatusBadge` | Statut de garantie : pastille en forme de barre (pleine ou hachurée) + libellé | 0 |
-| `CoverageAxis` | Axe des années, partagé par toutes les lignes | 1 |
-| `CoverageRow` | Une ligne de la frise : produit, barre, aiguille, statut écrit | 1 |
-| `EmptyState` | Liste vide ou sans résultat, avec une action | 1 |
-| `CoverageDetail` | Frise d'un achat mois par mois (page détail) | 2 |
+| `Button` | Action. Variantes `primary` et `ghost` | 0 |
+| `StatusBadge` | Statut de garantie : pastille (pleine ou hachurée) + libellé + précision | 0 |
+| `PurchaseRow` | Une ligne du coffre, cliquable sur toute sa surface (lien étiré) | 1 |
+| `EmptyState` | Liste vide, sans résultat ou introuvable, avec une action | 1 |
+| `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
 | `FollowToggle` | « Épingler », `aria-pressed` | 5 |
 | `Field` | Libellé, champ, aide et erreur liés | 4 |
 | `FilterBar` | Recherche, catégorie, statut, compteur `aria-live` | 6 |
