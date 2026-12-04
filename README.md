@@ -10,7 +10,7 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | Exigence | Où |
 |---|---|
 | EX-01 Voir la liste | Page d'accueil : une ligne cliquable par achat, triée par urgence |
-| EX-02 Filtrer | Lot 6 |
+| EX-02 Filtrer | Recherche (produit, marque, vendeur), catégorie et statut combinables ; « 3 achats sur 16 » annoncé aux lecteurs d'écran ; filtres gardés dans l'adresse |
 | EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
 | EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, leur nombre est dans le résumé du coffre |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
