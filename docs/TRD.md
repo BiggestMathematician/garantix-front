@@ -63,6 +63,9 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 **Problème** : le compteur de l'en-tête, les lignes du coffre et la page détail affichent les épingles (EX-04) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
 **Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par le hook `useEpingles`, qui appelle `useSyncExternalStore`, l'API prévue pour les stores externes.
 
+## Filtres dans l'adresse
+`?q=` (recherche), `?categorie=`, `?statut=` : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
+
 ## Clés localStorage
 | Clé | Contenu |
 |---|---|
