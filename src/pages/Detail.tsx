@@ -27,7 +27,7 @@ export function Detail({ repository, aujourdhui }: DetailProps) {
   return (
     <article className={styles.page}>
       <title>{`${achat.produit}, ${achat.marque} — Garantix`}</title>
-      <meta name="description" content={`${achat.description} Garantie ${resumeGarantie(etat)}.`} />
+      <meta name="description" content={`${achat.produit}, ${achat.marque} : garantie ${resumeGarantie(etat)}. ${achat.description}`.trim()} />
 
       <header className={styles.head}>
         <Link to="/" className={styles.back}>
