@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router'
+import { categoriesDistinctes } from '../domain/categories'
 import { versSaisie } from '../domain/saisie'
 import type { AchatRepositoryModifiable } from '../services/AchatRepository'
 import styles from './Formulaire.module.css'
@@ -29,6 +30,7 @@ export function Modifier({ repository, aujourdhui }: ModifierProps) {
       <PurchaseForm
         initiale={versSaisie(achat)}
         aujourdhui={aujourdhui}
+        categories={categoriesDistinctes(repository.lister())}
         libelleEnvoi="Enregistrer les modifications"
         annulerVers={retour}
         onValide={(donnees) => {

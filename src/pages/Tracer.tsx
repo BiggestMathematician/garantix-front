@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import { categoriesDistinctes } from '../domain/categories'
 import { SAISIE_VIDE } from '../domain/saisie'
 import type { AchatRepositoryModifiable } from '../services/AchatRepository'
 import styles from './Formulaire.module.css'
@@ -23,6 +24,7 @@ export function Tracer({ repository, aujourdhui }: TracerProps) {
       <PurchaseForm
         initiale={SAISIE_VIDE}
         aujourdhui={aujourdhui}
+        categories={categoriesDistinctes(repository.lister())}
         libelleEnvoi="Tracer la garantie"
         annulerVers="/"
         onValide={(donnees) => {

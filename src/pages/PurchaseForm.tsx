@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import { Button } from '../components/Button/Button'
 import { classesBouton } from '../components/Button/classes'
 import { Field } from '../components/Field/Field'
-import { CATEGORIES, LIBELLES_CATEGORIE } from '../domain/achat'
 import { versIso } from '../domain/garantie'
 import { CHAMPS, validerSaisie, type DonneesAchat, type Erreurs, type SaisieAchat } from '../domain/saisie'
 import styles from './PurchaseForm.module.css'
@@ -13,11 +12,13 @@ type PurchaseFormProps = {
   aujourdhui: Date
   libelleEnvoi: string
   annulerVers: string
+  /** Catégories déjà présentes, proposées en suggestions : la saisie reste libre. */
+  categories: string[]
   onValide: (donnees: DonneesAchat) => void
 }
 
 /** Formulaire partagé par « Tracer une garantie » (EX-05) et « Modifier » (EX-08). */
-export function PurchaseForm({ initiale, aujourdhui, libelleEnvoi, annulerVers, onValide }: PurchaseFormProps) {
+export function PurchaseForm({ initiale, aujourdhui, libelleEnvoi, annulerVers, categories, onValide }: PurchaseFormProps) {
   const formulaire = useRef<HTMLFormElement>(null)
   const [erreurs, setErreurs] = useState<Erreurs>({})
   const [tentative, setTentative] = useState(0)
@@ -50,18 +51,16 @@ export function PurchaseForm({ initiale, aujourdhui, libelleEnvoi, annulerVers, 
         <Field id="marque" label="Marque" obligatoire erreur={erreurs.marque}>
           {(c) => <input {...c} name="marque" defaultValue={initiale.marque} autoComplete="off" />}
         </Field>
-        <Field id="categorie" label="Catégorie" obligatoire erreur={erreurs.categorie}>
+        <Field id="categorie" label="Catégorie" obligatoire aide="Par exemple Électroménager, Jardin, Musique." erreur={erreurs.categorie}>
           {(c) => (
-            <select {...c} name="categorie" defaultValue={initiale.categorie}>
-              <option value="" disabled>
-                Choisir une catégorie
-              </option>
-              {CATEGORIES.map((categorie) => (
-                <option key={categorie} value={categorie}>
-                  {LIBELLES_CATEGORIE[categorie]}
-                </option>
-              ))}
-            </select>
+            <>
+              <input {...c} name="categorie" list="categories-connues" defaultValue={initiale.categorie} autoComplete="off" />
+              <datalist id="categories-connues">
+                {categories.map((categorie) => (
+                  <option key={categorie} value={categorie} />
+                ))}
+              </datalist>
+            </>
           )}
         </Field>
         <Field id="dateAchat" label="Date d’achat" obligatoire erreur={erreurs.dateAchat}>
@@ -84,6 +83,9 @@ export function PurchaseForm({ initiale, aujourdhui, libelleEnvoi, annulerVers, 
           </Field>
         </div>
       </div>
+      <p className={styles.legende}>
+        <span className={styles.asterisque}>*</span> Champ obligatoire
+      </p>
       <div className={styles.actions}>
         <Button type="submit">{libelleEnvoi}</Button>
         <Link to={annulerVers} className={classesBouton('ghost')}>
