@@ -12,7 +12,7 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-01 Voir la liste | Page d'accueil : une ligne cliquable par achat, triée par urgence |
 | EX-02 Filtrer | Lot 6 |
 | EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
-| EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, compteur dans l'en-tête |
+| EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, leur nombre est dans le résumé du coffre |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
@@ -58,6 +58,9 @@ Direction « le Registre » : palette et polices de la direction « Ligne de cou
 
 ## Code réutilisé
 De mon projet Garantix : la règle de calcul de l'échéance et du statut (`src/domain/garantie.ts`, réécrite en français avec ses tests), le seuil de 30 jours et la géométrie guilloché de la Rosette (`src/components/Rosette/geometrie.ts`).
+
+## Crédits
+Icônes de statut : tracés de [Lucide](https://lucide.dev) (licence ISC), intégrés en SVG dans `StatusBadge` sans dépendance.
 
 ## Documentation
 [`AGENTS.md`](AGENTS.md) · [`docs/PRD.md`](docs/PRD.md) · [`docs/TRD.md`](docs/TRD.md) · [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) · [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) · [`docs/AUDITS.md`](docs/AUDITS.md) · skill [`composant-ds`](.claude/skills/composant-ds/SKILL.md)
