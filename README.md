@@ -13,12 +13,12 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-02 Filtrer | Lot 6 |
 | EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
 | EX-04 Garder ses favoris | Lot 5 (« Épingler ») |
-| EX-05 Proposer un élément | Lot 4 (« Tracer une garantie ») |
+| EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
-| EX-08 Modifier un achat | Lot 4 (« Modifier » sur le détail) |
+| EX-08 Modifier un achat | « Modifier » sur le détail, même formulaire prérempli ; le JSON n'est jamais réécrit |
 
-Les achats sont fictifs (`src/data/achats.json`). Les épingles et les achats ajoutés restent dans le `localStorage` du navigateur.
+Les achats sont fictifs (`src/data/achats.json`). Les achats ajoutés, les modifications et les épingles restent dans le `localStorage` du navigateur.
 
 ## Lancer le projet
 Node 22 ou plus (`nvm use` lit `.nvmrc`).
@@ -48,7 +48,7 @@ src/
 ```
 
 - **React + TypeScript strict avec Vite** : justifié dans l'ADR-001 de [`docs/TRD.md`](docs/TRD.md).
-- **Repository** : les pages lisent les achats via l'interface `AchatRepository`, sans savoir s'ils viennent du JSON ou du `localStorage`.
+- **Repository** : `CoffreRepository` réunit le catalogue JSON, ses modifications locales et les achats ajoutés ; les pages lisent et écrivent sans savoir où vivent les données.
 - **Observer** (lot 5) : `SuivisStore` synchronise les épingles entre l'en-tête, la liste et le détail.
 - **Le statut n'est jamais stocké** : il est calculé avec la date du jour, passée en paramètre (testable).
 - **Données validées à la lecture** (`src/domain/lecture.ts`) : aucun cast sur le JSON ni sur le `localStorage`.
