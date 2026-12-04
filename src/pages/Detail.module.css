@@ -28,6 +28,12 @@
   font-size: var(--text-lg);
 }
 
+.commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .message {
   padding: var(--space-3) var(--space-4);
   border-left: var(--focus-width) solid var(--color-success);

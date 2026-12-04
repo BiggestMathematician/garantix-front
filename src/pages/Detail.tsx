@@ -1,19 +1,24 @@
 import { Link, useLocation, useParams } from 'react-router'
 import { classesBouton } from '../components/Button/classes'
+import { PinToggle } from '../components/PinToggle/PinToggle'
 import { Rosette } from '../components/Rosette/Rosette'
 import { StatusBadge } from '../components/StatusBadge/StatusBadge'
 import { dateCourte, prix, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
+import { useEpingles } from '../hooks/useEpingles'
 import type { AchatRepository } from '../services/AchatRepository'
+import type { EpinglesStore } from '../services/EpinglesStore'
 import { Introuvable } from './Introuvable'
 import styles from './Detail.module.css'
 
 type DetailProps = {
   repository: AchatRepository
+  epingles: EpinglesStore
   aujourdhui: Date
 }
 
-export function Detail({ repository, aujourdhui }: DetailProps) {
+export function Detail({ repository, epingles, aujourdhui }: DetailProps) {
+  const epinglees = useEpingles(epingles)
   const { slug = '' } = useParams()
   const { state } = useLocation()
   const message = typeof state === 'object' && state !== null && 'message' in state && typeof state.message === 'string' ? state.message : null
@@ -36,9 +41,12 @@ export function Detail({ repository, aujourdhui }: DetailProps) {
         <p className={styles.meta}>
           {achat.marque} · {categorie}
         </p>
-        <Link to={`/achats/${achat.slug}/modifier`} className={classesBouton('ghost')}>
-          Modifier
-        </Link>
+        <div className={styles.commandes}>
+          <PinToggle epingle={epinglees.has(achat.slug)} produit={achat.produit} onBasculer={() => epingles.basculer(achat.slug)} />
+          <Link to={`/achats/${achat.slug}/modifier`} className={classesBouton('ghost')}>
+            Modifier
+          </Link>
+        </div>
       </header>
 
       {message && (
