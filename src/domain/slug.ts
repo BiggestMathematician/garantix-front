@@ -1,9 +1,8 @@
+import { normaliser } from './texte'
+
 /** « Réfrigérateur combiné » → « refrigerateur-combine ». */
 export function slugifier(texte: string): string {
-  const slug = texte
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
+  const slug = normaliser(texte)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)

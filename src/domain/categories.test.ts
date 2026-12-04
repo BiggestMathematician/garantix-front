@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { categoriesDistinctes, cleCategorie } from './categories'
+import { categoriesDistinctes } from './categories'
+import { normaliser } from './texte'
 
-describe('cleCategorie', () => {
-  it('ignore accents, casse et espaces autour', () => {
-    expect(cleCategorie('  ÉLECTROMÉNAGER ')).toBe(cleCategorie('electromenager'))
+describe('normaliser', () => {
+  it('ignore accents, casse et espaces en trop', () => {
+    expect(normaliser('  ÉLECTRO   MÉNAGER ')).toBe('electro menager')
   })
 })
 
