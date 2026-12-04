@@ -1,0 +1,39 @@
+.rosette {
+  display: block;
+  width: 100%;
+  max-width: var(--rosette-size);
+  fill: none;
+}
+
+.rosette[data-statut="COUVERT"] {
+  --tone: var(--color-success);
+}
+
+.rosette[data-statut="EXPIRE_BIENTOT"] {
+  --tone: var(--color-warning);
+}
+
+.rosette[data-statut="EXPIRE"] {
+  --tone: var(--color-danger);
+}
+
+.lit {
+  stroke: var(--tone);
+  stroke-width: var(--rosette-stroke-lit);
+}
+
+.unlit {
+  stroke: var(--color-decor);
+  stroke-width: var(--rosette-stroke);
+}
+
+.track {
+  stroke: var(--color-line);
+  stroke-width: var(--rosette-stroke);
+}
+
+.progress {
+  stroke: var(--tone);
+  stroke-width: var(--rosette-stroke-progress);
+  transition: stroke-dasharray var(--duration-slow) var(--ease);
+}
