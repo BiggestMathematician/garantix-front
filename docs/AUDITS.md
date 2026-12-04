@@ -5,7 +5,7 @@ Mesures du 4 décembre 2026, pages Coffre (`/`) et Détail (`/achats/pixel-9`). 
 ## Conditions de mesure
 - **Outil** : [lighthouse-plugin-ecoindex](https://github.com/cnumr/lighthouse-plugin-ecoindex) 7.4.2 du collectif Green IT, qui lance Lighthouse 13.4.1 et calcule l'EcoIndex dans la même passe.
 - **Navigateur** : Chrome local, profil vierge, cache vide, une page par mesure.
-- **Serveur** : build de production servi par `vite preview`. L'app n'est pas encore en ligne (GitHub Pages à activer) ; les mesures seront refaites sur l'adresse publique.
+- **Serveur** : build de production servi par `vite preview`. L'app est en ligne depuis le 04/12 ; les mesures seront refaites sur l'adresse publique.
 - **Avant** : commit `a7ed70d`, reconstruit à part dans un worktree. **Après** : les deux optimisations ci-dessous.
 - **Reproduire** : `npm run build && npx vite preview --port 4174`, puis `npx lighthouse-plugin-ecoindex@7.4.2 collect -u http://localhost:4174/garantix-front/ -o html`.
 
@@ -64,6 +64,11 @@ Même passe que l'EcoIndex, avant comme après.
 
 **Point d'attention** : l'enceinte Sonos (un cadeau, sans prix) a une offre sans `price`. C'est valide pour schema.org ; le test des résultats enrichis de Google le signalerait comme avertissement.
 
-**Validation externe** (04/12) : le bloc JSON-LD de `/achats/pixel-9`, passé en extrait de code dans [validator.schema.org](https://validator.schema.org), donne 1 entité `Product`, **0 erreur, 0 avertissement** ; `Brand`, `Offer`, `WarrantyPromise` et `QuantitativeValue` sont reconnus. Le test des résultats enrichis de Google reste à passer une fois l'app en ligne.
+**Validation externe** (04/12) : le bloc JSON-LD de `/achats/pixel-9`, passé en extrait de code dans [validator.schema.org](https://validator.schema.org), donne 1 entité `Product`, **0 erreur, 0 avertissement** ; `Brand`, `Offer`, `WarrantyPromise` et `QuantitativeValue` sont reconnus.
+
+**Test des résultats enrichis de Google** (04/12, sur l'adresse publique `/achats/pixel-9`) :
+- **Extraits de produits** : valide. Seuls des champs facultatifs manquent (`aggregateRating`, `review`, `availability`).
+- **Fiches de marchand** : non valide, car le champ `image` est obligatoire pour ce format. Les autres manques sont facultatifs (`shippingDetails`, `hasMerchantReturnPolicy`, `availability`).
+- **Lecture** : Google range la page dans les fiches de marchand parce qu'elle a une `Offer` avec un prix. Garantix ne vend rien, donc ce format ne le concerne pas. Le seul défaut à traiter est l'absence d'image, conséquence directe du choix « aucune image ».
 
 Le JSON-LD est dans le HTML pré-rendu, sans JavaScript. L'échappement de `<` est testé contre l'injection d'un `</script>` saisi par l'utilisateur.
