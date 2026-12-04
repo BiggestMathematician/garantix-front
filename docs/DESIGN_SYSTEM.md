@@ -69,7 +69,7 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--bar-height` · `--needle-width` | `1rem` · `2px` |
-| `--hatch` | hachures à 45° dans la couleur `--tone` du statut |
+| `--hatch` | hachures à 45° dans la couleur du texte courant (`currentcolor`) de l'élément |
 
 ### Thèmes
 Clair par défaut, sombre si le système le demande. L'attribut `data-theme="clair"` ou `"sombre"` sur `<html>` force un thème (bonus, lot 9).

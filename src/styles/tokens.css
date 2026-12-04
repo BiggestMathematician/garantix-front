@@ -72,6 +72,7 @@
   --focus-ring: var(--focus-width) solid var(--color-accent);
   --focus-offset: 3px;
   --target-min: 2.75rem;
+  --opacity-disabled: 0.55;
 
   --duration: 220ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -79,7 +80,7 @@
   /* Ligne de couverture */
   --bar-height: 1rem;
   --needle-width: 2px;
-  --hatch: repeating-linear-gradient(-45deg, var(--tone) 0 2px, transparent 2px 6px);
+  --hatch: repeating-linear-gradient(-45deg, currentcolor 0 2px, transparent 2px 6px);
   --swatch-width: 1.1rem;
   --swatch-height: 0.6rem;
 
