@@ -38,4 +38,5 @@ Ce que l'agent a raté et la règle ajoutée en réponse (sert à la soutenance,
 | 27/11 | `storybook init` a ajouté Playwright, Chromatic et des stories d'exemple, impossibles à justifier ligne par ligne | Aucune dépendance sans ligne dans le TRD (AGENTS.md) |
 | 04/12 | Le token `--hatch` utilisait `var(--tone)`, inexistant sur `:root` : hachures invisibles | Un token de `:root` ne référence jamais une variable posée plus bas ; passer par `currentcolor` (AGENTS.md) |
 | 04/12 | La frise ajoutait des graduations d'années et des barres : rendu jugé surchargé à la relecture | Aucun trait ni graduation qui ne porte pas d'information (DESIGN_SYSTEM, principe 1) ; montrer un rendu avant d'empiler les composants |
+| 04/12 | Une erreur oxlint (hook dans une story) est passée inaperçue : la vérification filtrait la sortie sur « warning » et non sur le code de sortie | Juger le lint sur son code de sortie, jamais en filtrant le texte |
 | 04/12 | `new Date()` appelé pendant le rendu, signalé par oxlint (fonction impure) | Date du jour lue une fois hors composant et passée en prop |
