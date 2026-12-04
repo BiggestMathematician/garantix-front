@@ -9,11 +9,11 @@
 | Détail | | | |
 
 ### Choix justifiés
-1. **Polices système** : aucun fichier de police téléchargé. Impact : …
-2. **Données importées au build et pages pré-rendues** (ADR-003, ADR-004) : aucune requête de données à l'exécution. Impact : …
+1. **Polices auto-hébergées, sous-ensemble latin** : 4 fichiers woff2 (environ 88 ko), aucune requête vers un service tiers. Impact : …
+2. **Frise en CSS pur, données importées au build** (ADR-004) : aucune image, aucune requête de données à l'exécution. Impact : …
 
 ## Accessibilité — audit RGAA
-Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → enregistrer un nouvel achat.
+Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → tracer une nouvelle garantie.
 
 | Critère | Constat | Statut | Correction |
 |---|---|---|---|
