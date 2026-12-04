@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { PinToggle } from './PinToggle'
+import { PinToggle, type PinToggleProps } from './PinToggle'
 
 const meta = {
   title: 'Design system/PinToggle',
@@ -20,9 +20,9 @@ export const Compact: Story = { args: { compact: true } }
 
 export const CompactEpingle: Story = { args: { compact: true, epingle: true } }
 
-export const Interactif: Story = {
-  render: (args) => {
-    const [epingle, setEpingle] = useState(false)
-    return <PinToggle {...args} epingle={epingle} onBasculer={() => setEpingle(!epingle)} />
-  },
+function PinToggleInteractif(args: PinToggleProps) {
+  const [epingle, setEpingle] = useState(false)
+  return <PinToggle {...args} epingle={epingle} onBasculer={() => setEpingle(!epingle)} />
 }
+
+export const Interactif: Story = { render: (args) => <PinToggleInteractif {...args} /> }
