@@ -1,15 +1,8 @@
 import achats from '../data/achats.json'
 import { CatalogueJson } from './CatalogueJson'
 import { CoffreRepository } from './CoffreRepository'
-import { StockageLocal, type Stockage } from './StockageLocal'
-
-function localStorageDisponible(): Stockage | null {
-  try {
-    return window.localStorage
-  } catch {
-    return null
-  }
-}
+import { localStorageDisponible } from './navigateur'
+import { StockageLocal } from './StockageLocal'
 
 const stockage = localStorageDisponible()
 
