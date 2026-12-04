@@ -15,7 +15,8 @@ App web sans backend qui tient un coffre de garanties : liste d'achats, statut d
 - Tout composant de `src/components/` a sa story Storybook.
 - Un token de `:root` ne référence jamais une variable posée plus bas dans l'arbre (`--tone`) : utiliser `currentcolor`.
 - Aucune dépendance ajoutée sans sa ligne dans `docs/TRD.md`.
-- HTML sémantique d'abord ; ARIA seulement quand le HTML ne suffit pas. Tout est utilisable au clavier.
+- HTML sémantique d'abord ; ARIA seulement quand le HTML ne suffit pas. Tout est utilisable au clavier et au lecteur d'écran, de 320 à 1440 px : c'est obligatoire.
+- La charte graphique prime : aucune règle d'accessibilité sur les couleurs n'est imposée à l'affichage par défaut. Le contraste renforcé est une option des Paramètres.
 - Le domaine (`src/domain/`) est pur : pas de React, pas de DOM, pas de `localStorage`. La date du jour est un paramètre.
 - Un lot à la fois, plan validé avant le code. Ne rien ajouter hors du lot en cours.
 
