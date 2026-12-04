@@ -1,11 +1,9 @@
-import { CoverageAxis } from '../components/CoverageAxis/CoverageAxis'
-import { CoverageRow } from '../components/CoverageRow/CoverageRow'
 import { EmptyState } from '../components/EmptyState/EmptyState'
-import { StatusBadge } from '../components/StatusBadge/StatusBadge'
+import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
 import { LIBELLES_CATEGORIE } from '../domain/achat'
 import { dateLongue, resumeGarantie } from '../domain/format'
-import { echelleFrise, position, trierParUrgence } from '../domain/frise'
-import { echeance, etatGarantie, lireDateIso } from '../domain/garantie'
+import { etatGarantie } from '../domain/garantie'
+import { trierParUrgence } from '../domain/tri'
 import type { AchatRepository } from '../services/AchatRepository'
 import styles from './Coffre.module.css'
 
@@ -15,57 +13,39 @@ type CoffreProps = {
 }
 
 export function Coffre({ repository, aujourdhui }: CoffreProps) {
-  const achats = repository.lister()
-  const lignes = trierParUrgence(achats.map((achat) => ({ achat, etat: etatGarantie(achat, aujourdhui) })))
-  const echelle = echelleFrise(achats, aujourdhui)
+  const lignes = trierParUrgence(repository.lister().map((achat) => ({ achat, etat: etatGarantie(achat, aujourdhui) })))
   const couverts = lignes.filter(({ etat }) => etat.statut !== 'EXPIRE').length
-  const maintenant = position(aujourdhui, echelle)
 
   return (
     <div className={styles.page}>
+      <title>Garantix — le coffre de vos garanties</title>
+      <meta
+        name="description"
+        content="Garantix tient le registre de ce que vous possédez et vous dit, au jour près, ce qui est encore couvert."
+      />
       <header className={styles.intro}>
         <h1 className={styles.title}>Le coffre</h1>
         <p className={styles.lead}>
-          {achats.length} achats, dont {couverts} encore couverts au {dateLongue(aujourdhui)}. Ce que l’aiguille touche est couvert.
+          {lignes.length} achats, dont {couverts} encore couverts au {dateLongue(aujourdhui)}.
         </p>
       </header>
 
-      {achats.length === 0 ? (
-        <EmptyState titre="Le coffre est vide">
-          Tracez une première garantie : sa ligne apparaîtra ici, avec l’aiguille du jour.
-        </EmptyState>
+      {lignes.length === 0 ? (
+        <EmptyState titre="Le coffre est vide">Tracez une première garantie pour la voir apparaître ici.</EmptyState>
       ) : (
-        <section className={styles.frise} aria-labelledby="frise-titre">
-          <h2 id="frise-titre" className="visually-hidden">
-            Achats, de la garantie la plus proche de son échéance à la plus ancienne
-          </h2>
-          <div className={styles.legend}>
-            <StatusBadge statut="COUVERT" />
-            <StatusBadge statut="EXPIRE_BIENTOT" />
-            <StatusBadge statut="EXPIRE" />
-            <span className={styles.today}>Aujourd’hui</span>
-          </div>
-          <CoverageAxis
-            annees={echelle.annees.map((annee) => ({ annee, position: position(Date.UTC(annee, 0, 1), echelle) }))}
-            aujourdhui={maintenant}
-          />
-          <ol className={styles.list}>
-            {lignes.map(({ achat, etat }) => (
-              <li key={achat.slug}>
-                <CoverageRow
-                  titre={achat.produit}
-                  sousTitre={`${achat.marque} · ${LIBELLES_CATEGORIE[achat.categorie]}`}
-                  statut={etat.statut}
-                  resume={resumeGarantie(etat)}
-                  debut={position(lireDateIso(achat.dateAchat), echelle)}
-                  fin={position(echeance(achat.dateAchat, achat.dureeGarantieAns), echelle)}
-                  aujourdhui={maintenant}
-                  annees={echelle.annees.length}
-                />
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ol className={styles.list} aria-label="Achats, de l’échéance la plus proche à la plus ancienne">
+          {lignes.map(({ achat, etat }) => (
+            <li key={achat.slug}>
+              <PurchaseRow
+                titre={achat.produit}
+                sousTitre={`${achat.marque} · ${LIBELLES_CATEGORIE[achat.categorie]}`}
+                statut={etat.statut}
+                resume={resumeGarantie(etat)}
+                to={`/achats/${achat.slug}`}
+              />
+            </li>
+          ))}
+        </ol>
       )}
     </div>
   )
