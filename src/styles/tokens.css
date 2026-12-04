@@ -77,15 +77,9 @@
   --duration: 220ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Ligne de couverture */
-  --bar-height: 1rem;
-  --needle-width: 2px;
   --hatch: repeating-linear-gradient(-45deg, currentcolor 0 2px, transparent 2px 6px);
   --swatch-width: 1.1rem;
   --swatch-height: 0.6rem;
-  --frise-label-width: clamp(11rem, 22cqi, 16rem);
-  --frise-track-height: 1.9rem;
-  --frise-axis-height: 1.6rem;
 
   color-scheme: light;
 }
