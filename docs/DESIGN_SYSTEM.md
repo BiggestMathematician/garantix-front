@@ -69,6 +69,7 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
 | `--textarea-min-height` · `--form-max` | `6rem` · `48rem` |
 | `--opacity-disabled` | `0.55` |
+| `--icon-size` · `--icon-stroke` | `1.25rem` · `1.75` |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--rosette-size` | `18rem` |
 | `--rosette-stroke` · `--rosette-stroke-lit` · `--rosette-stroke-progress` | `0.6` · `0.9` · `2` (unités du viewBox SVG) |
@@ -87,10 +88,10 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 |---|---|---|
 | `Button` | Action. Variantes `primary` et `ghost`. `classesBouton()` pose le même style sur un lien | 0 |
 | `StatusBadge` | Statut de garantie : pastille (pleine ou hachurée) + libellé + précision | 0 |
-| `PurchaseRow` | Une ligne du coffre, cliquable sur toute sa surface (lien étiré) | 1 |
+| `PurchaseRow` | Une ligne du coffre, cliquable sur toute sa surface (lien étiré) ; un emplacement `actions` passe au-dessus du lien | 1 |
 | `EmptyState` | Liste vide, sans résultat ou introuvable, avec une action | 1 |
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
-| `FollowToggle` | « Épingler », `aria-pressed` | 5 |
+| `PinToggle` | « Épingler » : bouton bascule `aria-pressed`, icône seule dans la liste, icône et texte sur le détail ; son nom contient le produit (« Épingler iPhone 15 ») | 5 |
 | `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
 | `FilterBar` | Recherche, catégorie, statut, compteur `aria-live` | 6 |
 
