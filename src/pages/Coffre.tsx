@@ -7,11 +7,13 @@ import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
 import { ecrireFiltres, filtrer, lireFiltres, type Filtres } from '../domain/filtres'
 import { dateLongue, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
+import { jsonLdCoffre } from '../domain/seo'
 import { epinglesEnTete, trierParUrgence } from '../domain/tri'
 import { useEpingles } from '../hooks/useEpingles'
 import type { AchatRepository } from '../services/AchatRepository'
 import type { EpinglesStore } from '../services/EpinglesStore'
 import styles from './Coffre.module.css'
+import { Seo } from './Seo'
 
 type CoffreProps = {
   repository: AchatRepository
@@ -34,10 +36,11 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
 
   return (
     <div className={styles.page}>
-      <title>Garantix — le coffre de vos garanties</title>
-      <meta
-        name="description"
-        content="Garantix tient le registre de ce que vous possédez et vous dit, au jour près, ce qui est encore couvert."
+      <Seo
+        titre="Garantix — le coffre de vos garanties"
+        description="Garantix tient le registre de ce que vous possédez et vous dit, au jour près, ce qui est encore couvert."
+        chemin=""
+        jsonLd={jsonLdCoffre(toutes.map(({ achat }) => achat))}
       />
       <header className={styles.intro}>
         <h1 className={styles.title}>Le coffre</h1>

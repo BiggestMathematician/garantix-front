@@ -4,6 +4,7 @@ import { SAISIE_VIDE } from '../domain/saisie'
 import type { AchatRepositoryModifiable } from '../services/AchatRepository'
 import styles from './Formulaire.module.css'
 import { PurchaseForm } from './PurchaseForm'
+import { Seo } from './Seo'
 
 type TracerProps = {
   repository: AchatRepositoryModifiable
@@ -15,8 +16,11 @@ export function Tracer({ repository, aujourdhui }: TracerProps) {
 
   return (
     <div className={styles.page}>
-      <title>Tracer une garantie — Garantix</title>
-      <meta name="description" content="Ajoutez un achat au coffre : Garantix calcule son échéance et vous dit, au jour près, s’il est encore couvert." />
+      <Seo
+        titre="Tracer une garantie — Garantix"
+        description="Ajoutez un achat au coffre : Garantix calcule son échéance et vous dit, au jour près, s’il est encore couvert."
+        chemin="/tracer"
+      />
       <header className={styles.intro}>
         <h1 className={styles.title}>Tracer une garantie</h1>
         <p className={styles.lead}>Un achat, une date, une durée : Garantix calcule le reste.</p>

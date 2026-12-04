@@ -5,6 +5,7 @@ import type { AchatRepositoryModifiable } from '../services/AchatRepository'
 import styles from './Formulaire.module.css'
 import { Introuvable } from './Introuvable'
 import { PurchaseForm } from './PurchaseForm'
+import { Seo } from './Seo'
 
 type ModifierProps = {
   repository: AchatRepositoryModifiable
@@ -21,8 +22,12 @@ export function Modifier({ repository, aujourdhui }: ModifierProps) {
 
   return (
     <div className={styles.page}>
-      <title>{`Modifier ${achat.produit} — Garantix`}</title>
-      <meta name="description" content={`Modifier les informations de ${achat.produit}, ${achat.marque}.`} />
+      <Seo
+        titre={`Modifier ${achat.produit} — Garantix`}
+        description={`Modifier les informations de ${achat.produit}, ${achat.marque}.`}
+        chemin={`/achats/${achat.slug}/modifier`}
+        indexer={false}
+      />
       <header className={styles.intro}>
         <h1 className={styles.title}>Modifier {achat.produit}</h1>
         <p className={styles.lead}>L’échéance et le statut seront recalculés à l’enregistrement.</p>

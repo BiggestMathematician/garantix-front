@@ -5,10 +5,12 @@ import { Rosette } from '../components/Rosette/Rosette'
 import { StatusBadge } from '../components/StatusBadge/StatusBadge'
 import { dateCourte, prix, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
+import { jsonLdAchat } from '../domain/seo'
 import { useEpingles } from '../hooks/useEpingles'
 import type { AchatRepository } from '../services/AchatRepository'
 import type { EpinglesStore } from '../services/EpinglesStore'
 import { Introuvable } from './Introuvable'
+import { Seo } from './Seo'
 import styles from './Detail.module.css'
 
 type DetailProps = {
@@ -30,8 +32,12 @@ export function Detail({ repository, epingles, aujourdhui }: DetailProps) {
 
   return (
     <article className={styles.page}>
-      <title>{`${achat.produit}, ${achat.marque} — Garantix`}</title>
-      <meta name="description" content={`${achat.produit}, ${achat.marque} : garantie ${resumeGarantie(etat)}. ${achat.description}`.trim()} />
+      <Seo
+        titre={`${achat.produit}, ${achat.marque} — Garantix`}
+        description={`${achat.produit}, ${achat.marque} : garantie ${resumeGarantie(etat)}. ${achat.description}`.trim()}
+        chemin={`/achats/${achat.slug}`}
+        jsonLd={jsonLdAchat(achat)}
+      />
 
       <header className={styles.head}>
         <Link to="/" className={styles.back}>
