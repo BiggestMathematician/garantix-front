@@ -21,7 +21,7 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 | 3 | Passe responsive et accessibilité sur Coffre et Détail ; lien d'évitement, focus visible, landmarks | EX-06 | 04/12 |
 | 4 ✅ | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible, réutilisé pour « Modifier » sur le détail | EX-05, EX-08 | 04/12 |
 | 5 ✅ | `EpinglesStore` (pattern Observer), `PinToggle` (« Épingler »), compteur dans l'en-tête, épinglés en tête de liste | EX-04 | 04/12 |
-| 6 ✅ | `FilterBar` : catégorie (tirée des catégories saisies, regroupées sans accent ni casse) + statut + recherche, compteur `aria-live` | EX-02 | 04/12 |
+| 6 ✅ | `FilterBar` : recherche (produit, marque, catégorie, vendeur) + `StatusCombobox` (Base UI, ADR-005), compteur `aria-live` | EX-02 | 04/12 |
 | 7 | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise`, `404.html` | SEO, GEO | 04/12 |
 | 8 | Audits : EcoIndex avant et après, RGAA du parcours « trouver un achat → l'épingler → enregistrer un achat », Lighthouse, validation Schema.org ; corrections | Audits | 04/12 → 11/12 |
 | 9 | Bonus : mode sombre, page Mes épingles, tri | Bonus | si en avance |
