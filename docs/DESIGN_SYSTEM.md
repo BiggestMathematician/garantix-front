@@ -70,6 +70,8 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--textarea-min-height` · `--form-max` | `6rem` · `48rem` |
 | `--opacity-disabled` | `0.55` |
 | `--icon-size` · `--icon-stroke` | `1.25rem` · `1.75` |
+| `--switch-width` · `--switch-height` · `--switch-thumb` · `--radius-pill` | `2.75rem` · `1.5rem` · `1rem` · `999px` |
+| `--dialog-max` | `32rem` |
 | `--z-popup` · `--shadow-popup` | `10` · ombre portée à 18 % de la couleur du texte |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--rosette-size` | `18rem` |
@@ -77,8 +79,22 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--text-numeral` | `clamp(3.5rem, …, 5.5rem)` : jours restants sur le détail |
 | `--duration-slow` | `1200ms` : remplissage de l'anneau de la Rosette |
 
-### Thèmes
-Clair par défaut, sombre si le système le demande. L'attribut `data-theme="clair"` ou `"sombre"` sur `<html>` force un thème (bonus, lot 9).
+### Thèmes et contraste
+- **Thème** : selon l'appareil par défaut. La page Paramètres peut forcer clair ou sombre (`data-theme="clair"` ou `"sombre"` sur `<html>`).
+- **Contraste renforcé** : désactivé par défaut, la charte reste l'affichage normal. Activé dans les Paramètres, `data-contraste="renforce"` redéfinit seulement les tokens sémantiques :
+
+| Token | Clair renforcé | Sombre renforcé |
+|---|---|---|
+| `--color-bg` | inchangé | `#071a33` |
+| `--color-text` | `#0a1730` (16.59) | `#ffffff` (17.43) |
+| `--color-muted` | `#2f3d57` (10.15) | `#d6e2f5` (13.33) |
+| `--color-accent` | `#173d80` (9.70) | `#cfe7ff` (13.72) |
+| `--color-danger` | `#8f1a24` (8.35) | `#ffc4c4` (11.58) |
+| `--color-warning` | `#5f3f00` (8.89) | `#ffe1a0` (13.72) |
+| `--color-success` | `#134a38` (9.47) | `#bdf2da` (14.01) |
+| `--color-line` | texte à 40 % | texte à 40 % |
+
+Ratios mesurés sur le fond de page : tous au-dessus de 7:1 (AAA).
 
 ### Mise en page
 Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous le nom quand la place manque (`flex-wrap`), sans media query. Le détail passe en deux colonnes (Rosette | fiche) à partir de `48rem`, seule rupture nommée.
@@ -94,6 +110,9 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `PinToggle` | « Épingler » : bouton bascule `aria-pressed`, icône seule dans la liste, icône et texte sur le détail ; son nom contient le produit (« Épingler iPhone 15 ») | 5 |
 | `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
 | `StatusCombobox` | Combobox du statut, structure du combobox shadcn/ui sur Base UI, habillé aux tokens ; options affichées avec `StatusBadge` ; × pour revenir à « Tous les statuts » | 6 |
+| `Switch` | Case à cocher native au rôle `switch`, libellé et description liés | 3 |
+| `RadioGroup` | Radios natifs dans un `fieldset` avec légende ; les flèches changent d'option | 3 |
+| `ShortcutsDialog` | Aide des raccourcis dans un `<dialog>` natif : focus piégé, Échap ferme, focus rendu à l'ouvreur | 3 |
 | `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand une recherche est active sans statut choisi : un seul effaceur à la fois, la croix du combobox suffit sinon | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
