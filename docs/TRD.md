@@ -105,7 +105,7 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 - **Contexte** : le filtre de statut devait reprendre le combobox de shadcn/ui (version « base »). shadcn n'est pas une bibliothèque : il copie dans le projet un composant écrit en Tailwind, branché sur la primitive `Combobox` de Base UI.
 - **Décision** : installer seulement Base UI et écrire `StatusCombobox` avec la même structure que shadcn (Input, Clear, Trigger, Popup, List, Item, ItemIndicator, Empty), habillé avec nos tokens et un CSS Module.
 - **Raisons** : on garde le comportement et l'accessibilité de shadcn (rôle `combobox`, liste filtrée à la saisie, flèches, Entrée, Échap, `aria-expanded`) sans introduire Tailwind, qui contredirait ADR-002 et la règle « aucune valeur en dur ».
-- **Conséquences** : le JavaScript passe d'environ 73 à 137 ko gzip. Coût à mesurer à l'EcoIndex (lot 8) ; piste si besoin : charger le combobox à la demande (`React.lazy`).
+- **Conséquences** : Base UI pèse 45 Ko gzip. Depuis le lot 8, il est chargé à la demande (`StatusComboboxDiffere`, import dynamique au focus ou au clic) : le JavaScript initial est revenu à 93 Ko gzip. Mesures dans `AUDITS.md`.
 
 ### ADR-006 — Accessibilité des couleurs en option, clavier et lecteurs d'écran obligatoires
 - **Contexte** : la charte (palette cyanotype) doit rester l'affichage par défaut, sans règle de couleur imposée qui la dénaturerait.

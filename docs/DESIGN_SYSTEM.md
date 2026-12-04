@@ -109,7 +109,7 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
 | `PinToggle` | « Épingler » : bouton bascule `aria-pressed`, icône seule dans la liste, icône et texte sur le détail ; son nom contient le produit (« Épingler iPhone 15 ») | 5 |
 | `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
-| `StatusCombobox` | Combobox du statut, structure du combobox shadcn/ui sur Base UI, habillé aux tokens ; options affichées avec `StatusBadge` ; × pour revenir à « Tous les statuts » | 6 |
+| `StatusCombobox` | Combobox du statut, structure du combobox shadcn/ui sur Base UI, habillé aux tokens ; options affichées avec `StatusBadge` ; × pour revenir à « Tous les statuts ». `StatusComboboxDiffere` affiche un aperçu identique et ne télécharge Base UI qu'au focus ou au clic (lot 8) | 6 |
 | `Switch` | Case à cocher native au rôle `switch`, libellé et description liés | 3 |
 | `RadioGroup` | Radios natifs dans un `fieldset` avec légende ; les flèches changent d'option | 3 |
 | `ShortcutsDialog` | Aide des raccourcis dans un `<dialog>` natif : focus piégé, Échap ferme, focus rendu à l'ouvreur | 3 |
