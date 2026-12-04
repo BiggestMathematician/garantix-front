@@ -19,7 +19,7 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 | 1 ✅ | Page Coffre : `PurchaseRow` (une ligne cliquable par achat), `EmptyState`, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README. La frise essayée d'abord a été retirée (trop chargée) | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
 | 2 ✅ | Routing, page Détail avec la `Rosette`, page Introuvable, titre et description par page | EX-03 | 04/12 |
 | 3 | Passe responsive et accessibilité sur Coffre et Détail ; lien d'évitement, focus visible, landmarks | EX-06 | 04/12 |
-| 4 | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible, réutilisé pour « Modifier » sur le détail | EX-05, EX-08 | 04/12 |
+| 4 ✅ | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible, réutilisé pour « Modifier » sur le détail | EX-05, EX-08 | 04/12 |
 | 5 | `SuivisStore` (pattern Observer), `FollowToggle` (« Épingler »), compteur dans l'en-tête | EX-04 | 04/12 |
 | 6 | `FilterBar` : catégorie + statut + recherche, compteur `aria-live` | EX-02 | 04/12 |
 | 7 | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise`, `404.html` | SEO, GEO | 04/12 |
