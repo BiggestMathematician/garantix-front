@@ -14,7 +14,7 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 |---|---|
 | Achat | Un objet possédé : produit, marque, catégorie, vendeur, prix, date d'achat, durée de garantie en années |
 | Échéance | Date d'achat + N années civiles (même jour, même mois) |
-| Statut | Calculé, jamais stocké : **Active** (> 30 jours restants), **Bientôt expirée** (0 à 30 jours), **Expirée** (< 0) |
+| Statut | Calculé, jamais stocké : **Couvert** (> 30 jours restants), **Expire bientôt** (0 à 30 jours), **Expiré** (< 0) |
 | Épingle | Un achat mis en favori, pour le garder à l'œil |
 
 ## Type Schema.org
@@ -26,7 +26,7 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 |---|---|---|
 | EX-01 | Voir la liste | La page d'accueil (le coffre) affiche les achats du fichier JSON et ceux ajoutés par l'utilisateur, chacun avec produit, marque, catégorie, échéance et statut. Si la liste est vide, un message clair invite à enregistrer un premier achat. |
 | EX-02 | Filtrer | Trois filtres combinables : catégorie, statut de garantie, recherche texte (produit, marque, vendeur). Le nombre de résultats est annoncé aux lecteurs d'écran (`aria-live="polite"`). Un filtre sans résultat affiche un message et un moyen de réinitialiser. |
-| EX-03 | Voir le détail | Chaque achat a sa page `/achats/:slug`, partageable. Elle affiche la jauge de garantie (Rosette), l'échéance, les jours restants ou dépassés, le vendeur et le prix. Titre de page et meta description propres à l'achat. Un slug inconnu affiche une page « Introuvable ». |
+| EX-03 | Voir le détail | Chaque achat a sa page `/achats/:slug`, partageable. Elle affiche la frise de garantie mois par mois avec l'aiguille du jour, l'échéance, les jours restants ou dépassés, le vendeur et le prix. Titre de page et meta description propres à l'achat. Un slug inconnu affiche une page « Introuvable ». |
 | EX-04 | Garder ses favoris | Un bouton « Épingler » sur chaque ligne et sur le détail ajoute ou retire l'achat des épingles. Les épingles restent après rechargement et remontent en tête de liste. Un compteur dans l'en-tête affiche leur nombre et se met à jour immédiatement. |
 | EX-05 | Proposer un élément | Formulaire « Tracer une garantie » : produit, marque, catégorie, date d'achat, durée de garantie (obligatoires), vendeur et prix (facultatifs). Validation accessible : messages liés aux champs (`aria-describedby`), `aria-invalid`, focus sur le premier champ en erreur. L'achat apparaît dans le coffre et reste après rechargement. |
 | EX-06 | S'adapter à l'écran | Utilisable sans défilement horizontal de 320 px à 1440 px de large. |
