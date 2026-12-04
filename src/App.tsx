@@ -1,24 +1,38 @@
-import { useEffect, useRef } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { classesBouton } from './components/Button/classes'
+import { ShortcutsDialog } from './components/ShortcutsDialog/ShortcutsDialog'
+import { actionPour } from './domain/raccourcis'
+import { usePreferences } from './hooks/usePreferences'
 import { Coffre } from './pages/Coffre'
 import { Detail } from './pages/Detail'
 import { Introuvable } from './pages/Introuvable'
 import { Modifier } from './pages/Modifier'
+import { Parametres } from './pages/Parametres'
 import { Tracer } from './pages/Tracer'
 import { coffre } from './services/coffre'
 import { epingles } from './services/epingles'
+import { preferences } from './services/preferences'
 import styles from './App.module.css'
 
 // Date lue une fois au chargement : les statuts ne bougent pas pendant la visite.
 const aujourdhui = new Date()
 
+/** Clique l'élément marqué data-raccourci sur la page affichée, s'il existe. */
+function cliquer(raccourci: string): void {
+  document.querySelector<HTMLElement>(`[data-raccourci="${raccourci}"]`)?.click()
+}
+
 export default function App() {
   const { pathname } = useLocation()
+  const naviguer = useNavigate()
+  const { raccourcis } = usePreferences(preferences)
   const main = useRef<HTMLElement>(null)
   const premierRendu = useRef(true)
+  const [annonce, setAnnonce] = useState('')
+  const [aideOuverte, setAideOuverte] = useState(false)
 
-  // Après une navigation, le focus va au contenu (ou au message marqué data-focus), comme lors d'un vrai changement de page.
+  // Après une navigation : focus au contenu (ou au message marqué data-focus) et annonce du titre aux lecteurs d'écran.
   useEffect(() => {
     if (premierRendu.current) {
       premierRendu.current = false
@@ -27,7 +41,27 @@ export default function App() {
     window.scrollTo(0, 0)
     const cible = main.current?.querySelector<HTMLElement>('[data-focus]') ?? main.current
     cible?.focus()
+    setAnnonce(document.title)
   }, [pathname])
+
+  useEffect(() => {
+    if (!raccourcis) return
+    function surTouche(e: KeyboardEvent) {
+      const t = e.target
+      const cible = t instanceof HTMLElement ? { tagName: t.tagName, type: t instanceof HTMLInputElement ? t.type : '', isContentEditable: t.isContentEditable } : null
+      const action = actionPour({ key: e.key, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, cible })
+      if (!action || document.querySelector('dialog[open]')) return
+      e.preventDefault()
+      if (action === 'rechercher') document.getElementById('filtre-recherche')?.focus()
+      if (action === 'tracer') naviguer('/tracer')
+      if (action === 'coffre') naviguer('/')
+      if (action === 'epingler') cliquer('epingler')
+      if (action === 'modifier') cliquer('modifier')
+      if (action === 'aide') setAideOuverte(true)
+    }
+    document.addEventListener('keydown', surTouche)
+    return () => document.removeEventListener('keydown', surTouche)
+  }, [raccourcis, naviguer])
 
   return (
     <div className={styles.shell}>
@@ -38,22 +72,41 @@ export default function App() {
         <Link to="/" className={styles.brand}>
           Garantix
         </Link>
-        <Link to="/tracer" className={classesBouton('primary')}>
-          Tracer une garantie
-        </Link>
+        <nav aria-label="Principale" className={styles.nav}>
+          <NavLink to="/parametres" className={styles.icone ?? ''} aria-label="Paramètres" title="Paramètres">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </NavLink>
+          <Link to="/tracer" className={classesBouton('primary')} aria-keyshortcuts={raccourcis ? 'n' : undefined}>
+            Tracer une garantie
+          </Link>
+        </nav>
       </header>
       <main id="contenu" ref={main} className={styles.main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Coffre repository={coffre} epingles={epingles} aujourdhui={aujourdhui} />} />
           <Route path="/tracer" element={<Tracer repository={coffre} aujourdhui={aujourdhui} />} />
-          <Route path="/achats/:slug" element={<Detail repository={coffre} epingles={epingles} aujourdhui={aujourdhui} />} />
+          <Route
+            path="/achats/:slug"
+            element={<Detail repository={coffre} epingles={epingles} aujourdhui={aujourdhui} raccourcis={raccourcis} />}
+          />
           <Route path="/achats/:slug/modifier" element={<Modifier repository={coffre} aujourdhui={aujourdhui} />} />
+          <Route path="/parametres" element={<Parametres preferences={preferences} />} />
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>
       <footer className={styles.footer}>
         <p>Achats fictifs de démonstration. Rien ne quitte votre navigateur.</p>
+        <button type="button" className={styles.lienBouton} onClick={() => setAideOuverte(true)}>
+          Raccourcis clavier
+        </button>
       </footer>
+      <p className="visually-hidden" aria-live="polite">
+        {annonce}
+      </p>
+      <ShortcutsDialog ouvert={aideOuverte} actifs={raccourcis} onFermer={() => setAideOuverte(false)} />
     </div>
   )
 }
