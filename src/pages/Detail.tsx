@@ -2,7 +2,6 @@ import { Link, useLocation, useParams } from 'react-router'
 import { classesBouton } from '../components/Button/classes'
 import { Rosette } from '../components/Rosette/Rosette'
 import { StatusBadge } from '../components/StatusBadge/StatusBadge'
-import { LIBELLES_CATEGORIE } from '../domain/achat'
 import { dateCourte, prix, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
 import type { AchatRepository } from '../services/AchatRepository'
@@ -22,7 +21,7 @@ export function Detail({ repository, aujourdhui }: DetailProps) {
   if (!achat) return <Introuvable />
 
   const etat = etatGarantie(achat, aujourdhui)
-  const categorie = LIBELLES_CATEGORIE[achat.categorie]
+  const { categorie } = achat
 
   return (
     <article className={styles.page}>

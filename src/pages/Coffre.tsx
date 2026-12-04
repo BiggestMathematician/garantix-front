@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import { classesBouton } from '../components/Button/classes'
 import { EmptyState } from '../components/EmptyState/EmptyState'
 import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
-import { LIBELLES_CATEGORIE } from '../domain/achat'
 import { dateLongue, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
 import { trierParUrgence } from '../domain/tri'
@@ -49,7 +48,7 @@ export function Coffre({ repository, aujourdhui }: CoffreProps) {
             <li key={achat.slug}>
               <PurchaseRow
                 titre={achat.produit}
-                sousTitre={`${achat.marque} · ${LIBELLES_CATEGORIE[achat.categorie]}`}
+                sousTitre={`${achat.marque} · ${achat.categorie}`}
                 statut={etat.statut}
                 resume={resumeGarantie(etat)}
                 to={`/achats/${achat.slug}`}
