@@ -19,11 +19,11 @@
 ```
 src/
   domain/       règles pures : types, calcul d'échéance et de statut, validation
-  data/         achats.json (catalogue de démonstration)
-  services/     accès aux données : repository, store des épingles
-  hooks/        useEpingles : abonne un composant au store
+  data/         achats.json (catalogue) et utilisateurs.json (comptes de démonstration)
+  services/     accès aux données : repositories, stores des épingles, des préférences et de la session
+  hooks/        useEpingles, usePreferences, useSession : abonnent un composant à un store
   components/   composants du design system, chacun avec sa story
-  pages/        Coffre, Détail, Enregistrer, Introuvable
+  pages/        Accueil, Connexion et Inscription, Coffre, Mes épingles, Détail, Tracer, Modifier, Paramètres, Introuvable
   styles/       tokens.css, base.css
 ```
 Sens des dépendances : `pages → components → services → domain`. Le domaine ne dépend de rien.
@@ -59,21 +59,24 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 ### Repository — `AchatRepository`
 **Problème** : un achat affiché peut venir de trois endroits : le JSON en lecture seule (EX-01), une modification locale d'un achat du JSON (EX-08) ou un achat ajouté (EX-05). Les pages ne doivent pas savoir d'où il vient, ni où l'écrire.
 **Solution** : deux interfaces, `AchatRepository { lister(); trouver(slug) }` et `AchatRepositoryModifiable` qui ajoute `ajouter(donnees)` et `modifier(slug, donnees)`. `CatalogueJson` lit le JSON ; deux `StockageLocal` tiennent chacun une liste validée dans le `localStorage` ; `CoffreRepository` les réunit : il applique les modifications par-dessus le catalogue, ajoute les achats de l'utilisateur, et choisit où écrire selon l'origine de l'achat. Le slug ne change jamais, pour que l'adresse partagée d'un achat reste valable. Le Coffre ne reçoit que l'interface de lecture, Tracer et Modifier l'interface d'écriture. Changer de source (une vraie API un jour) ne touche que cette couche.
+**Comptes** : `ComptesRepository` suit le même pattern pour les comptes : ceux de `utilisateurs.json`, plus ceux créés à l'inscription et gardés dans le `localStorage` (ADR-007).
 
-### Observer — `SujetPersistant`, `EpinglesStore`, `PreferencesStore`
+### Observer — `SujetPersistant`, `EpinglesStore`, `PreferencesStore`, `SessionStore`
 **Problème** : le résumé du coffre, les lignes et la page détail affichent les épingles (EX-04), et toute l'app suit les préférences (EX-09) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
 **Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par les hooks `useEpingles` et `usePreferences`, qui appellent `useSyncExternalStore`, l'API prévue pour les stores externes.
-**Factorisation** : abonnés, persistance et synchronisation entre onglets vivent dans la classe abstraite `SujetPersistant<Etat>`. `EpinglesStore` et `PreferencesStore` en héritent et ne disent que comment valider et écrire leur état (`depuisJson`, `versJson`) : pattern Template Method. Le refactoring est passé sans changer un seul test des épingles.
+**Factorisation** : abonnés, persistance et synchronisation entre onglets vivent dans la classe abstraite `SujetPersistant<Etat>`. `EpinglesStore`, `PreferencesStore` et `SessionStore` en héritent et ne disent que comment valider et écrire leur état (`depuisJson`, `versJson`) : pattern Template Method. Le refactoring est passé sans changer un seul test des épingles.
 
 ## Filtres dans l'adresse
-`?q=` (recherche) et `?statut=` : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
+`?q=` (recherche), `?statut=` et `?tri=` (absent pour l'échéance, le tri par défaut) : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
 
 ## Clés localStorage
 | Clé | Contenu |
 |---|---|
-| `garantix:epingles` | `string[]` de slugs épinglés (EX-04) |
-| `garantix:achats` | `Achat[]` ajoutés par l'utilisateur (EX-05) |
-| `garantix:modifications` | `Achat[]` du catalogue modifiés par l'utilisateur, même slug (EX-08) |
+| `garantix:session` | email du compte connecté, ou `null` (ADR-007) |
+| `garantix:comptes` | comptes créés à l'inscription : `{ email, motDePasse, achats: [] }` |
+| `garantix:<email>:epingles` | `string[]` de slugs épinglés par ce compte (EX-04) |
+| `garantix:<email>:achats` | `Achat[]` ajoutés par ce compte (EX-05) |
+| `garantix:<email>:modifications` | `Achat[]` du catalogue modifiés par ce compte, même slug (EX-08) |
 | `garantix:preferences` | `{ theme, contrasteRenforce, raccourcis }` (EX-09) ; lu aussi par un script en tête de `index.html`, avant l'affichage, pour éviter un flash de la mauvaise palette |
 
 Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), jamais un `as` aveugle. Si le navigateur refuse l'écriture (navigation privée, quota), l'achat reste en mémoire jusqu'au rechargement : l'app ne plante pas.
@@ -112,6 +115,12 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 - **Décision** : le contraste renforcé (textes au-dessus de 7:1, niveau AAA) est une option de la page Paramètres, posée par `data-contraste="renforce"` sur `<html>` ; seuls les tokens sémantiques changent. Le clavier, les lecteurs d'écran et le responsive restent obligatoires, sans option.
 - **Raisons** : le RGAA (critère 3.2) admet un mécanisme qui affiche un contraste conforme ; le lien Paramètres est dans l'en-tête de chaque page. La charte actuelle dépasse déjà 4.5:1 sur tous ses textes, l'option va au-delà.
 - **Conséquences** : un script de quelques lignes en tête de `index.html` applique les préférences avant l'affichage.
+
+### ADR-007 — Connexion et inscription simulées dans le navigateur
+- **Contexte** : l'app d'origine a une landing, une connexion et une inscription. Ici, pas de backend : la démo doit pourtant montrer des coffres différents selon le compte.
+- **Décision** : `utilisateurs.json` décrit trois comptes de démonstration et les slugs de leurs achats. L'inscription ajoute un compte au coffre vide dans le `localStorage` ; la session est l'email du compte, gardé par `SessionStore`. Achats, modifications et épingles sont rangés sous l'email. Le coffre, les épingles, le détail, Tracer et Modifier renvoient vers `/connexion?retour=…` sans session ; le retour n'accepte qu'un chemin interne.
+- **Raisons** : le parcours de l'app d'origine est rejouable sans serveur, et chaque compte a ses données. Au pré-rendu, la session est inconnue (`useSession` rend `undefined`) : les pages gardent leur contenu et leur JSON-LD pour les robots (ADR-003).
+- **Conséquences** : ce n'est pas une sécurité. Les mots de passe sont en clair dans le JSON et le `localStorage`, et le HTML pré-rendu reste lisible sans compte. Une vraie API remplacerait `ComptesRepository` et `SessionStore` sans toucher aux pages.
 
 ## Déploiement
 `vite.config.ts` : `base: '/garantix-front/'`. Workflow `.github/workflows/deploy.yml` (guide officiel Vite) déclenché sur `main`. Source Pages : GitHub Actions.
