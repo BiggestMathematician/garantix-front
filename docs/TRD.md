@@ -60,9 +60,10 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 **Problème** : un achat affiché peut venir de trois endroits : le JSON en lecture seule (EX-01), une modification locale d'un achat du JSON (EX-08) ou un achat ajouté (EX-05). Les pages ne doivent pas savoir d'où il vient, ni où l'écrire.
 **Solution** : deux interfaces, `AchatRepository { lister(); trouver(slug) }` et `AchatRepositoryModifiable` qui ajoute `ajouter(donnees)` et `modifier(slug, donnees)`. `CatalogueJson` lit le JSON ; deux `StockageLocal` tiennent chacun une liste validée dans le `localStorage` ; `CoffreRepository` les réunit : il applique les modifications par-dessus le catalogue, ajoute les achats de l'utilisateur, et choisit où écrire selon l'origine de l'achat. Le slug ne change jamais, pour que l'adresse partagée d'un achat reste valable. Le Coffre ne reçoit que l'interface de lecture, Tracer et Modifier l'interface d'écriture. Changer de source (une vraie API un jour) ne touche que cette couche.
 
-### Observer — `EpinglesStore`
-**Problème** : le compteur de l'en-tête, les lignes du coffre et la page détail affichent les épingles (EX-04) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
-**Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par le hook `useEpingles`, qui appelle `useSyncExternalStore`, l'API prévue pour les stores externes.
+### Observer — `SujetPersistant`, `EpinglesStore`, `PreferencesStore`
+**Problème** : le résumé du coffre, les lignes et la page détail affichent les épingles (EX-04), et toute l'app suit les préférences (EX-09) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
+**Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par les hooks `useEpingles` et `usePreferences`, qui appellent `useSyncExternalStore`, l'API prévue pour les stores externes.
+**Factorisation** : abonnés, persistance et synchronisation entre onglets vivent dans la classe abstraite `SujetPersistant<Etat>`. `EpinglesStore` et `PreferencesStore` en héritent et ne disent que comment valider et écrire leur état (`depuisJson`, `versJson`) : pattern Template Method. Le refactoring est passé sans changer un seul test des épingles.
 
 ## Filtres dans l'adresse
 `?q=` (recherche) et `?statut=` : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
@@ -73,7 +74,7 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 | `garantix:epingles` | `string[]` de slugs épinglés (EX-04) |
 | `garantix:achats` | `Achat[]` ajoutés par l'utilisateur (EX-05) |
 | `garantix:modifications` | `Achat[]` du catalogue modifiés par l'utilisateur, même slug (EX-08) |
-| `garantix:theme` | `"clair" \| "sombre"` (bonus) |
+| `garantix:preferences` | `{ theme, contrasteRenforce, raccourcis }` (EX-09) ; lu aussi par un script en tête de `index.html`, avant l'affichage, pour éviter un flash de la mauvaise palette |
 
 Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), jamais un `as` aveugle. Si le navigateur refuse l'écriture (navigation privée, quota), l'achat reste en mémoire jusqu'au rechargement : l'app ne plante pas.
 
@@ -105,6 +106,12 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 - **Décision** : installer seulement Base UI et écrire `StatusCombobox` avec la même structure que shadcn (Input, Clear, Trigger, Popup, List, Item, ItemIndicator, Empty), habillé avec nos tokens et un CSS Module.
 - **Raisons** : on garde le comportement et l'accessibilité de shadcn (rôle `combobox`, liste filtrée à la saisie, flèches, Entrée, Échap, `aria-expanded`) sans introduire Tailwind, qui contredirait ADR-002 et la règle « aucune valeur en dur ».
 - **Conséquences** : le JavaScript passe d'environ 73 à 137 ko gzip. Coût à mesurer à l'EcoIndex (lot 8) ; piste si besoin : charger le combobox à la demande (`React.lazy`).
+
+### ADR-006 — Accessibilité des couleurs en option, clavier et lecteurs d'écran obligatoires
+- **Contexte** : la charte (palette cyanotype) doit rester l'affichage par défaut, sans règle de couleur imposée qui la dénaturerait.
+- **Décision** : le contraste renforcé (textes au-dessus de 7:1, niveau AAA) est une option de la page Paramètres, posée par `data-contraste="renforce"` sur `<html>` ; seuls les tokens sémantiques changent. Le clavier, les lecteurs d'écran et le responsive restent obligatoires, sans option.
+- **Raisons** : le RGAA (critère 3.2) admet un mécanisme qui affiche un contraste conforme ; le lien Paramètres est dans l'en-tête de chaque page. La charte actuelle dépasse déjà 4.5:1 sur tous ses textes, l'option va au-delà.
+- **Conséquences** : un script de quelques lignes en tête de `index.html` applique les préférences avant l'affichage.
 
 ## Déploiement
 `vite.config.ts` : `base: '/garantix-front/'`. Workflow `.github/workflows/deploy.yml` (guide officiel Vite) déclenché sur `main`. Source Pages : GitHub Actions.
