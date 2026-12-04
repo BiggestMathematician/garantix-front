@@ -70,6 +70,7 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--textarea-min-height` · `--form-max` | `6rem` · `48rem` |
 | `--opacity-disabled` | `0.55` |
 | `--icon-size` · `--icon-stroke` | `1.25rem` · `1.75` |
+| `--z-popup` · `--shadow-popup` | `10` · ombre portée à 18 % de la couleur du texte |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--rosette-size` | `18rem` |
 | `--rosette-stroke` · `--rosette-stroke-lit` · `--rosette-stroke-progress` | `0.6` · `0.9` · `2` (unités du viewBox SVG) |
@@ -92,7 +93,8 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
 | `PinToggle` | « Épingler » : bouton bascule `aria-pressed`, icône seule dans la liste, icône et texte sur le détail ; son nom contient le produit (« Épingler iPhone 15 ») | 5 |
 | `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
-| `FilterBar` | Recherche, catégorie, statut (réutilise `Field`), « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand un filtre est actif | 6 |
+| `StatusCombobox` | Combobox du statut, structure du combobox shadcn/ui sur Base UI, habillé aux tokens ; options affichées avec `StatusBadge` ; × pour revenir à « Tous les statuts » | 6 |
+| `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand un filtre est actif | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
 
