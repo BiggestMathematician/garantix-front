@@ -1,6 +1,6 @@
 # Garantix Front
 
-Le coffre de vos garanties, en une frise. Chaque achat est une barre du jour d'achat à l'échéance ; une aiguille « aujourd'hui » traverse tout le coffre : ce qu'elle touche est encore couvert.
+Le coffre de vos garanties. Une ligne par achat, sa garantie résumée en une phrase : « Expire bientôt, jusqu'au 9 déc. 2026, plus que 5 jours ». Un clic ouvre l'achat et sa Rosette, une jauge guilloché qui s'éteint à mesure que la garantie passe.
 
 **App en ligne** : https://biggestmathematician.github.io/garantix-front/
 
@@ -9,13 +9,14 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 ## Ce que fait l'app
 | Exigence | Où |
 |---|---|
-| EX-01 Voir la liste | Page d'accueil : la frise de couverture des achats |
+| EX-01 Voir la liste | Page d'accueil : une ligne cliquable par achat, triée par urgence |
 | EX-02 Filtrer | Lot 6 |
-| EX-03 Voir le détail | Lot 2 |
+| EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
 | EX-04 Garder ses favoris | Lot 5 (« Épingler ») |
 | EX-05 Proposer un élément | Lot 4 (« Tracer une garantie ») |
-| EX-06 S'adapter à l'écran | De 320 à 1440 px, container queries |
+| EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
+| EX-08 Modifier un achat | Lot 4 (« Modifier » sur le détail) |
 
 Les achats sont fictifs (`src/data/achats.json`). Les épingles et les achats ajoutés restent dans le `localStorage` du navigateur.
 
@@ -38,7 +39,7 @@ npm run dev
 ## Architecture
 ```
 src/
-  domain/      règles pures : types, échéance et statut, échelle de la frise, formats
+  domain/      règles pures : types, échéance et statut, tri, lecture validée, formats
   data/        achats.json
   services/    AchatRepository (pattern Repository) et ses sources
   components/  design system, chaque composant avec sa story
@@ -48,15 +49,15 @@ src/
 
 - **React + TypeScript strict avec Vite** : justifié dans l'ADR-001 de [`docs/TRD.md`](docs/TRD.md).
 - **Repository** : les pages lisent les achats via l'interface `AchatRepository`, sans savoir s'ils viennent du JSON ou du `localStorage`.
-- **Observer** (lot 5) : `SuivisStore` synchronise les épingles entre l'en-tête, la frise et le détail.
+- **Observer** (lot 5) : `SuivisStore` synchronise les épingles entre l'en-tête, la liste et le détail.
 - **Le statut n'est jamais stocké** : il est calculé avec la date du jour, passée en paramètre (testable).
 - **Données validées à la lecture** (`src/domain/lecture.ts`) : aucun cast sur le JSON ni sur le `localStorage`.
 
 ## Design
-Direction « Ligne de couverture », choisie parmi trois dans [l'atelier de direction artistique](docs/design/atelier.html). Palette cyanotype, polices auto-hébergées (Bricolage Grotesque, Atkinson Hyperlegible, Chivo Mono). Détail des tokens et contrastes : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+Direction « le Registre » : palette et polices de la direction « Ligne de couverture » de [l'atelier de direction artistique](docs/design/atelier.html), liste sobre, Rosette de Garantix sur le détail. Palette cyanotype, polices auto-hébergées (Bricolage Grotesque, Atkinson Hyperlegible, Chivo Mono). Détail des tokens et contrastes : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 ## Code réutilisé
-De mon projet Garantix : la règle de calcul de l'échéance et du statut (`src/domain/garantie.ts`, réécrite en français avec ses tests) et le seuil de 30 jours.
+De mon projet Garantix : la règle de calcul de l'échéance et du statut (`src/domain/garantie.ts`, réécrite en français avec ses tests), le seuil de 30 jours et la géométrie guilloché de la Rosette (`src/components/Rosette/geometrie.ts`).
 
 ## Documentation
 [`AGENTS.md`](AGENTS.md) · [`docs/PRD.md`](docs/PRD.md) · [`docs/TRD.md`](docs/TRD.md) · [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) · [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) · [`docs/AUDITS.md`](docs/AUDITS.md) · skill [`composant-ds`](.claude/skills/composant-ds/SKILL.md)
