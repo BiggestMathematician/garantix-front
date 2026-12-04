@@ -3,7 +3,7 @@ import { serialiserJsonLd, URL_SITE, type JsonLd } from '../domain/seo'
 type SeoProps = {
   titre: string
   description: string
-  /** Chemin après la base, par exemple « /achats/pixel-9 » ; '' pour l'accueil. */
+  /** Chemin après la base, par exemple « /achats/pixel-9 » ; « / » pour l'accueil. */
   chemin: string
   /** false pour les pages sans intérêt pour un moteur (modification, introuvable). */
   indexer?: boolean

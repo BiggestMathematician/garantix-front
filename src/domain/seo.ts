@@ -5,7 +5,7 @@ export const URL_SITE = 'https://biggestmathematician.github.io/garantix-front'
 
 export const urlAchat = (slug: string): string => `${URL_SITE}/achats/${slug}`
 
-type JsonLd = Record<string, unknown>
+export type JsonLd = Record<string, unknown>
 
 /** Schema.org Product : la garantie est portée par l'offre (Offer.warranty → WarrantyPromise). */
 export function jsonLdAchat(achat: Achat): JsonLd {
