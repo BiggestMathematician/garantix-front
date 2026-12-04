@@ -13,6 +13,8 @@ App web sans backend qui tient un coffre de garanties : liste d'achats, statut d
 - TypeScript strict. Aucun `any` ; si inévitable, commentaire `// any: <raison>` sur la même ligne.
 - Aucune valeur en dur dans le CSS : couleurs, espacements, tailles, rayons, durées viennent de `src/styles/tokens.css`.
 - Tout composant de `src/components/` a sa story Storybook.
+- Un token de `:root` ne référence jamais une variable posée plus bas dans l'arbre (`--tone`) : utiliser `currentcolor`.
+- Aucune dépendance ajoutée sans sa ligne dans `docs/TRD.md`.
 - HTML sémantique d'abord ; ARIA seulement quand le HTML ne suffit pas. Tout est utilisable au clavier.
 - Le domaine (`src/domain/`) est pur : pas de React, pas de DOM, pas de `localStorage`. La date du jour est un paramètre.
 - Un lot à la fois, plan validé avant le code. Ne rien ajouter hors du lot en cours.
