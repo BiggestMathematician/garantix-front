@@ -1,7 +1,6 @@
 import { RadioGroup } from '../components/RadioGroup/RadioGroup'
 import { Switch } from '../components/Switch/Switch'
 import type { Theme } from '../domain/preferences'
-import { RACCOURCIS } from '../domain/raccourcis'
 import { usePreferences } from '../hooks/usePreferences'
 import type { PreferencesStore } from '../services/PreferencesStore'
 import styles from './Parametres.module.css'
@@ -26,7 +25,6 @@ export function Parametres({ preferences }: ParametresProps) {
       <Seo titre="Paramètres — Garantix" description="Thème, contraste et raccourcis clavier de Garantix." chemin="/parametres" indexer={false} />
       <header className={styles.intro}>
         <h1 className={styles.title}>Paramètres</h1>
-        <p className={styles.lead}>Appliqués tout de suite, gardés dans ce navigateur.</p>
       </header>
 
       <section className={styles.section} aria-labelledby="affichage-titre">
@@ -37,7 +35,6 @@ export function Parametres({ preferences }: ParametresProps) {
         <Switch
           id="contraste"
           label="Contraste renforcé"
-          description="Assombrit les textes secondaires, les couleurs de statut et les filets : chaque texte dépasse un contraste de 7:1 (niveau AAA)."
           actif={p.contrasteRenforce}
           onChange={(contrasteRenforce) => preferences.modifier({ contrasteRenforce })}
         />
@@ -54,16 +51,6 @@ export function Parametres({ preferences }: ParametresProps) {
           actif={p.raccourcis}
           onChange={(raccourcis) => preferences.modifier({ raccourcis })}
         />
-        <dl className={styles.raccourcis}>
-          {RACCOURCIS.map((r) => (
-            <div key={r.touche}>
-              <dt>
-                <kbd>{r.touche}</kbd>
-              </dt>
-              <dd>{r.libelle}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </div>
   )
