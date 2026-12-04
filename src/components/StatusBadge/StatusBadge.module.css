@@ -2,9 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--tone);
   font-size: var(--text-sm);
-  font-weight: var(--weight-strong);
 }
 
 .couvert {
@@ -19,19 +17,22 @@
   --tone: var(--color-danger);
 }
 
-.swatch {
+.icone {
   flex: none;
-  inline-size: var(--swatch-width);
-  block-size: var(--swatch-height);
-  border-radius: var(--radius);
-  background: var(--tone);
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.expire .swatch {
-  border: var(--border-width) solid var(--tone);
-  background: var(--hatch);
+.libelle {
+  color: var(--tone);
+  font-weight: var(--weight-strong);
 }
 
 .detail {
-  font-weight: var(--weight-regular);
+  color: var(--color-muted);
 }
