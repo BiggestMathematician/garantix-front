@@ -41,6 +41,10 @@
   line-height: var(--leading-tight);
 }
 
+.cta {
+  margin-inline-start: auto;
+}
+
 .tagline {
   color: var(--color-muted);
   font-family: var(--font-mono);

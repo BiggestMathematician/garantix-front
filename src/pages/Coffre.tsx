@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { classesBouton } from '../components/Button/classes'
 import { EmptyState } from '../components/EmptyState/EmptyState'
 import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
 import { LIBELLES_CATEGORIE } from '../domain/achat'
@@ -31,7 +33,16 @@ export function Coffre({ repository, aujourdhui }: CoffreProps) {
       </header>
 
       {lignes.length === 0 ? (
-        <EmptyState titre="Le coffre est vide">Tracez une première garantie pour la voir apparaître ici.</EmptyState>
+        <EmptyState
+          titre="Le coffre est vide"
+          action={
+            <Link to="/tracer" className={classesBouton()}>
+              Tracer une garantie
+            </Link>
+          }
+        >
+          Tracez une première garantie pour la voir apparaître ici.
+        </EmptyState>
       ) : (
         <ol className={styles.list} aria-label="Achats, de l’échéance la plus proche à la plus ancienne">
           {lignes.map(({ achat, etat }) => (

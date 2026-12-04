@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
+import { classesBouton } from './components/Button/classes'
 import { Coffre } from './pages/Coffre'
 import { Detail } from './pages/Detail'
 import { Introuvable } from './pages/Introuvable'
+import { Modifier } from './pages/Modifier'
+import { Tracer } from './pages/Tracer'
 import { coffre } from './services/coffre'
 import styles from './App.module.css'
 
@@ -14,14 +17,15 @@ export default function App() {
   const main = useRef<HTMLElement>(null)
   const premierRendu = useRef(true)
 
-  // Après une navigation, le focus va au contenu, comme lors d'un vrai changement de page.
+  // Après une navigation, le focus va au contenu (ou au message marqué data-focus), comme lors d'un vrai changement de page.
   useEffect(() => {
     if (premierRendu.current) {
       premierRendu.current = false
       return
     }
     window.scrollTo(0, 0)
-    main.current?.focus()
+    const cible = main.current?.querySelector<HTMLElement>('[data-focus]') ?? main.current
+    cible?.focus()
   }, [pathname])
 
   return (
@@ -34,11 +38,16 @@ export default function App() {
           Garantix
         </Link>
         <p className={styles.tagline}>Le coffre de vos garanties</p>
+        <Link to="/tracer" className={classesBouton('primary', styles.cta)}>
+          Tracer une garantie
+        </Link>
       </header>
       <main id="contenu" ref={main} className={styles.main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Coffre repository={coffre} aujourdhui={aujourdhui} />} />
+          <Route path="/tracer" element={<Tracer repository={coffre} aujourdhui={aujourdhui} />} />
           <Route path="/achats/:slug" element={<Detail repository={coffre} aujourdhui={aujourdhui} />} />
+          <Route path="/achats/:slug/modifier" element={<Modifier repository={coffre} aujourdhui={aujourdhui} />} />
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>
