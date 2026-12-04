@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { authentifier, lireUtilisateurs, validerIdentifiants } from './compte'
+import { authentifier, cheminDeRetour, lireUtilisateurs, validerIdentifiants } from './compte'
 
 describe('lireUtilisateurs', () => {
   it('garde les comptes bien formés et normalise l’email', () => {
@@ -33,5 +33,17 @@ describe('authentifier', () => {
 
   it('refuse un mauvais mot de passe', () => {
     expect(authentifier(comptes, { email: 'camille@garantix.demo', motDePasse: 'Garantix' })).toBeNull()
+  })
+})
+
+describe('cheminDeRetour', () => {
+  it('ramène à la page demandée, sinon au coffre', () => {
+    expect(cheminDeRetour('/achats/pixel-9')).toBe('/achats/pixel-9')
+    expect(cheminDeRetour(null)).toBe('/coffre')
+  })
+
+  it('refuse une autre origine', () => {
+    expect(cheminDeRetour('//exemple.fr')).toBe('/coffre')
+    expect(cheminDeRetour('https://exemple.fr')).toBe('/coffre')
   })
 })

@@ -40,3 +40,6 @@ export function validerIdentifiants({ email, motDePasse }: Identifiants, inscrip
 export function authentifier(utilisateurs: Utilisateur[], { email, motDePasse }: Identifiants): Utilisateur | null {
   return utilisateurs.find((u) => u.email === normaliserEmail(email) && u.motDePasse === motDePasse) ?? null
 }
+
+/** Où aller après la connexion : un chemin interne seulement, jamais une autre origine ; le coffre par défaut. */
+export const cheminDeRetour = (v: string | null): string => (v?.startsWith('/') && !v.startsWith('//') ? v : '/coffre')
