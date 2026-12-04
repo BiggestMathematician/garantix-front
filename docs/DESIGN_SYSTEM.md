@@ -1,72 +1,102 @@
 # Design system — Garantix
 
-Direction reprise de Garantix : papier, encre, vermillon. Filets de 1 px, deux familles de caractères, une jauge guilloché comme signature. Sobre, typographique, sans image photographique.
+Direction retenue le 4 décembre 2026 : **la Ligne de couverture** (choix fait dans l'atelier `docs/design/atelier.html`, parmi trois directions).
 
-## Tokens
-Deux niveaux dans `src/styles/tokens.css` : les **primitives** (valeurs brutes, jamais utilisées dans un composant) et les **sémantiques** (rôle, seules utilisables dans les CSS Modules). Le mode sombre ne redéfinit que les sémantiques.
+## L'idée
+Une garantie est une durée : on la dessine comme telle. Chaque achat est une barre, du jour d'achat à l'échéance. Une aiguille « aujourd'hui » traverse tout le coffre : ce qu'elle touche est couvert, ce qui est à sa gauche est fini. On répond à la question de l'app (« qu'est-ce qui est encore couvert ? ») d'un seul regard, avant de lire.
+
+La palette vient du cyanotype, un tirage photographique dont l'image dépend d'un temps d'exposition : le temps rendu visible. Bleu de Prusse sur papier en clair ; papier sur bleu de Prusse en sombre.
+
+## Principes
+1. **Le temps est l'axe.** Une position horizontale est toujours une date. Rien d'autre ne se place sur cet axe.
+2. **Toujours écrit, jamais seulement dessiné.** Chaque barre a son équivalent texte : statut, échéance, jours restants. La frise est un élément de liste, jamais un `canvas`.
+3. **Trois statuts, trois formes.** Couvert : barre pleine. Expire bientôt : barre pleine ocre. Expiré : barre hachurée. La couleur n'est jamais seule.
+4. **Une seule audace.** L'aiguille, en couleur d'accent, est le seul élément vif de la page. Le reste est calme.
+
+## Tokens (`src/styles/tokens.css`)
+Deux niveaux : les **primitives** (valeurs brutes nommées par teinte, utilisées uniquement dans `tokens.css`) et les **sémantiques** (nommées par rôle, les seules autorisées dans les composants). Le mode sombre ne redéfinit que les sémantiques. Stylelint refuse toute valeur en dur dans `src/components/` et `src/pages/`.
 
 ### Couleurs
-| Token sémantique | Clair | Sombre | Usage |
+| Token | Clair | Sombre | Rôle |
 |---|---|---|---|
-| `--color-bg` | `#ffffff` | `#121211` | Fond de page |
-| `--color-bg-raised` | `#f6f5f1` | `#1c1c1a` | Cartes, panneaux |
-| `--color-text` | `#0d0d0c` | `#f2f1ec` | Texte principal |
-| `--color-text-muted` | `#5a5a57` | `#a8a7a0` | Texte secondaire, bordures de champ |
-| `--color-decor` | `#9b9b96` | `#6b6a65` | Filets et motifs décoratifs **uniquement** |
-| `--color-accent` | `#c2321a` | `#ef6a4f` | Liens, focus, actions, statut Expirée |
-| `--color-warning` | `#8a6a10` | `#d9b14a` | Statut Bientôt expirée |
-| `--color-success` | `#2f6b3a` | `#7cc48a` | Statut Active |
-| `--color-line` | encre à 13 % | papier à 16 % | Filets |
+| `--color-bg` | `#f4f7fb` | `#0d2747` | Fond de page |
+| `--color-raised` | `#ffffff` | `#133258` | Panneaux, champs |
+| `--color-text` | `#0e1f3a` | `#eef4ff` | Texte principal |
+| `--color-muted` | `#4a5b78` | `#a9bedf` | Texte secondaire, bordures de champ |
+| `--color-decor` | `#b9c8de` | `#2e5583` | Graduations de la frise, jamais du texte |
+| `--color-accent` | `#1f4fa3` | `#9fd0ff` | Aiguille, liens, actions, focus |
+| `--color-on-accent` | `#ffffff` | `#0d2747` | Texte sur fond d'accent |
+| `--color-danger` | `#b4232f` | `#ff9b9b` | Statut Expiré |
+| `--color-warning` | `#8a5d00` | `#ffd27a` | Statut Expire bientôt |
+| `--color-success` | `#1d6b52` | `#8fe3c0` | Statut Couvert |
+| `--color-line` | texte à 16 % | texte à 16 % | Filets |
 
 ### Contrastes vérifiés (WCAG 2.1, RGAA 3.2 et 3.3)
-| Couleur | Sur `bg` clair | Sur `bg-raised` clair | Sur `bg` sombre | Sur `bg-raised` sombre |
+| Couleur | Sur `bg` clair | Sur `raised` clair | Sur `bg` sombre | Sur `raised` sombre |
 |---|---|---|---|---|
-| text | 19.44 | 17.82 | 16.57 | 15.09 |
-| text-muted | 6.92 | 6.34 | 7.77 | 7.07 |
-| accent | 5.58 | 5.11 | 6.11 | 5.56 |
-| warning | 5.06 | 4.64 | 9.23 | 8.40 |
-| success | 6.39 | 5.86 | 9.03 | 8.23 |
-| decor | 2.79 ✗ | 2.56 ✗ | 3.46 ✗ | 3.15 ✗ |
+| text | 15.32 | 16.46 | 13.60 | 11.71 |
+| muted | 6.39 | 6.87 | 7.95 | 6.84 |
+| accent | 7.22 | 7.76 | 9.25 | 7.96 |
+| danger | 6.07 | 6.52 | 7.45 | 6.41 |
+| warning | 5.36 | 5.76 | 10.55 | 9.08 |
+| success | 5.96 | 6.41 | 9.95 | 8.56 |
+| on-accent sur accent | 7.76 | | 9.25 | |
 
-Tout texte atteint 4.5:1. `--color-decor` échoue : il est interdit pour du texte et pour les bordures de champ (qui utilisent `--color-text-muted`, ≥ 3:1).
-
-Un statut n'est jamais porté par la couleur seule : toujours un libellé texte (RGAA 3.1).
+Tout texte dépasse 4.5:1. `--color-decor` n'a pas d'exigence de contraste car il ne porte aucune information.
 
 ### Typographie
-| Token | Valeur | Usage |
+| Token | Valeur | Rôle |
 |---|---|---|
-| `--font-display` | serif système (`ui-serif, Georgia, serif`) | Titres |
-| `--font-text` | mono système (`ui-monospace, "SF Mono", Menlo, monospace`) | Texte, données |
-| `--text-sm` · `--text-md` · `--text-lg` · `--text-xl` · `--text-2xl` | `0.875rem` · `1rem` · `1.25rem` · `clamp(1.5rem, 3vw, 2rem)` · `clamp(2rem, 6vw, 3.5rem)` | Échelle |
-| `--leading-tight` · `--leading-body` | `1.15` · `1.6` | Interlignage |
+| `--font-display` | Bricolage Grotesque (variable) | Titres, noms de produits |
+| `--font-text` | Atkinson Hyperlegible | Texte courant. Dessinée par le Braille Institute pour les basses visions |
+| `--font-mono` | Chivo Mono | Dates, jours, compteurs |
+| `--text-sm` → `--text-xl` | `0.8` · `1` · `1.25` · `1.563` rem | Échelle de ratio 1.25 (tierce majeure) |
+| `--text-2xl`, `--text-display` | `clamp()` | Titres de page, fluides de 320 à 1440 px |
+| `--leading-tight` · `--leading-body` | `1.15` · `1.55` | Interlignage |
+| `--measure` | `65ch` | Longueur de ligne maximale |
 
-Taille de base 1rem (respecte le réglage du navigateur). Polices système : aucun fichier de police à télécharger.
+Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4 fichiers, environ 88 ko en tout. Aucune requête vers un service tiers.
 
-### Espacements, rayons, mouvement
+### Espacement, formes, mouvement
 | Token | Valeur |
 |---|---|
-| `--space-1` à `--space-8` | `0.25rem` `0.5rem` `0.75rem` `1rem` `1.5rem` `2rem` `3rem` `4rem` |
+| `--space-1` → `--space-8` | `0.25` `0.5` `0.75` `1` `1.5` `2` `3` `4` rem |
 | `--gutter` | `clamp(1rem, 4vw, 4rem)` |
-| `--radius-sm` · `--radius-pill` | `2px` · `999px` |
+| `--page-max` | `72rem` |
+| `--radius` | `2px` |
 | `--border` | `1px solid var(--color-line)` |
-| `--focus-ring` | `2px solid var(--color-accent)`, décalage `3px` |
-| `--duration` · `--ease` | `200ms` · `cubic-bezier(0.16, 1, 0.3, 1)` |
+| `--focus-ring` · `--focus-offset` | `2px solid var(--color-accent)` · `3px` |
+| `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
+| `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
+| `--bar-height` · `--needle-width` | `1rem` · `2px` |
+| `--hatch` | hachures à 45° dans la couleur `--tone` du statut |
 
-`prefers-reduced-motion: reduce` ramène `--duration` à `0ms`.
+### Thèmes
+Clair par défaut, sombre si le système le demande. L'attribut `data-theme="clair"` ou `"sombre"` sur `<html>` force un thème (bonus, lot 9).
 
-### Points de rupture
-Mobile d'abord. Les grilles utilisent `repeat(auto-fill, minmax(min(100%, 18rem), 1fr))`, sans media query quand c'est possible. Une seule rupture nommée : `48rem` (en-tête et page détail en deux colonnes).
+### Mise en page
+Mobile d'abord. La frise passe de deux colonnes (libellé | piste) à une seule sous `35rem` de conteneur, avec des container queries : le composant s'adapte à sa place, pas à l'écran.
 
 ## Composants
 | Composant | Rôle | Lot |
 |---|---|---|
-| `Button` | Action, variantes `primary` / `ghost`, taille de cible ≥ 44 px | 0 |
-| `StatusBadge` | Libellé du statut de garantie, couleur + texte | 0 |
-| `Rosette` | Jauge guilloché : pétales = années, anneaux allumés = part restante | 2 |
-| `AchatCard` | Carte d'un achat dans la liste, lien vers le détail | 1 |
-| `EmptyState` | Message de liste vide ou sans résultat, avec action | 1 |
-| `FollowToggle` | Bouton « Suivre », `aria-pressed` | 5 |
+| `Button` | Action. Variantes `primary` et `ghost`. Rendu en `<a>` si `href` | 0 |
+| `StatusBadge` | Statut de garantie : pastille en forme de barre (pleine ou hachurée) + libellé | 0 |
+| `CoverageAxis` | Axe des années, partagé par toutes les lignes | 1 |
+| `CoverageRow` | Une ligne de la frise : produit, barre, aiguille, statut écrit | 1 |
+| `EmptyState` | Liste vide ou sans résultat, avec une action | 1 |
+| `CoverageDetail` | Frise d'un achat mois par mois (page détail) | 2 |
+| `FollowToggle` | « Épingler », `aria-pressed` | 5 |
 | `Field` | Libellé, champ, aide et erreur liés | 4 |
 | `FilterBar` | Recherche, catégorie, statut, compteur `aria-live` | 6 |
 
-Chaque composant : un dossier `src/components/Nom/` avec `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état (dont erreur, vide, désactivé).
+Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
+
+## Vocabulaire de l'interface
+| Concept | Mot affiché |
+|---|---|
+| Favori | Épingler / Épinglé ; compteur « Épingles » |
+| Statut actif | Couvert |
+| Statut bientôt expiré | Expire bientôt |
+| Statut expiré | Expiré |
+| Proposer un élément | Tracer une garantie |
