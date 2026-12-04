@@ -6,7 +6,7 @@ type Fenetre = { addEventListener(type: 'storage', ecouteur: (evenement: { key: 
 
 /**
  * Pattern Observer : le store est le sujet, chaque composant qui affiche les épingles est un abonné.
- * Le compteur de l'en-tête, la liste et le détail restent synchronisés sans se passer d'état, même entre deux onglets.
+ * Le résumé du coffre, la liste et le détail restent synchronisés sans se passer d'état, même entre deux onglets.
  */
 export class EpinglesStore {
   readonly #stockage: Stockage | null

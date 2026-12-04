@@ -24,6 +24,7 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
     epinglees,
   )
   const couverts = lignes.filter(({ etat }) => etat.statut !== 'EXPIRE').length
+  const nbEpingles = lignes.filter(({ achat }) => epinglees.has(achat.slug)).length
 
   return (
     <div className={styles.page}>
@@ -36,6 +37,7 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
         <h1 className={styles.title}>Le coffre</h1>
         <p className={styles.lead}>
           {lignes.length} achats, dont {couverts} encore couverts au {dateLongue(aujourdhui)}.
+          {nbEpingles > 0 && ` ${nbEpingles} épinglé${nbEpingles > 1 ? 's' : ''}.`}
         </p>
       </header>
 
