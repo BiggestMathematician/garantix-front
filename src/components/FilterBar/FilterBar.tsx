@@ -19,6 +19,12 @@ export function FilterBar({ filtres, categories, resultats, total, onChange }: F
   const changer = (cle: 'recherche' | 'categorie') => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     onChange({ ...filtres, [cle]: e.target.value })
 
+  // Le bouton disparaît une fois les filtres vidés : le focus repart sur la recherche au lieu de se perdre.
+  function reinitialiser() {
+    onChange(AUCUN_FILTRE)
+    document.getElementById('filtre-recherche')?.focus()
+  }
+
   return (
     <form role="search" aria-label="Filtrer le coffre" className={styles.barre} onSubmit={(e) => e.preventDefault()}>
       <div className={styles.champs}>
@@ -59,7 +65,7 @@ export function FilterBar({ filtres, categories, resultats, total, onChange }: F
           {actif && `${resultats} achat${resultats > 1 ? 's' : ''} sur ${total}`}
         </p>
         {actif && (
-          <Button variant="ghost" onClick={() => onChange(AUCUN_FILTRE)}>
+          <Button variant="ghost" onClick={reinitialiser}>
             Réinitialiser
           </Button>
         )}
