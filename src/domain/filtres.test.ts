@@ -33,29 +33,26 @@ describe('filtrer', () => {
     expect(produits({})).toHaveLength(4)
   })
 
-  it('cherche dans le produit, la marque et le vendeur, sans accent ni casse', () => {
+  it('cherche dans le produit, la marque, la catégorie et le vendeur, sans accent ni casse', () => {
     expect(produits({ recherche: 'refrigerateur' })).toEqual(['Réfrigérateur combiné'])
     expect(produits({ recherche: 'BOSCH' })).toEqual(['Lave-linge Série 6', 'Perceuse GSR 18V'])
     expect(produits({ recherche: 'leroy' })).toEqual(['Perceuse GSR 18V'])
+    expect(produits({ recherche: 'electromenager' })).toEqual(['Réfrigérateur combiné', 'Lave-linge Série 6'])
   })
 
   it('exige chaque mot de la recherche', () => {
     expect(produits({ recherche: 'bosch darty' })).toEqual(['Lave-linge Série 6'])
   })
 
-  it('filtre par catégorie quelle que soit son écriture', () => {
-    expect(produits({ categorie: 'electromenager' })).toEqual(['Réfrigérateur combiné', 'Lave-linge Série 6'])
-  })
-
-  it('combine catégorie, statut et recherche', () => {
-    expect(produits({ categorie: 'Électroménager', statut: 'COUVERT' })).toEqual(['Réfrigérateur combiné'])
-    expect(produits({ categorie: 'Maison', statut: 'EXPIRE' })).toEqual([])
+  it('combine recherche et statut', () => {
+    expect(produits({ recherche: 'électroménager', statut: 'COUVERT' })).toEqual(['Réfrigérateur combiné'])
+    expect(produits({ recherche: 'maison', statut: 'EXPIRE' })).toEqual([])
   })
 })
 
 describe('filtres dans l’adresse', () => {
   it('fait l’aller-retour sans perte', () => {
-    const f = { recherche: 'bosch', categorie: 'Maison', statut: 'COUVERT' as const }
+    const f = { recherche: 'bosch', statut: 'COUVERT' as const }
     expect(lireFiltres(ecrireFiltres(f))).toEqual(f)
   })
 
