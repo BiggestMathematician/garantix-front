@@ -1,16 +1,31 @@
 # Audits — Garantix Front
 
-À remplir au lot 8. Pages mesurées : Coffre (`/`) et Détail (`/achats/<slug>`).
+Mesures du 4 décembre 2026, pages Coffre (`/`) et Détail (`/achats/pixel-9`). Données brutes : [`audits/mesures-2026-12-04.json`](audits/mesures-2026-12-04.json).
+
+## Conditions de mesure
+- **Outil** : [lighthouse-plugin-ecoindex](https://github.com/cnumr/lighthouse-plugin-ecoindex) 7.4.2 du collectif Green IT, qui lance Lighthouse 13.4.1 et calcule l'EcoIndex dans la même passe.
+- **Navigateur** : Chrome local, profil vierge, cache vide, une page par mesure.
+- **Serveur** : build de production servi par `vite preview`. L'app n'est pas encore en ligne (GitHub Pages à activer) ; les mesures seront refaites sur l'adresse publique.
+- **Avant** : commit `a7ed70d`, reconstruit à part dans un worktree. **Après** : les deux optimisations ci-dessous.
+- **Reproduire** : `npm run build && npx vite preview --port 4174`, puis `npx lighthouse-plugin-ecoindex@7.4.2 collect -u http://localhost:4174/garantix-front/ -o html`.
 
 ## Éco-conception — EcoIndex
-| Page | Avant (note, DOM, requêtes, poids) | Après | Optimisation |
-|---|---|---|---|
-| Coffre | | | |
-| Détail | | | |
 
-### Choix justifiés
-1. **Polices auto-hébergées, sous-ensemble latin** : 4 fichiers woff2 (environ 88 ko), aucune requête vers un service tiers. Impact : …
-2. **Rosette en SVG calculé, données importées au build** (ADR-004) : aucune image, aucune requête de données à l'exécution. Impact : …
+| Page | Avant | Après | Écart |
+|---|---|---|---|
+| Coffre | **83 / A** · 306 éléments · 6 requêtes · 225 Ko · 1,34 g CO₂e · 2,01 cl | **84 / A** · 273 éléments · 6 requêtes · 181 Ko · 1,31 g CO₂e · 1,97 cl | DOM −11 %, poids −20 %, JS −31 % |
+| Détail | **90 / A** · 97 éléments · 7 requêtes · 247 Ko · 1,20 g CO₂e · 1,80 cl | **90 / A** · 97 éléments · 7 requêtes · 204 Ko · 1,20 g CO₂e · 1,80 cl | poids −17 %, JS −31 % |
+
+Poids transférés, JavaScript compris (avant 135 Ko, après 93 Ko compressés). La note EcoIndex bouge peu : les pages étaient déjà légères, et sa formule pondère surtout le nombre d'éléments du DOM ; la baisse du poids réel, elle, est nette.
+
+### Deux optimisations mesurées
+1. **Charger Base UI à la demande.** Composition du JavaScript du coffre avant : React DOM 68 Ko, Base UI 45 Ko, React Router 14 Ko, code de l'app 14 Ko (gzip). Base UI ne sert qu'au combobox de statut. Un aperçu identique (`StatusComboboxDiffere`) s'affiche d'abord ; Base UI n'est téléchargé qu'au focus, au clic ou au toucher sur ce champ. **Impact** : −42 Ko transférés sur chaque page, soit −20 % sur le coffre et −17 % sur le détail, qui ne filtre rien et ne le charge plus jamais. Le comportement ne change pas : le focus et l'ouverture demandée par le clic sont rendus au vrai combobox.
+2. **Ligne du coffre en grille nommée.** Le titre, le sous-titre et le statut sont placés par `grid-template-areas` au lieu de deux conteneurs `div` imbriqués. **Impact** : 2 éléments de moins par ligne, 306 → 273 éléments sur le coffre (−11 %). C'est le critère qui pèse le plus dans la formule EcoIndex (coefficient 3 sur 6), et il grandit avec le coffre. Le rendu est identique de 320 à 1440 px.
+
+### Choix de conception, dès le départ
+- **Polices auto-hébergées, sous-ensemble latin** : 3 fichiers chargés sur le coffre (75 Ko), aucune requête vers un service tiers.
+- **Aucune image** : la Rosette et les icônes sont du SVG calculé ou inline.
+- **Données importées au build et pages pré-rendues** (ADR-003, ADR-004) : aucune requête de données à l'exécution, contenu lisible sans JavaScript.
 
 ## Accessibilité — audit RGAA
 Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → tracer une nouvelle garantie.
@@ -28,20 +43,27 @@ Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → 
 | 12.6 Zones | `header`, `nav` « Principale », `main`, `footer` | Conforme | `nav` ajouté au lot 3 |
 | WCAG 2.1.4 Raccourcis à une touche | Ignorés pendant la saisie, désactivables dans les Paramètres, annoncés par `aria-keyshortcuts` | Conforme | — |
 
-Navigation au clavier (vérifiée le 04/12) : ordre de tabulation sur le coffre = lien d'évitement, Garantix, Paramètres, Tracer, recherche, statut, puis pour chaque ligne le produit et son épingle. Raccourcis testés : `/` (recherche), `n`, `c`, `e`, `m`, `?` (aide ; Échap ferme et rend le focus). Aucune frappe interceptée dans un champ texte. Rendu vérifié à 320 et 1280 px, en clair, en sombre et en contraste renforcé.
+Navigation au clavier (vérifiée le 04/12) : ordre de tabulation sur le coffre = lien d'évitement, Garantix, Paramètres, Tracer, recherche, statut, puis pour chaque ligne le produit et son épingle. Raccourcis testés : `/` (recherche), `n`, `c`, `e`, `m`, `?` (aide ; Échap ferme et rend le focus). Aucune frappe interceptée dans un champ texte. Rendu vérifié à 320, 768 et 1280 px, en clair, en sombre et en contraste renforcé. Revérifié après le chargement à la demande du combobox : focus conservé au clavier, liste ouverte au clic.
 
 ## Lighthouse
-| Page | Performance | Accessibilité | Bonnes pratiques | SEO |
-|---|---|---|---|---|
-| Coffre | | | | |
-| Détail | | | | |
+Même passe que l'EcoIndex, avant comme après.
+
+| Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP |
+|---|---|---|---|---|---|
+| Coffre | 100 | 100 | 100 | 100 | 0,5 s |
+| Détail | 100 | 100 | 100 | 100 | 0,5 s |
 
 ## Données structurées
-Outil : validator.schema.org et test des résultats enrichis Google.
 
 | Page | Type | Résultat |
 |---|---|---|
-| Accueil | `ItemList` des 16 pages produit | |
-| Détail | `Product` + `Offer` + `WarrantyPromise` (durée en `QuantitativeValue`, `unitCode` `ANN`) | |
+| Accueil | `ItemList` des 16 pages produit | Valide, 16 éléments numérotés |
+| Détail (×16) | `Product` + `Offer` + `WarrantyPromise` (durée en `QuantitativeValue`, `unitCode` `ANN`) | Valide sur les 16 pages |
 
-Le JSON-LD est présent dans le HTML pré-rendu (`dist/achats/<slug>.html`), sans JavaScript. Échappement de `<` testé contre l'injection d'un `</script>` saisi par l'utilisateur.
+**Vérification locale** (04/12) : pour les 17 pages pré-rendues, un seul bloc JSON-LD, JSON bien formé, contexte `https://schema.org`, et pour chaque produit : `name`, `brand`, `url` absolue, `Offer` en euros, `WarrantyPromise` avec une durée entière en années. Résultat : 17/17.
+
+**Point d'attention** : l'enceinte Sonos (un cadeau, sans prix) a une offre sans `price`. C'est valide pour schema.org ; le test des résultats enrichis de Google le signalerait comme avertissement.
+
+**À faire une fois l'app en ligne** : passer une page produit dans [validator.schema.org](https://validator.schema.org) et dans le test des résultats enrichis de Google, et reporter le résultat ici.
+
+Le JSON-LD est dans le HTML pré-rendu, sans JavaScript. L'échappement de `<` est testé contre l'injection d'un `</script>` saisi par l'utilisateur.
