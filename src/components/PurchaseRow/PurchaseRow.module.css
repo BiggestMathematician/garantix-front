@@ -57,6 +57,11 @@
   gap: var(--space-4);
 }
 
+.actions {
+  position: relative;
+  z-index: 1;
+}
+
 .arrow {
   color: var(--color-accent);
   font-size: var(--text-lg);

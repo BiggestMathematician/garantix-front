@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router'
+import { PinToggle } from '../PinToggle/PinToggle'
 import { PurchaseRow } from './PurchaseRow'
 
 const meta = {
@@ -27,6 +28,10 @@ export const Couvert: Story = {
 
 export const Expire: Story = {
   args: { titre: 'Lave-linge Série 6', sousTitre: 'Bosch · Électroménager', statut: 'EXPIRE', resume: 'le 12 mars 2026, depuis 267 jours' },
+}
+
+export const AvecEpingle: Story = {
+  args: { actions: <PinToggle compact epingle produit="iPhone 15" onBasculer={() => {}} /> },
 }
 
 export const TitreLong: Story = {

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { StatutGarantie } from '../../domain/garantie'
 import { StatusBadge } from '../StatusBadge/StatusBadge'
@@ -10,10 +11,12 @@ export type PurchaseRowProps = {
   /** « jusqu'au 9 déc. 2026, plus que 5 jours ». */
   resume: string
   to: string
+  /** Commandes posées au-dessus du lien étiré, par exemple le bouton d'épingle. */
+  actions?: ReactNode
 }
 
 /** Une ligne du coffre, cliquable sur toute sa surface ; le lien ne porte que le nom du produit. */
-export function PurchaseRow({ titre, sousTitre, statut, resume, to }: PurchaseRowProps) {
+export function PurchaseRow({ titre, sousTitre, statut, resume, to, actions }: PurchaseRowProps) {
   return (
     <article className={styles.row}>
       <div className={styles.ident}>
@@ -24,12 +27,13 @@ export function PurchaseRow({ titre, sousTitre, statut, resume, to }: PurchaseRo
         </h2>
         <p className={styles.meta}>{sousTitre}</p>
       </div>
-      <p className={styles.status}>
+      <div className={styles.status}>
         <StatusBadge statut={statut} detail={resume} />
+        {actions && <div className={styles.actions}>{actions}</div>}
         <span className={styles.arrow} aria-hidden="true">
           →
         </span>
-      </p>
+      </div>
     </article>
   )
 }
