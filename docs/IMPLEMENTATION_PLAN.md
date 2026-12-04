@@ -15,16 +15,16 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 
 | Lot | Contenu | Exigences | Date |
 |---|---|---|---|
-| 0 ✅ | Vite + React + TS strict, ESLint, Stylelint, `tokens.css`, Storybook qui démarre, `Button` et `StatusBadge` avec stories, `achats.json` (16 achats) et types, domaine garantie porté de Garantix avec tests | — | 27/11 |
-| 1 ✅ | Page Coffre : `AchatCard`, `EmptyState`, grille responsive, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
-| 2 | Routing, page Détail avec `Rosette`, page Introuvable, titre et description par page | EX-03 | 04/12 |
+| 0 ✅ | Vite + React + TS strict, oxlint, Stylelint, `tokens.css`, Storybook qui démarre, `Button` et `StatusBadge` avec stories, `achats.json` (16 achats) et types, domaine garantie porté de Garantix avec tests | — | 27/11 |
+| 1 ✅ | Page Coffre : `CoverageAxis`, `CoverageRow`, `EmptyState`, frise responsive en container queries, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
+| 2 | Routing, page Détail avec `CoverageDetail`, page Introuvable, titre et description par page | EX-03 | 04/12 |
 | 3 | Passe responsive et accessibilité sur Coffre et Détail ; lien d'évitement, focus visible, landmarks | EX-06 | 04/12 |
-| 4 | `AchatRepository` (pattern Repository), `Field`, formulaire Enregistrer avec validation accessible | EX-05 | 04/12 |
-| 5 | `SuivisStore` (pattern Observer), `FollowToggle`, compteur dans l'en-tête | EX-04 | 04/12 |
+| 4 | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible | EX-05 | 04/12 |
+| 5 | `SuivisStore` (pattern Observer), `FollowToggle` (« Épingler »), compteur dans l'en-tête | EX-04 | 04/12 |
 | 6 | `FilterBar` : catégorie + statut + recherche, compteur `aria-live` | EX-02 | 04/12 |
 | 7 | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise`, `404.html` | SEO, GEO | 04/12 |
-| 8 | Audits : EcoIndex avant et après, RGAA du parcours « trouver un achat → le suivre → enregistrer un achat », Lighthouse, validation Schema.org ; corrections | Audits | 04/12 → 11/12 |
-| 9 | Bonus : mode sombre, page Mes suivis, tri | Bonus | si en avance |
+| 8 | Audits : EcoIndex avant et après, RGAA du parcours « trouver un achat → l'épingler → enregistrer un achat », Lighthouse, validation Schema.org ; corrections | Audits | 04/12 → 11/12 |
+| 9 | Bonus : mode sombre, page Mes épingles, tri | Bonus | si en avance |
 | — | Support de soutenance, gel du code | — | 11/12, 12h30 |
 
 ## Si je prends du retard

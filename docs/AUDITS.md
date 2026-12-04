@@ -13,7 +13,7 @@
 2. **Données importées au build et pages pré-rendues** (ADR-003, ADR-004) : aucune requête de données à l'exécution. Impact : …
 
 ## Accessibilité — audit RGAA
-Parcours : trouver un achat (filtres) → ouvrir le détail → le suivre → enregistrer un nouvel achat.
+Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → enregistrer un nouvel achat.
 
 | Critère | Constat | Statut | Correction |
 |---|---|---|---|
