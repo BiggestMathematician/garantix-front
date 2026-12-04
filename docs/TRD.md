@@ -19,7 +19,8 @@
 src/
   domain/       règles pures : types, calcul d'échéance et de statut, validation
   data/         achats.json (catalogue de démonstration)
-  services/     accès aux données : repository, store des suivis
+  services/     accès aux données : repository, store des épingles
+  hooks/        useEpingles : abonne un composant au store
   components/   composants du design system, chacun avec sa story
   pages/        Coffre, Détail, Enregistrer, Introuvable
   styles/       tokens.css, base.css
@@ -58,14 +59,14 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 **Problème** : un achat affiché peut venir de trois endroits : le JSON en lecture seule (EX-01), une modification locale d'un achat du JSON (EX-08) ou un achat ajouté (EX-05). Les pages ne doivent pas savoir d'où il vient, ni où l'écrire.
 **Solution** : deux interfaces, `AchatRepository { lister(); trouver(slug) }` et `AchatRepositoryModifiable` qui ajoute `ajouter(donnees)` et `modifier(slug, donnees)`. `CatalogueJson` lit le JSON ; deux `StockageLocal` tiennent chacun une liste validée dans le `localStorage` ; `CoffreRepository` les réunit : il applique les modifications par-dessus le catalogue, ajoute les achats de l'utilisateur, et choisit où écrire selon l'origine de l'achat. Le slug ne change jamais, pour que l'adresse partagée d'un achat reste valable. Le Coffre ne reçoit que l'interface de lecture, Tracer et Modifier l'interface d'écriture. Changer de source (une vraie API un jour) ne touche que cette couche.
 
-### Observer — `SuivisStore`
-**Problème** : le compteur de l'en-tête, les cartes et la page détail affichent les suivis (EX-04) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
-**Solution** : une classe `SuivisStore` (sujet) avec `subscribe(listener)`, `getSnapshot()`, `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. React s'y abonne avec `useSyncExternalStore`, l'API prévue pour les stores externes.
+### Observer — `EpinglesStore`
+**Problème** : le compteur de l'en-tête, les lignes du coffre et la page détail affichent les épingles (EX-04) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
+**Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par le hook `useEpingles`, qui appelle `useSyncExternalStore`, l'API prévue pour les stores externes.
 
 ## Clés localStorage
 | Clé | Contenu |
 |---|---|
-| `garantix:suivis` | `string[]` de slugs |
+| `garantix:epingles` | `string[]` de slugs épinglés (EX-04) |
 | `garantix:achats` | `Achat[]` ajoutés par l'utilisateur (EX-05) |
 | `garantix:modifications` | `Achat[]` du catalogue modifiés par l'utilisateur, même slug (EX-08) |
 | `garantix:theme` | `"clair" \| "sombre"` (bonus) |
@@ -75,7 +76,7 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 ## ADR
 
 ### ADR-001 — React plutôt que vanilla ou Vue
-- **Contexte** : l'app a des états partagés (filtres, suivis, formulaire) et une dizaine de composants à documenter dans Storybook. Garantix a déjà un front React (jauge Rosette, géométrie guilloché, calcul de garantie).
+- **Contexte** : l'app a des états partagés (filtres, épingles, formulaire) et une dizaine de composants à documenter dans Storybook. Garantix a déjà un front React (jauge Rosette, géométrie guilloché, calcul de garantie).
 - **Décision** : React 19 avec TypeScript.
 - **Raisons** : réutiliser mon propre code existant (cité dans le README) ; rendu déclaratif qui évite la synchronisation DOM à la main ; `useSyncExternalStore` pour brancher le pattern Observer proprement ; Storybook a son support le plus mûr pour React ; React 19 rend `<title>` et `<meta>` depuis les composants (EX-03).
 - **Conséquences** : ~60 ko gzip de runtime, compensés par le pré-rendu (ADR-003). Vanilla aurait été plus léger mais m'aurait fait réécrire routing, rendu et état ; Vue n'aurait rien permis de réutiliser.
