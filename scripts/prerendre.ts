@@ -21,6 +21,9 @@ function ecrire(fichier: string, contenu: string): void {
 // GitHub Pages sert /achats/pixel-9 depuis achats/pixel-9.html : pas de redirection vers une barre finale.
 const pages: [chemin: string, fichier: string][] = [
   ['/', 'index.html'],
+  ['/connexion', 'connexion.html'],
+  ['/inscription', 'inscription.html'],
+  ['/coffre', 'coffre.html'],
   ['/tracer', 'tracer.html'],
   ['/epingles', 'epingles.html'],
   ['/parametres', 'parametres.html'],
@@ -35,7 +38,7 @@ for (const [chemin, fichier] of pages) {
 // Repli pour les adresses inconnues du build (achats ajoutés par l'utilisateur) : l'app se rend dans le navigateur.
 ecrire('404.html', gabarit.replace('<!--tete-->', '<title>Garantix</title>').replace('<!--app-->', ''))
 
-const urls = pages.filter(([chemin]) => !['/tracer', '/epingles', '/parametres'].includes(chemin)).map(([chemin]) => `  <url><loc>${SITE}${chemin}</loc></url>`)
+const urls = pages.filter(([chemin]) => !['/connexion', '/inscription', '/tracer', '/epingles', '/parametres'].includes(chemin)).map(([chemin]) => `  <url><loc>${SITE}${chemin}</loc></url>`)
 ecrire('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 ecrire('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
