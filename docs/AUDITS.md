@@ -64,6 +64,6 @@ Même passe que l'EcoIndex, avant comme après.
 
 **Point d'attention** : l'enceinte Sonos (un cadeau, sans prix) a une offre sans `price`. C'est valide pour schema.org ; le test des résultats enrichis de Google le signalerait comme avertissement.
 
-**À faire une fois l'app en ligne** : passer une page produit dans [validator.schema.org](https://validator.schema.org) et dans le test des résultats enrichis de Google, et reporter le résultat ici.
+**Validation externe** (04/12) : le bloc JSON-LD de `/achats/pixel-9`, passé en extrait de code dans [validator.schema.org](https://validator.schema.org), donne 1 entité `Product`, **0 erreur, 0 avertissement** ; `Brand`, `Offer`, `WarrantyPromise` et `QuantitativeValue` sont reconnus. Le test des résultats enrichis de Google reste à passer une fois l'app en ligne.
 
 Le JSON-LD est dans le HTML pré-rendu, sans JavaScript. L'échappement de `<` est testé contre l'injection d'un `</script>` saisi par l'utilisateur.
