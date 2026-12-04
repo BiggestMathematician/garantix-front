@@ -74,6 +74,7 @@
   --target-min: 2.75rem;
   --opacity-disabled: 0.55;
   --textarea-min-height: 6rem;
+  --form-max: 48rem;
 
   --duration: 220ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
