@@ -1,0 +1,95 @@
+.row {
+  display: grid;
+  grid-template-areas:
+    "title"
+    "meta"
+    "track"
+    "state";
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding-block: var(--space-3);
+  border-bottom: var(--border);
+}
+
+.row[data-statut="COUVERT"] {
+  --tone: var(--color-success);
+}
+
+.row[data-statut="EXPIRE_BIENTOT"] {
+  --tone: var(--color-warning);
+}
+
+.row[data-statut="EXPIRE"] {
+  --tone: var(--color-danger);
+}
+
+@container (min-width: 35rem) {
+  .row {
+    grid-template-columns: var(--frise-label-width) minmax(0, 1fr);
+    grid-template-areas:
+      "title track"
+      "meta track"
+      ". state";
+  }
+}
+
+.title {
+  grid-area: title;
+  min-width: 0;
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.title a {
+  color: inherit;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: var(--space-1);
+}
+
+.title a:hover {
+  color: var(--color-accent);
+}
+
+.meta {
+  grid-area: meta;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.track {
+  grid-area: track;
+  position: relative;
+  height: var(--frise-track-height);
+  background-image: linear-gradient(to right, var(--color-decor) var(--border-width), transparent var(--border-width));
+  background-size: calc(100% / var(--annees)) 100%;
+}
+
+.bar {
+  position: absolute;
+  top: calc((var(--frise-track-height) - var(--bar-height)) / 2);
+  height: var(--bar-height);
+  border-radius: var(--radius);
+  color: var(--tone);
+  background: currentcolor;
+}
+
+.row[data-statut="EXPIRE"] .bar {
+  border: var(--border-width) solid currentcolor;
+  background: var(--hatch);
+}
+
+.needle {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-2));
+  border-left: var(--needle-width) solid var(--color-accent);
+}
+
+.state {
+  grid-area: state;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
