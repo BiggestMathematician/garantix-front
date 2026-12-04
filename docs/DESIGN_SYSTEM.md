@@ -94,7 +94,7 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `PinToggle` | « Épingler » : bouton bascule `aria-pressed`, icône seule dans la liste, icône et texte sur le détail ; son nom contient le produit (« Épingler iPhone 15 ») | 5 |
 | `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
 | `StatusCombobox` | Combobox du statut, structure du combobox shadcn/ui sur Base UI, habillé aux tokens ; options affichées avec `StatusBadge` ; × pour revenir à « Tous les statuts » | 6 |
-| `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand un filtre est actif | 6 |
+| `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand une recherche est active sans statut choisi : un seul effaceur à la fois, la croix du combobox suffit sinon | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
 

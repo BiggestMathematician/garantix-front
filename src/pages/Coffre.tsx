@@ -68,7 +68,7 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
           />
           {lignes.length === 0 ? (
             <EmptyState titre="Aucun achat ne correspond">
-              Essayez un autre mot ou un autre statut, ou repartez de zéro avec « Réinitialiser ».
+              Essayez un autre mot ou un autre statut.
             </EmptyState>
           ) : (
             <ol className={styles.list} aria-label="Achats : les épinglés d’abord, puis de l’échéance la plus proche à la plus ancienne">

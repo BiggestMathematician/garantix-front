@@ -14,6 +14,8 @@ export type FilterBarProps = {
 /** Recherche et statut, combinables ; le nombre de résultats est annoncé aux lecteurs d'écran. */
 export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProps) {
   const actif = filtreActif(filtres)
+  // Un seul effaceur à la fois : quand un statut est choisi, la croix du combobox suffit.
+  const reinitialisable = actif && filtres.statut === ''
 
   // Le bouton disparaît une fois les filtres vidés : le focus repart sur la recherche au lieu de se perdre.
   function reinitialiser() {
@@ -46,7 +48,7 @@ export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProp
         <p className={styles.compte} aria-live="polite" aria-atomic="true">
           {actif && `${resultats} achat${resultats > 1 ? 's' : ''} sur ${total}`}
         </p>
-        {actif && (
+        {reinitialisable && (
           <Button variant="ghost" onClick={reinitialiser}>
             Réinitialiser
           </Button>
