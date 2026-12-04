@@ -8,9 +8,9 @@ Le coffre se lit comme un registre : une ligne par achat, son nom à gauche, sa 
 La palette vient du cyanotype, un tirage photographique dont l'image dépend d'un temps d'exposition. Bleu de Prusse sur papier en clair ; papier sur bleu de Prusse en sombre.
 
 ## Principes
-1. **Sobre d'abord.** Un nom, une phrase, une flèche. Aucun trait, aucune graduation qui ne porte pas d'information.
+1. **Sobre d'abord.** Un nom, une phrase, une épingle. Aucun trait, aucun compteur, aucune graduation qui ne porte pas d'information. L'en-tête ne garde que la marque et « Tracer une garantie ».
 2. **Toujours écrit.** Le statut est une phrase complète ; la pastille et la Rosette ne font que l'appuyer.
-3. **Trois statuts, trois formes.** Couvert : pastille pleine verte. Expire bientôt : pastille pleine ocre. Expiré : pastille hachurée rouge. La couleur n'est jamais seule.
+3. **Trois statuts, trois formes.** Icônes Lucide aux couleurs de la charte. Couvert : carré coché vert (`square-check`). Expire bientôt : carré ouvert d'où sort une flèche, ocre (`square-arrow-right-exit`). Expiré : carré avec un point d'exclamation, rouge (`square-exclamation-point`). Le libellé est dans la couleur du statut, la précision en gris. La couleur n'est jamais seule.
 4. **Une seule audace.** La Rosette, sur la page détail. La liste reste calme.
 
 ## Tokens (`src/styles/tokens.css`)
@@ -75,7 +75,6 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--rosette-stroke` · `--rosette-stroke-lit` · `--rosette-stroke-progress` | `0.6` · `0.9` · `2` (unités du viewBox SVG) |
 | `--text-numeral` | `clamp(3.5rem, …, 5.5rem)` : jours restants sur le détail |
 | `--duration-slow` | `1200ms` : remplissage de l'anneau de la Rosette |
-| `--hatch` | hachures à 45° dans la couleur du texte courant (`currentcolor`) de l'élément |
 
 ### Thèmes
 Clair par défaut, sombre si le système le demande. L'attribut `data-theme="clair"` ou `"sombre"` sur `<html>` force un thème (bonus, lot 9).
@@ -87,7 +86,7 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | Composant | Rôle | Lot |
 |---|---|---|
 | `Button` | Action. Variantes `primary` et `ghost`. `classesBouton()` pose le même style sur un lien | 0 |
-| `StatusBadge` | Statut de garantie : pastille (pleine ou hachurée) + libellé + précision | 0 |
+| `StatusBadge` | Statut de garantie : icône Lucide + libellé coloré + précision en gris | 0 |
 | `PurchaseRow` | Une ligne du coffre, cliquable sur toute sa surface (lien étiré) ; un emplacement `actions` passe au-dessus du lien | 1 |
 | `EmptyState` | Liste vide, sans résultat ou introuvable, avec une action | 1 |
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
