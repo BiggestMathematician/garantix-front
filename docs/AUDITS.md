@@ -1,6 +1,6 @@
 # Audits — Garantix Front
 
-Mesures du 4 décembre 2026, pages Coffre (`/`) et Détail (`/achats/pixel-9`). Données brutes : [`audits/mesures-2026-12-04.json`](audits/mesures-2026-12-04.json).
+Mesures du 4 décembre 2026, pages Coffre (`/`, devenue `/coffre` depuis l'ajout de la landing) et Détail (`/achats/pixel-9`). Données brutes : [`audits/mesures-2026-12-04.json`](audits/mesures-2026-12-04.json).
 
 ## Conditions de mesure
 - **Outil** : [lighthouse-plugin-ecoindex](https://github.com/cnumr/lighthouse-plugin-ecoindex) 7.4.2 du collectif Green IT, qui lance Lighthouse 13.4.1 et calcule l'EcoIndex dans la même passe.
@@ -57,10 +57,10 @@ Même passe que l'EcoIndex, avant comme après.
 
 | Page | Type | Résultat |
 |---|---|---|
-| Accueil | `ItemList` des 16 pages produit | Valide, 16 éléments numérotés |
+| Coffre | `ItemList` des 16 pages produit | Valide, 16 éléments numérotés |
 | Détail (×16) | `Product` + `Offer` + `WarrantyPromise` (durée en `QuantitativeValue`, `unitCode` `ANN`) | Valide sur les 16 pages |
 
-**Vérification locale** (04/12) : pour les 17 pages pré-rendues, un seul bloc JSON-LD, JSON bien formé, contexte `https://schema.org`, et pour chaque produit : `name`, `brand`, `url` absolue, `Offer` en euros, `WarrantyPromise` avec une durée entière en années. Résultat : 17/17.
+**Vérification locale** (04/12) : pour les 17 pages pré-rendues de l'époque (coffre et fiches), un seul bloc JSON-LD, JSON bien formé, contexte `https://schema.org`, et pour chaque produit : `name`, `brand`, `url` absolue, `Offer` en euros, `WarrantyPromise` avec une durée entière en années. Résultat : 17/17.
 
 **Point d'attention** : l'enceinte Sonos (un cadeau, sans prix) a une offre sans `price`. C'est valide pour schema.org ; le test des résultats enrichis de Google le signalerait comme avertissement.
 
