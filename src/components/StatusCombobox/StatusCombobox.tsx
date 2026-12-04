@@ -9,13 +9,16 @@ export type StatusComboboxProps = {
   /** '' : tous les statuts. */
   valeur: StatutGarantie | ''
   onChange: (valeur: StatutGarantie | '') => void
+  /** Chargé à la demande : reprend le focus de l'aperçu et s'ouvre si on l'a touché. */
+  prendreFocus?: boolean
+  ouvrir?: boolean
 }
 
 /**
  * Combobox du statut, sur le modèle de celui de shadcn/ui (version Base UI) : même primitive accessible
  * (rôle combobox, flèches, Entrée, Échap, saisie pour filtrer), mais habillée avec nos tokens au lieu de Tailwind.
  */
-export function StatusCombobox({ id, valeur, onChange }: StatusComboboxProps) {
+export function StatusCombobox({ id, valeur, onChange, prendreFocus = false, ouvrir = false }: StatusComboboxProps) {
   return (
     <Combobox.Root
       items={STATUTS}
@@ -23,11 +26,12 @@ export function StatusCombobox({ id, valeur, onChange }: StatusComboboxProps) {
       onValueChange={(statut: StatutGarantie | null) => onChange(statut ?? '')}
       itemToStringLabel={(statut: StatutGarantie) => LIBELLES_STATUT[statut]}
       autoHighlight
+      defaultOpen={ouvrir}
     >
       <Field id={id} label="Statut">
         {(controle) => (
           <div className={styles.champ}>
-            <Combobox.Input {...controle} placeholder="Tous les statuts" />
+            <Combobox.Input {...controle} placeholder="Tous les statuts" autoFocus={prendreFocus} />
             <div className={styles.boutons}>
               {valeur && (
                 <Combobox.Clear className={styles.bouton} aria-label="Afficher tous les statuts">

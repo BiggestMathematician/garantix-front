@@ -1,7 +1,7 @@
 import { AUCUN_FILTRE, filtreActif, type Filtres } from '../../domain/filtres'
 import { Button } from '../Button/Button'
 import { Field } from '../Field/Field'
-import { StatusCombobox } from '../StatusCombobox/StatusCombobox'
+import { StatusComboboxDiffere } from '../StatusCombobox/StatusComboboxDiffere'
 import styles from './FilterBar.module.css'
 
 export type FilterBarProps = {
@@ -41,7 +41,7 @@ export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProp
           </Field>
         </div>
         <div>
-          <StatusCombobox id="filtre-statut" valeur={filtres.statut} onChange={(statut) => onChange({ ...filtres, statut })} />
+          <StatusComboboxDiffere id="filtre-statut" valeur={filtres.statut} onChange={(statut) => onChange({ ...filtres, statut })} />
         </div>
       </div>
       <div className={styles.pied}>
