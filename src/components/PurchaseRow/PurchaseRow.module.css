@@ -54,21 +54,10 @@
 .status {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .actions {
   position: relative;
   z-index: 1;
-}
-
-.arrow {
-  color: var(--color-accent);
-  font-size: var(--text-lg);
-  transition: transform var(--duration) var(--ease);
-}
-
-.row:hover .arrow,
-.row:focus-within .arrow {
-  transform: translateX(var(--space-1));
 }

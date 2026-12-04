@@ -30,9 +30,6 @@ export function PurchaseRow({ titre, sousTitre, statut, resume, to, actions }: P
       <div className={styles.status}>
         <StatusBadge statut={statut} detail={resume} />
         {actions && <div className={styles.actions}>{actions}</div>}
-        <span className={styles.arrow} aria-hidden="true">
-          →
-        </span>
       </div>
     </article>
   )
