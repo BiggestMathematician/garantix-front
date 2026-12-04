@@ -29,7 +29,12 @@ export function Field({ id, label, obligatoire = false, aide, erreur, children }
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
         {label}
-        {obligatoire && <span className={styles.mention}> (obligatoire)</span>}
+        {obligatoire && (
+          // L'astérisque est visuel ; l'attribut required annonce déjà « obligatoire » aux lecteurs d'écran.
+          <span className={styles.asterisque} aria-hidden="true">
+            {' '}*
+          </span>
+        )}
       </label>
       {aide && (
         <p id={idAide} className={styles.aide}>

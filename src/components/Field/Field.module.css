@@ -7,9 +7,8 @@
   font-weight: var(--weight-strong);
 }
 
-.mention {
-  color: var(--color-muted);
-  font-weight: var(--weight-regular);
+.asterisque {
+  color: var(--color-danger);
 }
 
 .aide {
