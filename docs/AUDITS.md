@@ -32,4 +32,7 @@ Outil : validator.schema.org et test des résultats enrichis Google.
 
 | Page | Type | Résultat |
 |---|---|---|
-| Détail | `Product` + `Offer` + `WarrantyPromise` | |
+| Accueil | `ItemList` des 16 pages produit | |
+| Détail | `Product` + `Offer` + `WarrantyPromise` (durée en `QuantitativeValue`, `unitCode` `ANN`) | |
+
+Le JSON-LD est présent dans le HTML pré-rendu (`dist/achats/<slug>.html`), sans JavaScript. Échappement de `<` testé contre l'injection d'un `</script>` saisi par l'utilisateur.
