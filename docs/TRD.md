@@ -56,8 +56,8 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 ## Design patterns
 
 ### Repository — `AchatRepository`
-**Problème** : la liste mélange deux sources, le JSON en lecture seule (EX-01) et les achats ajoutés dans le `localStorage` (EX-05). Les pages ne doivent pas savoir d'où vient un achat.
-**Solution** : une interface `AchatRepository { lister(): Achat[]; trouver(slug): Achat | undefined; ajouter(saisie): Achat }`, implémentée par `CatalogueJson` (lecture seule) et `StockageLocal` (`localStorage`), réunies par `CoffreRepository` qui les combine. Changer de source (une vraie API un jour) ne touche que cette couche.
+**Problème** : un achat affiché peut venir de trois endroits : le JSON en lecture seule (EX-01), une modification locale d'un achat du JSON (EX-08) ou un achat ajouté (EX-05). Les pages ne doivent pas savoir d'où il vient, ni où l'écrire.
+**Solution** : deux interfaces, `AchatRepository { lister(); trouver(slug) }` et `AchatRepositoryModifiable` qui ajoute `ajouter(donnees)` et `modifier(slug, donnees)`. `CatalogueJson` lit le JSON ; deux `StockageLocal` tiennent chacun une liste validée dans le `localStorage` ; `CoffreRepository` les réunit : il applique les modifications par-dessus le catalogue, ajoute les achats de l'utilisateur, et choisit où écrire selon l'origine de l'achat. Le slug ne change jamais, pour que l'adresse partagée d'un achat reste valable. Le Coffre ne reçoit que l'interface de lecture, Tracer et Modifier l'interface d'écriture. Changer de source (une vraie API un jour) ne touche que cette couche.
 
 ### Observer — `SuivisStore`
 **Problème** : le compteur de l'en-tête, les cartes et la page détail affichent les suivis (EX-04) ; ils doivent rester synchronisés sans se passer l'état de composant en composant, y compris entre deux onglets.
@@ -67,10 +67,11 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 | Clé | Contenu |
 |---|---|
 | `garantix:suivis` | `string[]` de slugs |
-| `garantix:achats` | `Achat[]` ajoutés par l'utilisateur |
+| `garantix:achats` | `Achat[]` ajoutés par l'utilisateur (EX-05) |
+| `garantix:modifications` | `Achat[]` du catalogue modifiés par l'utilisateur, même slug (EX-08) |
 | `garantix:theme` | `"clair" \| "sombre"` (bonus) |
 
-Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), jamais un `as` aveugle.
+Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), jamais un `as` aveugle. Si le navigateur refuse l'écriture (navigation privée, quota), l'achat reste en mémoire jusqu'au rechargement : l'app ne plante pas.
 
 ## ADR
 
