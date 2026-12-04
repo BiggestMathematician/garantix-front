@@ -22,6 +22,7 @@ function ecrire(fichier: string, contenu: string): void {
 const pages: [chemin: string, fichier: string][] = [
   ['/', 'index.html'],
   ['/tracer', 'tracer.html'],
+  ['/parametres', 'parametres.html'],
   ...achats.map((a): [string, string] => [`/achats/${a.slug}`, `achats/${a.slug}.html`]),
 ]
 
@@ -33,7 +34,7 @@ for (const [chemin, fichier] of pages) {
 // Repli pour les adresses inconnues du build (achats ajoutés par l'utilisateur) : l'app se rend dans le navigateur.
 ecrire('404.html', gabarit.replace('<!--tete-->', '<title>Garantix</title>').replace('<!--app-->', ''))
 
-const urls = pages.filter(([chemin]) => chemin !== '/tracer').map(([chemin]) => `  <url><loc>${SITE}${chemin}</loc></url>`)
+const urls = pages.filter(([chemin]) => chemin !== '/tracer' && chemin !== '/parametres').map(([chemin]) => `  <url><loc>${SITE}${chemin}</loc></url>`)
 ecrire('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 ecrire('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
