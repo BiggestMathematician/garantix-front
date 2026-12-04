@@ -1,0 +1,38 @@
+.barre {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.champs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.champs > * {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.champs > .recherche {
+  flex: 2 1 16rem;
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.compte {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.compte:empty {
+  display: none;
+}
