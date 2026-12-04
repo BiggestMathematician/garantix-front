@@ -8,6 +8,7 @@
 | UI | React 19 |
 | Routing | React Router (mode déclaratif), `basename` = `base` de Vite ; `404.html` copié au build pour les liens profonds sur Pages |
 | Styles | CSS Modules + custom properties (`src/styles/tokens.css`) |
+| Composants headless | Base UI (`@base-ui/react`) pour le combobox du statut ; voir ADR-005 |
 | Documentation composants | Storybook 10 (React + Vite), addons a11y, docs et MCP |
 | Tests | Vitest (domaine et stores) |
 | Qualité | oxlint (fourni par le gabarit Vite, plugins react et jsx-a11y), Stylelint (interdit les valeurs en dur hors tokens) |
@@ -64,7 +65,7 @@ Le statut n'est jamais stocké : il est calculé avec la date du jour passée en
 **Solution** : une classe `EpinglesStore` (le sujet) avec `subscribe(abonne)`, `getSnapshot()` et `basculer(slug)`. Elle persiste dans le `localStorage` et notifie ses abonnés ; elle écoute l'événement `storage` pour les autres onglets. L'instantané est un `ReadonlySet` remplacé à chaque changement : React compare les références pour savoir s'il doit redessiner. Les composants s'y abonnent par le hook `useEpingles`, qui appelle `useSyncExternalStore`, l'API prévue pour les stores externes.
 
 ## Filtres dans l'adresse
-`?q=` (recherche), `?categorie=`, `?statut=` : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
+`?q=` (recherche) et `?statut=` : lus et écrits par `domain/filtres.ts`, avec `useSearchParams` de React Router en mode `replace` (taper ne remplit pas l'historique). Un statut inconnu dans l'adresse est ignoré, jamais crû sur parole.
 
 ## Clés localStorage
 | Clé | Contenu |
@@ -96,6 +97,12 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 ### ADR-004 — Données importées au build, pas récupérées à l'exécution
 - **Décision** : `achats.json` est importé par le module, donc inclus dans le bundle.
 - **Raisons** : zéro requête réseau supplémentaire (éco-conception), pas d'état de chargement ni d'erreur réseau à gérer. Viable pour 12 à 20 éléments.
+
+### ADR-005 — Combobox du statut sur Base UI, sans Tailwind
+- **Contexte** : le filtre de statut devait reprendre le combobox de shadcn/ui (version « base »). shadcn n'est pas une bibliothèque : il copie dans le projet un composant écrit en Tailwind, branché sur la primitive `Combobox` de Base UI.
+- **Décision** : installer seulement Base UI et écrire `StatusCombobox` avec la même structure que shadcn (Input, Clear, Trigger, Popup, List, Item, ItemIndicator, Empty), habillé avec nos tokens et un CSS Module.
+- **Raisons** : on garde le comportement et l'accessibilité de shadcn (rôle `combobox`, liste filtrée à la saisie, flèches, Entrée, Échap, `aria-expanded`) sans introduire Tailwind, qui contredirait ADR-002 et la règle « aucune valeur en dur ».
+- **Conséquences** : le JavaScript passe d'environ 73 à 137 ko gzip. Coût à mesurer à l'EcoIndex (lot 8) ; piste si besoin : charger le combobox à la demande (`React.lazy`).
 
 ## Déploiement
 `vite.config.ts` : `base: '/garantix-front/'`. Workflow `.github/workflows/deploy.yml` (guide officiel Vite) déclenché sur `main`. Source Pages : GitHub Actions.
