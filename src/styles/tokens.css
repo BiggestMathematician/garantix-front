@@ -1,0 +1,125 @@
+/* Garantix — tokens. Direction « Ligne de couverture » : palette cyanotype, le temps rendu visible. */
+
+/* Primitives : valeurs brutes, jamais utilisées hors de ce fichier. */
+:root {
+  --prussian-950: #0d2747;
+  --prussian-900: #133258;
+  --prussian-800: #2e5583;
+  --prussian-700: #1f4fa3;
+  --ink-900: #0e1f3a;
+  --ink-600: #4a5b78;
+  --mist-300: #b9c8de;
+  --mist-200: #a9bedf;
+  --sky-200: #9fd0ff;
+  --paper-50: #f4f7fb;
+  --paper-0: #fff;
+  --paper-ink: #eef4ff;
+  --red-700: #b4232f;
+  --red-200: #ff9b9b;
+  --ochre-700: #8a5d00;
+  --ochre-200: #ffd27a;
+  --green-700: #1d6b52;
+  --green-200: #8fe3c0;
+}
+
+/* Sémantiques : les seules utilisables dans les composants. Thème clair par défaut. */
+:root {
+  --color-bg: var(--paper-50);
+  --color-raised: var(--paper-0);
+  --color-text: var(--ink-900);
+  --color-muted: var(--ink-600);
+  --color-decor: var(--mist-300);
+  --color-accent: var(--prussian-700);
+  --color-on-accent: var(--paper-0);
+  --color-danger: var(--red-700);
+  --color-warning: var(--ochre-700);
+  --color-success: var(--green-700);
+  --color-line: color-mix(in srgb, var(--color-text) 16%, transparent);
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "Menlo", monospace;
+  --weight-regular: 400;
+  --weight-strong: 700;
+  --weight-display: 650;
+
+  --text-sm: 0.8rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: clamp(1.563rem, 1.2rem + 1.8vw, 1.953rem);
+  --text-display: clamp(1.953rem, 1.3rem + 3.2vw, 3.052rem);
+  --leading-tight: 1.15;
+  --leading-body: 1.55;
+  --tracking-label: 0.06em;
+  --measure: 65ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --gutter: clamp(var(--space-4), 4vw, var(--space-8));
+  --page-max: 72rem;
+
+  --radius: 2px;
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-line);
+  --focus-width: 2px;
+  --focus-ring: var(--focus-width) solid var(--color-accent);
+  --focus-offset: 3px;
+  --target-min: 2.75rem;
+
+  --duration: 220ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Ligne de couverture */
+  --bar-height: 1rem;
+  --needle-width: 2px;
+  --hatch: repeating-linear-gradient(-45deg, var(--tone) 0 2px, transparent 2px 6px);
+  --swatch-width: 1.1rem;
+  --swatch-height: 0.6rem;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --color-bg: var(--prussian-950);
+    --color-raised: var(--prussian-900);
+    --color-text: var(--paper-ink);
+    --color-muted: var(--mist-200);
+    --color-decor: var(--prussian-800);
+    --color-accent: var(--sky-200);
+    --color-on-accent: var(--prussian-950);
+    --color-danger: var(--red-200);
+    --color-warning: var(--ochre-200);
+    --color-success: var(--green-200);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="sombre"] {
+  --color-bg: var(--prussian-950);
+  --color-raised: var(--prussian-900);
+  --color-text: var(--paper-ink);
+  --color-muted: var(--mist-200);
+  --color-decor: var(--prussian-800);
+  --color-accent: var(--sky-200);
+  --color-on-accent: var(--prussian-950);
+  --color-danger: var(--red-200);
+  --color-warning: var(--ochre-200);
+  --color-success: var(--green-200);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}
