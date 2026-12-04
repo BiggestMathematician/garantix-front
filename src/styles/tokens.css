@@ -86,7 +86,6 @@
   --frise-label-width: clamp(11rem, 22cqi, 16rem);
   --frise-track-height: 1.9rem;
   --frise-axis-height: 1.6rem;
-  --tick-height: 0.35rem;
 
   color-scheme: light;
 }
