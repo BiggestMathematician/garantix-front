@@ -38,4 +38,10 @@ describe('actionPour', () => {
     expect(actionPour(frappe('m', { cible: { tagName: 'TEXTAREA', isContentEditable: false } }))).toBeNull()
     expect(actionPour(frappe('e', { cible: { tagName: 'DIV', isContentEditable: true } }))).toBeNull()
   })
+
+  it('reste actif sur une case à cocher ou un radio, qui ne prennent pas de texte', () => {
+    expect(actionPour(frappe('c', { cible: { tagName: 'INPUT', type: 'checkbox', isContentEditable: false } }))).toBe('coffre')
+    expect(actionPour(frappe('c', { cible: { tagName: 'INPUT', type: 'radio', isContentEditable: false } }))).toBe('coffre')
+    expect(actionPour(frappe('c', { cible: { tagName: 'INPUT', type: 'search', isContentEditable: false } }))).toBeNull()
+  })
 })

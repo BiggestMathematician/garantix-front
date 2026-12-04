@@ -22,13 +22,19 @@ export type FrappeClavier = {
   metaKey: boolean
   altKey: boolean
   /** L'élément qui a le focus, réduit à ce qui compte : on ne vole jamais une frappe destinée à un champ. */
-  cible: { tagName: string; isContentEditable: boolean } | null
+  cible: { tagName: string; type?: string; isContentEditable: boolean } | null
 }
 
-const CHAMPS = new Set(['INPUT', 'TEXTAREA', 'SELECT'])
+// Une case à cocher, un radio ou un bouton ne prennent pas de texte : les raccourcis y restent actifs.
+const SANS_SAISIE = new Set(['checkbox', 'radio', 'button', 'submit', 'reset'])
+
+function saisitDuTexte(cible: NonNullable<FrappeClavier['cible']>): boolean {
+  if (cible.isContentEditable || cible.tagName === 'TEXTAREA' || cible.tagName === 'SELECT') return true
+  return cible.tagName === 'INPUT' && !SANS_SAISIE.has(cible.type ?? 'text')
+}
 
 export function actionPour(frappe: FrappeClavier): ActionRaccourci | null {
   if (frappe.ctrlKey || frappe.metaKey || frappe.altKey) return null
-  if (frappe.cible && (CHAMPS.has(frappe.cible.tagName) || frappe.cible.isContentEditable)) return null
+  if (frappe.cible && saisitDuTexte(frappe.cible)) return null
   return RACCOURCIS.find((r) => r.touche === frappe.key.toLowerCase())?.action ?? null
 }
