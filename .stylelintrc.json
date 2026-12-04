@@ -1,0 +1,53 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "plugins": [
+    "stylelint-declaration-strict-value"
+  ],
+  "rules": {
+    "selector-class-pattern": null,
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/",
+        "fill",
+        "stroke",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "line-height",
+        "/^margin/",
+        "/^padding/",
+        "gap",
+        "row-gap",
+        "column-gap",
+        "border-radius",
+        "transition-duration"
+      ],
+      {
+        "ignoreValues": [
+          "inherit",
+          "transparent",
+          "currentcolor",
+          "0",
+          "none",
+          "auto",
+          "unset"
+        ],
+        "disableFix": true
+      }
+    ],
+    "custom-property-empty-line-before": null,
+    "no-duplicate-selectors": null
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/styles/*.css"
+      ],
+      "rules": {
+        "scale-unlimited/declaration-strict-value": null
+      }
+    }
+  ]
+}
