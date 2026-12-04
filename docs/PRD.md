@@ -39,7 +39,10 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 - Catégorie : une des catégories du catalogue.
 - Date d'achat : valide, pas dans le futur.
 - Durée : entier de 1 à 10 ans.
-- Prix : facultatif, nombre ≥ 0, deux décimales maximum.
+- Prix : facultatif, nombre ≥ 0, deux décimales maximum, virgule ou point.
+- Vendeur : facultatif, 60 caractères maximum.
+- Description : facultative, 500 caractères maximum.
+- Les mêmes règles valent pour la modification (EX-08).
 
 ## Pour aller plus loin (si en avance)
 - Mode sombre construit sur les tokens.
