@@ -8,10 +8,10 @@ Le coffre se lit comme un registre : une ligne par achat, son nom à gauche, sa 
 La palette vient du cyanotype, un tirage photographique dont l'image dépend d'un temps d'exposition. Bleu de Prusse sur papier en clair ; papier sur bleu de Prusse en sombre.
 
 ## Principes
-1. **Sobre d'abord.** Un nom, une phrase, une épingle. Aucun trait, aucun compteur, aucune graduation qui ne porte pas d'information. L'en-tête ne garde que la marque et « Tracer une garantie ».
+1. **Sobre d'abord.** Un nom, une phrase, une épingle. Aucun trait, aucun compteur, aucune graduation qui ne porte pas d'information. L'en-tête ne garde que la marque, deux icônes (Mes épingles, Paramètres) et « Tracer une garantie » ; sans session, Paramètres et « Se connecter ».
 2. **Toujours écrit.** Le statut est une phrase complète ; la pastille et la Rosette ne font que l'appuyer.
 3. **Trois statuts, trois formes.** Icônes Lucide aux couleurs de la charte. Couvert : carré coché vert (`square-check`). Expire bientôt : carré ouvert d'où sort une flèche, ocre (`square-arrow-right-exit`). Expiré : carré avec un point d'exclamation, rouge (`square-exclamation-point`). Le libellé est dans la couleur du statut, la précision en gris. La couleur n'est jamais seule.
-4. **Une seule audace.** La Rosette, sur la page détail. La liste reste calme.
+4. **Une seule audace.** La Rosette : signature de la page détail, et image de la landing. La liste reste calme.
 
 ## Tokens (`src/styles/tokens.css`)
 Deux niveaux : les **primitives** (valeurs brutes nommées par teinte, utilisées uniquement dans `tokens.css`) et les **sémantiques** (nommées par rôle, les seules autorisées dans les composants). Le mode sombre ne redéfinit que les sémantiques. Stylelint refuse toute valeur en dur dans `src/components/` et `src/pages/`.
@@ -113,7 +113,7 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `Switch` | Case à cocher native au rôle `switch`, libellé et description liés | 3 |
 | `RadioGroup` | Radios natifs dans un `fieldset` avec légende ; les flèches changent d'option | 3 |
 | `ShortcutsDialog` | Aide des raccourcis dans un `<dialog>` natif : focus piégé, Échap ferme, focus rendu à l'ouvreur | 3 |
-| `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand une recherche est active sans statut choisi : un seul effaceur à la fois, la croix du combobox suffit sinon | 6 |
+| `FilterBar` | Recherche (réutilise `Field`) et `StatusCombobox`, « 3 achats sur 16 » annoncé en `aria-live`, « Réinitialiser » seulement quand une recherche est active sans statut choisi : un seul effaceur à la fois, la croix du combobox suffit sinon. « Trier par » en `select` natif (lot 9) | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
 
@@ -125,3 +125,5 @@ Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `
 | Statut bientôt expiré | Expire bientôt |
 | Statut expiré | Expiré |
 | Proposer un élément | Tracer une garantie |
+| S'inscrire | Ouvrir un coffre ; bouton « Créer mon coffre » |
+| Se connecter | Se connecter ; « J’ai déjà un compte » sur la landing |
