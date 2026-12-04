@@ -17,9 +17,11 @@ type DetailProps = {
   repository: AchatRepository
   epingles: EpinglesStore
   aujourdhui: Date
+  /** Raccourcis clavier actifs : les commandes annoncent leur touche (aria-keyshortcuts). */
+  raccourcis: boolean
 }
 
-export function Detail({ repository, epingles, aujourdhui }: DetailProps) {
+export function Detail({ repository, epingles, aujourdhui, raccourcis }: DetailProps) {
   const epinglees = useEpingles(epingles)
   const { slug = '' } = useParams()
   const { state } = useLocation()
@@ -48,8 +50,18 @@ export function Detail({ repository, epingles, aujourdhui }: DetailProps) {
           {achat.marque} · {categorie}
         </p>
         <div className={styles.commandes}>
-          <PinToggle epingle={epinglees.has(achat.slug)} produit={achat.produit} onBasculer={() => epingles.basculer(achat.slug)} />
-          <Link to={`/achats/${achat.slug}/modifier`} className={classesBouton('ghost')}>
+          <PinToggle
+            epingle={epinglees.has(achat.slug)}
+            produit={achat.produit}
+            onBasculer={() => epingles.basculer(achat.slug)}
+            {...(raccourcis && { raccourci: 'e' })}
+          />
+          <Link
+            to={`/achats/${achat.slug}/modifier`}
+            className={classesBouton('ghost')}
+            data-raccourci="modifier"
+            aria-keyshortcuts={raccourcis ? 'm' : undefined}
+          >
             Modifier
           </Link>
         </div>
