@@ -77,6 +77,8 @@
   --form-max: 48rem;
   --icon-size: 1.25rem;
   --icon-stroke: 1.75;
+  --z-popup: 10;
+  --shadow-popup: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-text) 18%, transparent);
 
   --duration: 220ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
