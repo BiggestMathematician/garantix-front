@@ -6,6 +6,7 @@ import { actionPour } from './domain/raccourcis'
 import { usePreferences } from './hooks/usePreferences'
 import { Coffre } from './pages/Coffre'
 import { Detail } from './pages/Detail'
+import { Epingles } from './pages/Epingles'
 import { Introuvable } from './pages/Introuvable'
 import { Modifier } from './pages/Modifier'
 import { Parametres } from './pages/Parametres'
@@ -73,6 +74,11 @@ export default function App() {
           Garantix
         </Link>
         <nav aria-label="Principale" className={styles.nav}>
+          <NavLink to="/epingles" className={styles.icone ?? ''} aria-label="Mes épingles" title="Mes épingles">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z" />
+            </svg>
+          </NavLink>
           <NavLink to="/parametres" className={styles.icone ?? ''} aria-label="Paramètres" title="Paramètres">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
@@ -87,6 +93,7 @@ export default function App() {
       <main id="contenu" ref={main} className={styles.main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Coffre repository={coffre} epingles={epingles} aujourdhui={aujourdhui} />} />
+          <Route path="/epingles" element={<Epingles repository={coffre} epingles={epingles} aujourdhui={aujourdhui} />} />
           <Route path="/tracer" element={<Tracer repository={coffre} aujourdhui={aujourdhui} />} />
           <Route
             path="/achats/:slug"
