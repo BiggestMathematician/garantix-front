@@ -1,5 +1,5 @@
 import type { Achat } from './achat'
-import type { EtatGarantie, StatutGarantie } from './garantie'
+import { STATUTS, type EtatGarantie, type StatutGarantie } from './garantie'
 import { normaliser } from './texte'
 
 export interface Filtres {
@@ -12,8 +12,8 @@ export interface Filtres {
 
 export const AUCUN_FILTRE: Filtres = { recherche: '', categorie: '', statut: '' }
 
-const STATUTS: readonly StatutGarantie[] = ['COUVERT', 'EXPIRE_BIENTOT', 'EXPIRE']
-const estStatut = (v: string | null): v is StatutGarantie => STATUTS.some((s) => s === v)
+/** Un statut connu, ou '' : une valeur venue de l'adresse ou d'un formulaire n'est jamais crue sur parole. */
+export const lireStatut = (v: string | null): StatutGarantie | '' => STATUTS.find((s) => s === v) ?? ''
 
 export const filtreActif = (f: Filtres): boolean => f.recherche.trim() !== '' || f.categorie !== '' || f.statut !== ''
 
@@ -34,8 +34,7 @@ export function filtrer<T extends { achat: Achat; etat: EtatGarantie }>(lignes: 
 
 /** Les filtres vivent dans l'adresse (?q=&categorie=&statut=) : partageables et gardés au retour du détail. */
 export function lireFiltres(params: URLSearchParams): Filtres {
-  const statut = params.get('statut')
-  return { recherche: params.get('q') ?? '', categorie: params.get('categorie') ?? '', statut: estStatut(statut) ? statut : '' }
+  return { recherche: params.get('q') ?? '', categorie: params.get('categorie') ?? '', statut: lireStatut(params.get('statut')) }
 }
 
 export function ecrireFiltres(f: Filtres): URLSearchParams {

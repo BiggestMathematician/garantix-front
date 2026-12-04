@@ -1,6 +1,7 @@
 import type { Achat } from './achat'
 
-export type StatutGarantie = 'COUVERT' | 'EXPIRE_BIENTOT' | 'EXPIRE'
+export const STATUTS = ['COUVERT', 'EXPIRE_BIENTOT', 'EXPIRE'] as const
+export type StatutGarantie = (typeof STATUTS)[number]
 
 export const LIBELLES_STATUT: Record<StatutGarantie, string> = {
   COUVERT: 'Couvert',
