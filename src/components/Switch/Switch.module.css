@@ -1,0 +1,62 @@
+.ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.texte {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+.description {
+  max-width: var(--measure);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  inline-size: var(--switch-width);
+  block-size: var(--switch-height);
+  margin: 0;
+  border: var(--border-width) solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-raised);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--duration) var(--ease);
+}
+
+/* Le pouce : un disque qui glisse à droite quand l'option est active. */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-1);
+  inline-size: var(--switch-thumb);
+  block-size: var(--switch-thumb);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-muted);
+  transform: translateY(-50%);
+  transition: transform var(--duration) var(--ease);
+}
+
+.switch:checked {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.switch:checked::before {
+  background-color: var(--color-on-accent);
+  transform: translate(calc(var(--switch-width) - var(--switch-thumb) - var(--space-2) - var(--border-width) * 2), -50%);
+}
