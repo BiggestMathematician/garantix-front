@@ -20,6 +20,23 @@
   --ochre-200: #ffd27a;
   --green-700: #1d6b52;
   --green-200: #8fe3c0;
+
+  /* Contraste renforcé (option des Paramètres) : chaque texte au-dessus de 7:1, niveau AAA. */
+  --ink-950: #0a1730;
+  --ink-700: #2f3d57;
+  --mist-500: #7d8fab;
+  --prussian-750: #173d80;
+  --red-800: #8f1a24;
+  --ochre-800: #5f3f00;
+  --green-800: #134a38;
+  --prussian-990: #071a33;
+  --prussian-920: #0f2a4d;
+  --prussian-600: #6f93c0;
+  --mist-100: #d6e2f5;
+  --sky-100: #cfe7ff;
+  --red-100: #ffc4c4;
+  --ochre-100: #ffe1a0;
+  --green-100: #bdf2da;
 }
 
 /* Sémantiques : les seules utilisables dans les composants. Thème clair par défaut. */
@@ -123,6 +140,46 @@
   --color-success: var(--green-200);
 
   color-scheme: dark;
+}
+
+/* Contraste renforcé : seulement si la personne l'active dans les Paramètres ; la charte reste l'affichage par défaut. */
+:root[data-contraste="renforce"] {
+  --color-text: var(--ink-950);
+  --color-muted: var(--ink-700);
+  --color-decor: var(--mist-500);
+  --color-accent: var(--prussian-750);
+  --color-danger: var(--red-800);
+  --color-warning: var(--ochre-800);
+  --color-success: var(--green-800);
+  --color-line: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"])[data-contraste="renforce"] {
+    --color-bg: var(--prussian-990);
+    --color-raised: var(--prussian-920);
+    --color-text: var(--paper-0);
+    --color-muted: var(--mist-100);
+    --color-decor: var(--prussian-600);
+    --color-accent: var(--sky-100);
+    --color-on-accent: var(--prussian-990);
+    --color-danger: var(--red-100);
+    --color-warning: var(--ochre-100);
+    --color-success: var(--green-100);
+  }
+}
+
+:root[data-theme="sombre"][data-contraste="renforce"] {
+  --color-bg: var(--prussian-990);
+  --color-raised: var(--prussian-920);
+  --color-text: var(--paper-0);
+  --color-muted: var(--mist-100);
+  --color-decor: var(--prussian-600);
+  --color-accent: var(--sky-100);
+  --color-on-accent: var(--prussian-990);
+  --color-danger: var(--red-100);
+  --color-warning: var(--ochre-100);
+  --color-success: var(--green-100);
 }
 
 @media (prefers-reduced-motion: reduce) {
