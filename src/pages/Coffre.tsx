@@ -5,7 +5,7 @@ import { FilterBar } from '../components/FilterBar/FilterBar'
 import { PinToggle } from '../components/PinToggle/PinToggle'
 import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
 import { ecrireFiltres, filtrer, lireFiltres, type Filtres } from '../domain/filtres'
-import { dateLongue, resumeGarantie } from '../domain/format'
+import { resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
 import { jsonLdCoffre } from '../domain/seo'
 import { epinglesEnTete, trierParUrgence } from '../domain/tri'
@@ -45,7 +45,7 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
       <header className={styles.intro}>
         <h1 className={styles.title}>Le coffre</h1>
         <p className={styles.lead}>
-          {toutes.length} achats, dont {couverts} encore couverts au {dateLongue(aujourdhui)}.
+          {toutes.length} achats, dont {couverts} encore couverts aujourd’hui.
           {nbEpingles > 0 && ` ${nbEpingles} épinglé${nbEpingles > 1 ? 's' : ''}.`}
         </p>
       </header>
