@@ -1,4 +1,4 @@
-import { CATEGORIES, type Achat } from './achat'
+import type { Achat } from './achat'
 import { jourUtc, lireDateIso } from './garantie'
 
 /** Ce qu'un achat contient, hors identité (slug) et provenance (origine). */
@@ -37,7 +37,7 @@ export function validerSaisie(saisie: SaisieAchat, aujourdhui: Date): ResultatSa
   const marque = saisie.marque.trim()
   const vendeur = saisie.vendeur.trim()
   const description = saisie.description.trim()
-  const categorie = CATEGORIES.find((c) => c === saisie.categorie)
+  const categorie = saisie.categorie.trim()
   const date = lireDate(saisie.dateAchat)
   const duree = /^\d+$/.test(saisie.dureeGarantieAns.trim()) ? Number(saisie.dureeGarantieAns) : NaN
   const prixCentimes = lirePrix(saisie.prix)
@@ -46,7 +46,8 @@ export function validerSaisie(saisie: SaisieAchat, aujourdhui: Date): ResultatSa
   else if (produit.length < 2 || produit.length > 80) erreurs.produit = 'Le nom du produit doit faire entre 2 et 80 caractères.'
   if (marque === '') erreurs.marque = 'Indiquez la marque.'
   else if (marque.length > 40) erreurs.marque = 'La marque doit faire 40 caractères au plus.'
-  if (!categorie) erreurs.categorie = 'Choisissez une catégorie.'
+  if (categorie === '') erreurs.categorie = 'Indiquez une catégorie, par exemple Électroménager.'
+  else if (categorie.length > 40) erreurs.categorie = 'La catégorie doit faire 40 caractères au plus.'
   if (!date) erreurs.dateAchat = 'Indiquez une date d’achat valide.'
   else if (jourUtc(date) > jourUtc(aujourdhui)) erreurs.dateAchat = 'La date d’achat ne peut pas être dans le futur.'
   if (!(duree >= 1 && duree <= 10)) erreurs.dureeGarantieAns = 'La durée doit être un nombre entier d’années, de 1 à 10.'
@@ -54,7 +55,7 @@ export function validerSaisie(saisie: SaisieAchat, aujourdhui: Date): ResultatSa
   if (prixCentimes === undefined) erreurs.prix = 'Le prix doit être un nombre positif, avec deux décimales au plus, par exemple 379,90.'
   if (description.length > 500) erreurs.description = 'La description doit faire 500 caractères au plus.'
 
-  if (Object.keys(erreurs).length > 0 || !categorie || prixCentimes === undefined) return { ok: false, erreurs }
+  if (Object.keys(erreurs).length > 0 || prixCentimes === undefined) return { ok: false, erreurs }
   return {
     ok: true,
     donnees: {

@@ -7,7 +7,7 @@ import { StockageLocal, type Stockage } from './StockageLocal'
 const donnees: DonneesAchat = {
   produit: 'Pixel 9',
   marque: 'Google',
-  categorie: 'telephonie',
+  categorie: 'Téléphonie',
   vendeur: null,
   prixCentimes: null,
   dateAchat: '2024-12-28',

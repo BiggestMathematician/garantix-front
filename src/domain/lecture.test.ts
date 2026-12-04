@@ -6,7 +6,7 @@ const valide = {
   slug: 'casque',
   produit: 'Casque',
   marque: 'Sony',
-  categorie: 'image-son',
+  categorie: 'Image et son',
   vendeur: null,
   prixCentimes: null,
   dateAchat: '2024-12-20',
@@ -20,7 +20,7 @@ describe('lireAchat', () => {
   })
 
   it.each([
-    ['une catégorie inconnue', { categorie: 'jardin' }],
+    ['une catégorie vide', { categorie: '' }],
     ['une date impossible', { dateAchat: '2024-02-30' }],
     ['une durée nulle', { dureeGarantieAns: 0 }],
     ['un prix négatif', { prixCentimes: -1 }],

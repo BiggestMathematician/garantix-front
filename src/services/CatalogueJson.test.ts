@@ -6,7 +6,7 @@ const donnees = [
     slug: 'casque',
     produit: 'Casque',
     marque: 'Sony',
-    categorie: 'image-son',
+    categorie: 'Image et son',
     vendeur: null,
     prixCentimes: null,
     dateAchat: '2024-12-20',

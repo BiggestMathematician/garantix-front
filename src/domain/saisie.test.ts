@@ -7,7 +7,7 @@ const valide: SaisieAchat = {
   ...SAISIE_VIDE,
   produit: '  Casque WH-1000XM5 ',
   marque: 'Sony',
-  categorie: 'image-son',
+  categorie: 'Image et son',
   dateAchat: '2024-12-20',
   dureeGarantieAns: '2',
   prix: '379,90',
@@ -20,7 +20,7 @@ describe('validerSaisie', () => {
       donnees: {
         produit: 'Casque WH-1000XM5',
         marque: 'Sony',
-        categorie: 'image-son',
+        categorie: 'Image et son',
         vendeur: null,
         prixCentimes: 37990,
         dateAchat: '2024-12-20',
@@ -40,7 +40,8 @@ describe('validerSaisie', () => {
 
   it.each([
     ['un produit d’un caractère', { produit: 'A' }, 'produit'],
-    ['une catégorie inconnue', { categorie: 'jardin' }, 'categorie'],
+    ['une catégorie vide', { categorie: '   ' }, 'categorie'],
+    ['une catégorie de 41 caractères', { categorie: 'x'.repeat(41) }, 'categorie'],
     ['une date dans le futur', { dateAchat: '2026-12-05' }, 'dateAchat'],
     ['une date impossible', { dateAchat: '2025-02-30' }, 'dateAchat'],
     ['une durée de 11 ans', { dureeGarantieAns: '11' }, 'dureeGarantieAns'],

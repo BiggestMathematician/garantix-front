@@ -1,10 +1,9 @@
-import { CATEGORIES, type Achat, type Categorie, type Origine } from './achat'
+import type { Achat, Origine } from './achat'
 import { lireDateIso } from './garantie'
 
 const estObjet = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
 const estTexte = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const estEntier = (v: unknown): v is number => Number.isInteger(v)
-const estCategorie = (v: unknown): v is Categorie => CATEGORIES.some((c) => c === v)
 
 function estDateIso(v: unknown): v is string {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
@@ -20,7 +19,7 @@ function estDateIso(v: unknown): v is string {
 export function lireAchat(v: unknown, origine: Origine): Achat | null {
   if (!estObjet(v)) return null
   const { slug, produit, marque, categorie, vendeur, prixCentimes, dateAchat, dureeGarantieAns, description } = v
-  if (!estTexte(slug) || !estTexte(produit) || !estTexte(marque) || !estCategorie(categorie)) return null
+  if (!estTexte(slug) || !estTexte(produit) || !estTexte(marque) || !estTexte(categorie)) return null
   if (!estDateIso(dateAchat) || !estEntier(dureeGarantieAns) || dureeGarantieAns < 1) return null
   if (vendeur !== null && !estTexte(vendeur)) return null
   if (prixCentimes !== null && !(estEntier(prixCentimes) && prixCentimes >= 0)) return null
