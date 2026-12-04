@@ -22,7 +22,7 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 | 4 ✅ | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible, réutilisé pour « Modifier » sur le détail | EX-05, EX-08 | 04/12 |
 | 5 ✅ | `EpinglesStore` (pattern Observer), `PinToggle` (« Épingler »), compteur dans l'en-tête, épinglés en tête de liste | EX-04 | 04/12 |
 | 6 ✅ | `FilterBar` : recherche (produit, marque, catégorie, vendeur) + `StatusCombobox` (Base UI, ADR-005), compteur `aria-live` | EX-02 | 04/12 |
-| 7 | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise`, `404.html` | SEO, GEO | 04/12 |
+| 7 ✅ | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise` et `ItemList`, canonical, Open Graph, `404.html`, `sitemap.xml`, `robots.txt` | SEO, GEO | 04/12 |
 | 8 | Audits : EcoIndex avant et après, RGAA du parcours « trouver un achat → l'épingler → enregistrer un achat », Lighthouse, validation Schema.org ; corrections | Audits | 04/12 → 11/12 |
 | 9 | Bonus : mode sombre, page Mes épingles, tri | Bonus | si en avance |
 | — | Support de soutenance, gel du code | — | 11/12, 12h30 |
@@ -39,4 +39,5 @@ Ce que l'agent a raté et la règle ajoutée en réponse (sert à la soutenance,
 | 04/12 | Le token `--hatch` utilisait `var(--tone)`, inexistant sur `:root` : hachures invisibles | Un token de `:root` ne référence jamais une variable posée plus bas ; passer par `currentcolor` (AGENTS.md) |
 | 04/12 | La frise ajoutait des graduations d'années et des barres : rendu jugé surchargé à la relecture | Aucun trait ni graduation qui ne porte pas d'information (DESIGN_SYSTEM, principe 1) ; montrer un rendu avant d'empiler les composants |
 | 04/12 | Une erreur oxlint (hook dans une story) est passée inaperçue : la vérification filtrait la sortie sur « warning » et non sur le code de sortie | Juger le lint sur son code de sortie, jamais en filtrant le texte |
+| 04/12 | L'agent a ajouté un rebuild planifié quotidien au workflow sans le demander ; refusé par le garde-fou | Aucune automatisation planifiée (cron) sans accord explicite |
 | 04/12 | `new Date()` appelé pendant le rendu, signalé par oxlint (fonction impure) | Date du jour lue une fois hors composant et passée en prop |

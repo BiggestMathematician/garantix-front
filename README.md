@@ -31,7 +31,7 @@ npm run dev
 | Commande | Rôle |
 |---|---|
 | `npm run dev` | Serveur de développement |
-| `npm run build` | Vérification des types puis build dans `dist/` |
+| `npm run build` | Types, build client, build serveur puis pré-rendu des pages dans `dist/` (ADR-003) |
 | `npm test` | Tests Vitest du domaine et des services |
 | `npm run lint` | oxlint, puis Stylelint qui refuse les valeurs CSS en dur |
 | `npm run storybook` | Design system documenté, thème clair et sombre |
@@ -52,6 +52,11 @@ src/
 - **Observer** : `EpinglesStore` synchronise les épingles entre l'en-tête, la liste et le détail, et entre deux onglets (`useSyncExternalStore`).
 - **Le statut n'est jamais stocké** : il est calculé avec la date du jour, passée en paramètre (testable).
 - **Données validées à la lecture** (`src/domain/lecture.ts`) : aucun cast sur le JSON ni sur le `localStorage`.
+
+## SEO et GEO
+- Chaque page est pré-rendue en HTML au build : titre, description, lien canonique, Open Graph et contenu lisibles sans JavaScript, par les moteurs comme par les crawlers d'IA.
+- Données structurées JSON-LD : `Product` avec `Offer` et `WarrantyPromise` sur chaque achat, `ItemList` sur l'accueil.
+- `sitemap.xml` et `robots.txt` générés au build.
 
 ## Design
 Direction « le Registre » : palette et polices de la direction « Ligne de couverture » de [l'atelier de direction artistique](docs/design/atelier.html), liste sobre, Rosette de Garantix sur le détail. Palette cyanotype, polices auto-hébergées (Bricolage Grotesque, Atkinson Hyperlegible, Chivo Mono). Détail des tokens et contrastes : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
