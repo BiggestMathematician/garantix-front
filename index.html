@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Thème et contraste choisis dans les Paramètres, appliqués avant l'affichage : pas de flash de la mauvaise palette.
+      try {
+        const p = JSON.parse(localStorage.getItem('garantix:preferences') || '{}')
+        if (p.theme === 'clair' || p.theme === 'sombre') document.documentElement.dataset.theme = p.theme
+        if (p.contrasteRenforce === true) document.documentElement.dataset.contraste = 'renforce'
+      } catch {}
+    </script>
     <!--tete-->
   </head>
   <body>
