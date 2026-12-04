@@ -67,6 +67,8 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--border` | `1px solid var(--color-line)` |
 | `--focus-ring` · `--focus-offset` | `2px solid var(--color-accent)` · `3px` |
 | `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
+| `--textarea-min-height` · `--form-max` | `6rem` · `48rem` |
+| `--opacity-disabled` | `0.55` |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--rosette-size` | `18rem` |
 | `--rosette-stroke` · `--rosette-stroke-lit` · `--rosette-stroke-progress` | `0.6` · `0.9` · `2` (unités du viewBox SVG) |
@@ -83,13 +85,13 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 ## Composants
 | Composant | Rôle | Lot |
 |---|---|---|
-| `Button` | Action. Variantes `primary` et `ghost` | 0 |
+| `Button` | Action. Variantes `primary` et `ghost`. `classesBouton()` pose le même style sur un lien | 0 |
 | `StatusBadge` | Statut de garantie : pastille (pleine ou hachurée) + libellé + précision | 0 |
 | `PurchaseRow` | Une ligne du coffre, cliquable sur toute sa surface (lien étiré) | 1 |
 | `EmptyState` | Liste vide, sans résultat ou introuvable, avec une action | 1 |
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
 | `FollowToggle` | « Épingler », `aria-pressed` | 5 |
-| `Field` | Libellé, champ, aide et erreur liés | 4 |
+| `Field` | Libellé (« obligatoire » écrit en toutes lettres), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur | 4 |
 | `FilterBar` | Recherche, catégorie, statut, compteur `aria-live` | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.
