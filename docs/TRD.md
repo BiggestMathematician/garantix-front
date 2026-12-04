@@ -91,8 +91,10 @@ Toute lecture est validée (JSON invalide ou forme inattendue → valeur vide), 
 
 ### ADR-003 — Pré-rendu statique des pages au build
 - **Contexte** : GitHub Pages ne sert que des fichiers statiques. Une SPA pure renvoie une page vide aux robots qui n'exécutent pas JavaScript (une partie des moteurs et la plupart des crawlers d'IA, donc SEO et GEO), et une erreur 404 sur un lien profond `/achats/:slug`.
-- **Décision** : script de build qui rend chaque route du catalogue en HTML (`react-dom/server`), avec titre, description et JSON-LD dans le HTML ; l'app s'hydrate ensuite. `404.html` sert de repli SPA pour les achats ajoutés par l'utilisateur.
-- **Conséquences** : un HTML par achat, liens profonds partageables, contenu lisible sans JavaScript. Un peu plus de complexité de build, documentée dans le README.
+- **Décision** : `npm run build` enchaîne trois étapes. (1) Build client Vite. (2) Build serveur de `src/entry-server.tsx`, qui rend une adresse avec `renderToString` et `StaticRouter`. (3) `scripts/prerendre.ts` écrit `index.html`, `tracer.html` et `achats/<slug>.html` (GitHub Pages sert `/achats/pixel-9` sans barre finale), puis `404.html`, `sitemap.xml` et `robots.txt`. React 19 écrit d'abord les balises de tête : le script les déplace dans `<head>`, marquées `data-prerendu`.
+- **Pas d'hydratation** : le client utilise `createRoot`, qui remplace le HTML pré-rendu. Les jours restants dépendent de la date du jour ; le HTML du build serait faux le lendemain et l'hydratation échouerait. Au démarrage, `main.tsx` retire les balises `data-prerendu` pour que React reste seul maître de la tête (sinon `document.title` garderait l'ancien titre).
+- **Repli** : `404.html` (gabarit vide) sert les adresses inconnues du build, comme les achats ajoutés par l'utilisateur ; l'app s'y rend dans le navigateur.
+- **Conséquences** : chaque page a son titre, sa description, son lien canonique, son Open Graph et son JSON-LD dans le HTML, lisibles sans JavaScript. Les jours restants du HTML sont ceux du jour du build ; un rebuild planifié pourrait les rafraîchir (non mis en place).
 
 ### ADR-004 — Données importées au build, pas récupérées à l'exécution
 - **Décision** : `achats.json` est importé par le module, donc inclus dans le bundle.
