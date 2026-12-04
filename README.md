@@ -15,9 +15,9 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, leur nombre est dans le résumé du coffre |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
-| EX-09 Régler l'affichage | Page Paramètres : thème, contraste renforcé (option, la charte reste l'affichage par défaut), raccourcis clavier |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
 | EX-08 Modifier un achat | « Modifier » sur le détail, même formulaire prérempli ; le JSON n'est jamais réécrit |
+| EX-09 Régler l'affichage | Page Paramètres : thème, contraste renforcé (option, la charte reste l'affichage par défaut), raccourcis clavier |
 
 Les achats sont fictifs (`src/data/achats.json`). Les achats ajoutés, les modifications et les épingles restent dans le `localStorage` du navigateur.
 
