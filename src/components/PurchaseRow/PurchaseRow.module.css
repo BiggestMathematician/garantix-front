@@ -1,10 +1,12 @@
 .row {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-areas:
+    "titre"
+    "meta"
+    "statut";
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
+  column-gap: var(--space-5);
   padding: var(--space-4) var(--space-3);
   border-bottom: var(--border);
   transition: background-color var(--duration) var(--ease);
@@ -20,12 +22,8 @@
   outline-offset: calc(-1 * var(--focus-width));
 }
 
-.ident {
-  flex: 1 1 14rem;
-  min-width: 0;
-}
-
 .title {
+  grid-area: titre;
   font-size: var(--text-lg);
   overflow-wrap: anywhere;
 }
@@ -47,17 +45,34 @@
 }
 
 .meta {
+  grid-area: meta;
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
 .status {
+  grid-area: statut;
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  padding-block-start: var(--space-2);
 }
 
-.actions {
+/* Les commandes (épingle) passent au-dessus du lien étiré. */
+.status > :not(:first-child) {
   position: relative;
   z-index: 1;
+}
+
+@media (width >= 40rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "titre statut"
+      "meta statut";
+  }
+
+  .status {
+    padding-block-start: 0;
+  }
 }
