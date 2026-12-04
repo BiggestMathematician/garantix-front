@@ -8,7 +8,7 @@ import { ecrireFiltres, filtrer, lireFiltres, type Filtres } from '../domain/fil
 import { resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
 import { jsonLdCoffre } from '../domain/seo'
-import { epinglesEnTete, trierParUrgence } from '../domain/tri'
+import { epinglesEnTete, LIBELLES_TRI, lireTri, trier, type Tri } from '../domain/tri'
 import { useEpingles } from '../hooks/useEpingles'
 import type { AchatRepository } from '../services/AchatRepository'
 import type { EpinglesStore } from '../services/EpinglesStore'
@@ -25,11 +25,16 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
   const epinglees = useEpingles(epingles)
   const [params, setParams] = useSearchParams()
   const filtres = lireFiltres(params)
+  const tri = lireTri(params.get('tri'))
   // replace : taper une recherche ne remplit pas l'historique du bouton Retour.
-  const changerFiltres = (f: Filtres) => setParams(ecrireFiltres(f), { replace: true })
+  const changer = (f: Filtres, t: Tri) => {
+    const suivants = ecrireFiltres(f)
+    if (t !== 'echeance') suivants.set('tri', t)
+    setParams(suivants, { replace: true })
+  }
 
   const achats = repository.lister()
-  const toutes = epinglesEnTete(trierParUrgence(achats.map((achat) => ({ achat, etat: etatGarantie(achat, aujourdhui) }))), epinglees)
+  const toutes = epinglesEnTete(trier(achats.map((achat) => ({ achat, etat: etatGarantie(achat, aujourdhui) })), tri), epinglees)
   const lignes = filtrer(toutes, filtres)
   const couverts = toutes.filter(({ etat }) => etat.statut !== 'EXPIRE').length
   const nbEpingles = toutes.filter(({ achat }) => epinglees.has(achat.slug)).length
@@ -67,14 +72,16 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
             filtres={filtres}
             resultats={lignes.length}
             total={toutes.length}
-            onChange={changerFiltres}
+            tri={tri}
+            onChange={(f) => changer(f, tri)}
+            onTri={(t) => changer(filtres, t)}
           />
           {lignes.length === 0 ? (
             <EmptyState titre="Aucun achat ne correspond">
               Essayez un autre mot ou un autre statut.
             </EmptyState>
           ) : (
-            <ol className={styles.list} aria-label="Achats : les épinglés d’abord, puis de l’échéance la plus proche à la plus ancienne">
+            <ol className={styles.list} aria-label={`Achats : les épinglés d’abord, puis par ${LIBELLES_TRI[tri].toLowerCase()}`}>
               {lignes.map(({ achat, etat }) => (
                 <li key={achat.slug}>
                   <PurchaseRow
