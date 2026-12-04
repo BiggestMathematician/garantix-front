@@ -12,7 +12,7 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-01 Voir la liste | Page d'accueil : une ligne cliquable par achat, triée par urgence |
 | EX-02 Filtrer | Lot 6 |
 | EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
-| EX-04 Garder ses favoris | Lot 5 (« Épingler ») |
+| EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, compteur dans l'en-tête |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
@@ -49,7 +49,7 @@ src/
 
 - **React + TypeScript strict avec Vite** : justifié dans l'ADR-001 de [`docs/TRD.md`](docs/TRD.md).
 - **Repository** : `CoffreRepository` réunit le catalogue JSON, ses modifications locales et les achats ajoutés ; les pages lisent et écrivent sans savoir où vivent les données.
-- **Observer** (lot 5) : `SuivisStore` synchronise les épingles entre l'en-tête, la liste et le détail.
+- **Observer** : `EpinglesStore` synchronise les épingles entre l'en-tête, la liste et le détail, et entre deux onglets (`useSyncExternalStore`).
 - **Le statut n'est jamais stocké** : il est calculé avec la date du jour, passée en paramètre (testable).
 - **Données validées à la lecture** (`src/domain/lecture.ts`) : aucun cast sur le JSON ni sur le `localStorage`.
 
