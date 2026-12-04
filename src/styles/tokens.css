@@ -80,6 +80,12 @@
   --hatch: repeating-linear-gradient(-45deg, currentcolor 0 2px, transparent 2px 6px);
   --swatch-width: 1.1rem;
   --swatch-height: 0.6rem;
+  --rosette-size: 18rem;
+  --rosette-stroke: 0.6;
+  --rosette-stroke-lit: 0.9;
+  --rosette-stroke-progress: 2;
+  --text-numeral: clamp(3.5rem, 2.5rem + 5vw, 5.5rem);
+  --duration-slow: 1200ms;
 
   color-scheme: light;
 }
