@@ -98,7 +98,6 @@ export default function App() {
         </Routes>
       </main>
       <footer className={styles.footer}>
-        <p>Achats fictifs de démonstration. Rien ne quitte votre navigateur.</p>
         <button type="button" className={styles.lienBouton} onClick={() => setAideOuverte(true)}>
           Raccourcis clavier
         </button>
