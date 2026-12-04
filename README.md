@@ -9,17 +9,28 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 ## Ce que fait l'app
 | Exigence | Où |
 |---|---|
-| EX-01 Voir la liste | Page d'accueil : une ligne cliquable par achat, triée par urgence |
+| EX-01 Voir la liste | `/coffre` : une ligne cliquable par achat ; tri par échéance, nom, date d'achat ou prix, gardé dans l'adresse |
 | EX-02 Filtrer | Recherche (produit, marque, catégorie, vendeur) et combobox de statut combinables ; « 3 achats sur 16 » annoncé aux lecteurs d'écran ; filtres gardés dans l'adresse |
 | EX-03 Voir le détail | `/achats/:slug` : Rosette, jours restants, fiche ; titre et description par page |
-| EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, leur nombre est dans le résumé du coffre |
+| EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête et ont leur page, `/epingles` |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
 | EX-08 Modifier un achat | « Modifier » sur le détail, même formulaire prérempli ; le JSON n'est jamais réécrit |
 | EX-09 Régler l'affichage | Page Paramètres : thème, contraste renforcé (option, la charte reste l'affichage par défaut), raccourcis clavier |
 
-Les achats sont fictifs (`src/data/achats.json`). Les achats ajoutés, les modifications et les épingles restent dans le `localStorage` du navigateur.
+Les achats sont fictifs (`src/data/achats.json`). Les achats ajoutés, les modifications et les épingles restent dans le `localStorage` du navigateur, rangés par compte.
+
+## Comptes de démonstration
+La landing (`/`) mène à la connexion et à l'inscription, simulées dans le navigateur (ADR-007) : le coffre demande d'être connecté. Les comptes viennent de `src/data/utilisateurs.json`, mot de passe `garantix` pour les trois.
+
+| Email | Coffre |
+|---|---|
+| `camille@garantix.demo` | les 16 achats |
+| `yanis@garantix.demo` | 5 achats (téléphone, ordinateur, mobilité, outillage) |
+| `lea@garantix.demo` | 4 achats (électroménager, maison) |
+
+Un compte créé à l'inscription démarre avec un coffre vide. Ce n'est pas une sécurité : les mots de passe sont en clair, c'est une démo front.
 
 ## Lancer le projet
 Node 22 ou plus (`nvm use` lit `.nvmrc`).
@@ -61,7 +72,7 @@ src/
 
 ## SEO et GEO
 - Chaque page est pré-rendue en HTML au build : titre, description, lien canonique, Open Graph et contenu lisibles sans JavaScript, par les moteurs comme par les crawlers d'IA.
-- Données structurées JSON-LD : `Product` avec `Offer` et `WarrantyPromise` sur chaque achat, `ItemList` sur l'accueil.
+- Données structurées JSON-LD : `Product` avec `Offer` et `WarrantyPromise` sur chaque achat, `ItemList` sur le coffre.
 - `sitemap.xml` et `robots.txt` générés au build.
 
 ## Audits
