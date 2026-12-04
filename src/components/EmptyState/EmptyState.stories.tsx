@@ -8,7 +8,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     titre: 'Le coffre est vide',
-    children: 'Tracez une première garantie : sa ligne apparaîtra ici, avec l’aiguille du jour.',
+    children: 'Tracez une première garantie pour la voir apparaître ici.',
   },
 } satisfies Meta<typeof EmptyState>
 

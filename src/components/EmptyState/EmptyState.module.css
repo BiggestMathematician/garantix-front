@@ -6,10 +6,6 @@
   padding: var(--space-6) var(--space-5);
   border: var(--border-width) dashed var(--color-muted);
   border-radius: var(--radius);
-  background-image: linear-gradient(to right, var(--color-decor) var(--needle-width), transparent var(--needle-width));
-  background-position: var(--space-5) 0;
-  background-repeat: no-repeat;
-  background-size: auto var(--space-5);
 }
 
 .title {
