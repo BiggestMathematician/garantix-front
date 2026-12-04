@@ -9,3 +9,8 @@ export function trierParUrgence<T extends { etat: EtatGarantie }>(lignes: T[]): 
     return finieA ? b.etat.joursRestants - a.etat.joursRestants : a.etat.joursRestants - b.etat.joursRestants
   })
 }
+
+/** Les achats épinglés remontent en tête, chaque groupe gardant son ordre. */
+export function epinglesEnTete<T extends { achat: { slug: string } }>(lignes: T[], epingles: ReadonlySet<string>): T[] {
+  return [...lignes.filter((l) => epingles.has(l.achat.slug)), ...lignes.filter((l) => !epingles.has(l.achat.slug))]
+}
