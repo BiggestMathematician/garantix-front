@@ -32,6 +32,7 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 | EX-06 | S'adapter à l'écran | Utilisable sans défilement horizontal de 320 px à 1440 px de large. |
 | EX-07 | Être en ligne | L'app est publiée sur GitHub Pages ; le README donne son adresse. |
 | EX-08 | Modifier un achat | Demande ajoutée le 04/12. Sur la page détail, « Modifier » ouvre le formulaire d'EX-05 prérempli, avec la même validation. Les changements restent après rechargement, y compris pour un achat du catalogue (surcharge dans le `localStorage`, le JSON n'est jamais réécrit). |
+| EX-09 | Régler l'affichage et le clavier | Demande ajoutée le 04/12. Une page Paramètres, liée depuis l'en-tête : thème (selon l'appareil, clair, sombre), contraste renforcé (désactivé par défaut, la charte reste l'affichage normal) et raccourcis clavier (activés, désactivables). Réglages appliqués immédiatement et gardés après rechargement. |
 
 ## Règles de validation (EX-05)
 - Produit : 2 à 80 caractères.
@@ -44,8 +45,12 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 - Description : facultative, 500 caractères maximum.
 - Les mêmes règles valent pour la modification (EX-08).
 
+## Accessibilité et clavier (lot 3)
+- Navigation complète au clavier, focus toujours visible, lien d'évitement, titres de page annoncés aux lecteurs d'écran après chaque navigation.
+- Raccourcis à une touche : `/` recherche, `n` tracer, `c` coffre, `e` épingler, `m` modifier, `?` aide. Ignorés pendant la saisie dans un champ, désactivables (WCAG 2.1.4).
+- Utilisable de 320 à 1440 px, en clair, en sombre et en contraste renforcé.
+
 ## Pour aller plus loin (si en avance)
-- Mode sombre construit sur les tokens.
 - Page « Mes épingles ».
 - Tri : échéance la plus proche, date d'achat, prix.
 
