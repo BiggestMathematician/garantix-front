@@ -41,8 +41,16 @@
   line-height: var(--leading-tight);
 }
 
-.cta {
+.compteur {
   margin-inline-start: auto;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.nombre {
+  color: var(--color-accent);
+  font-weight: var(--weight-strong);
 }
 
 .tagline {
