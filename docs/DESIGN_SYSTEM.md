@@ -69,6 +69,7 @@ Polices auto-hébergées (paquets Fontsource), sous-ensemble latin seulement : 4
 | `--target-min` | `2.75rem` (44 px, cible tactile minimale) |
 | `--duration` · `--ease` | `220ms` · `cubic-bezier(0.16, 1, 0.3, 1)`, `0ms` si `prefers-reduced-motion` |
 | `--bar-height` · `--needle-width` | `1rem` · `2px` |
+| `--frise-label-width` | `clamp(11rem, 22cqi, 16rem)` : colonne des libellés, relative au conteneur |
 | `--hatch` | hachures à 45° dans la couleur du texte courant (`currentcolor`) de l'élément |
 
 ### Thèmes

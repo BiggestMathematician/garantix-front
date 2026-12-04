@@ -83,6 +83,10 @@
   --hatch: repeating-linear-gradient(-45deg, currentcolor 0 2px, transparent 2px 6px);
   --swatch-width: 1.1rem;
   --swatch-height: 0.6rem;
+  --frise-label-width: clamp(11rem, 22cqi, 16rem);
+  --frise-track-height: 1.9rem;
+  --frise-axis-height: 1.6rem;
+  --tick-height: 0.35rem;
 
   color-scheme: light;
 }
