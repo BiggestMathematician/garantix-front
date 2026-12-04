@@ -28,7 +28,7 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 | EX-02 | Filtrer | Trois filtres combinables : catégorie, statut de garantie, recherche texte (produit, marque, vendeur). Le nombre de résultats est annoncé aux lecteurs d'écran (`aria-live="polite"`). Un filtre sans résultat affiche un message et un moyen de réinitialiser. |
 | EX-03 | Voir le détail | Chaque achat a sa page `/achats/:slug`, partageable. Elle affiche la Rosette (jauge guilloché), l'échéance, les jours restants ou dépassés, le vendeur et le prix. Titre de page et meta description propres à l'achat. Un slug inconnu affiche une page « Introuvable ». |
 | EX-04 | Garder ses favoris | Un bouton « Épingler » sur chaque ligne et sur le détail ajoute ou retire l'achat des épingles. Les épingles restent après rechargement et remontent en tête de liste. Un compteur dans l'en-tête affiche leur nombre et se met à jour immédiatement. |
-| EX-05 | Proposer un élément | Formulaire « Tracer une garantie » : produit, marque, catégorie, date d'achat, durée de garantie (obligatoires), vendeur et prix (facultatifs). Validation accessible : messages liés aux champs (`aria-describedby`), `aria-invalid`, focus sur le premier champ en erreur. L'achat apparaît dans le coffre et reste après rechargement. |
+| EX-05 | Proposer un élément | Formulaire « Tracer une garantie » : produit, marque, catégorie, date d'achat, durée de garantie (obligatoires), vendeur et prix (facultatifs). Les champs obligatoires portent un astérisque, expliqué sous le formulaire (« * Champ obligatoire »). Validation accessible : messages liés aux champs (`aria-describedby`), `aria-invalid`, focus sur le premier champ en erreur. L'achat apparaît dans le coffre et reste après rechargement. |
 | EX-06 | S'adapter à l'écran | Utilisable sans défilement horizontal de 320 px à 1440 px de large. |
 | EX-07 | Être en ligne | L'app est publiée sur GitHub Pages ; le README donne son adresse. |
 | EX-08 | Modifier un achat | Demande ajoutée le 04/12. Sur la page détail, « Modifier » ouvre le formulaire d'EX-05 prérempli, avec la même validation. Les changements restent après rechargement, y compris pour un achat du catalogue (surcharge dans le `localStorage`, le JSON n'est jamais réécrit). |
@@ -36,7 +36,7 @@ Version front-end, sans backend, de Garantix (app Next.js + Prisma existante, d�
 ## Règles de validation (EX-05)
 - Produit : 2 à 80 caractères.
 - Marque : 1 à 40 caractères.
-- Catégorie : une des catégories du catalogue.
+- Catégorie : texte libre de 1 à 40 caractères ; les catégories déjà présentes sont proposées en suggestions.
 - Date d'achat : valide, pas dans le futur.
 - Durée : entier de 1 à 10 ans.
 - Prix : facultatif, nombre ≥ 0, deux décimales maximum, virgule ou point.

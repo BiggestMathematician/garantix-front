@@ -91,7 +91,7 @@ Mobile d'abord, en Flexbox et Grid. Une ligne du coffre passe le résumé sous l
 | `EmptyState` | Liste vide, sans résultat ou introuvable, avec une action | 1 |
 | `Rosette` | Jauge guilloché du détail, reprise de Garantix | 2 |
 | `FollowToggle` | « Épingler », `aria-pressed` | 5 |
-| `Field` | Libellé (« obligatoire » écrit en toutes lettres), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur | 4 |
+| `Field` | Libellé, astérisque rouge si obligatoire (masqué aux lecteurs d'écran, qui entendent déjà `required`), aide et erreur liés au contrôle par `aria-describedby` ; `aria-invalid` en erreur. La légende « * Champ obligatoire » est sous le formulaire | 4 |
 | `FilterBar` | Recherche, catégorie, statut, compteur `aria-live` | 6 |
 
 Chaque composant vit dans `src/components/Nom/` : `Nom.tsx`, `Nom.module.css`, `Nom.stories.tsx`. Les stories couvrent chaque variante et chaque état, en clair et en sombre.

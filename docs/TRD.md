@@ -28,14 +28,13 @@ Sens des dépendances : `pages → components → services → domain`. Le domai
 
 ## Types du domaine
 ```ts
-type Categorie = "electromenager" | "informatique" | "telephonie" | "image-son" | "mobilite" | "maison";
 type StatutGarantie = "COUVERT" | "EXPIRE_BIENTOT" | "EXPIRE";
 
 interface Achat {
   slug: string;
   produit: string;
   marque: string;
-  categorie: Categorie;
+  categorie: string;          // texte libre
   vendeur: string | null;
   prixCentimes: number | null;
   dateAchat: string;          // ISO AAAA-MM-JJ
