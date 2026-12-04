@@ -1,4 +1,5 @@
 import { AUCUN_FILTRE, filtreActif, type Filtres } from '../../domain/filtres'
+import { LIBELLES_TRI, lireTri, TRIS, type Tri } from '../../domain/tri'
 import { Button } from '../Button/Button'
 import { Field } from '../Field/Field'
 import { StatusComboboxDiffere } from '../StatusCombobox/StatusComboboxDiffere'
@@ -8,11 +9,13 @@ export type FilterBarProps = {
   filtres: Filtres
   resultats: number
   total: number
+  tri: Tri
   onChange: (filtres: Filtres) => void
+  onTri: (tri: Tri) => void
 }
 
-/** Recherche et statut, combinables ; le nombre de résultats est annoncé aux lecteurs d'écran. */
-export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProps) {
+/** Recherche et statut, combinables, puis le tri ; le nombre de résultats est annoncé aux lecteurs d'écran. */
+export function FilterBar({ filtres, resultats, total, tri, onChange, onTri }: FilterBarProps) {
   const actif = filtreActif(filtres)
   // Un seul effaceur à la fois : quand un statut est choisi, la croix du combobox suffit.
   const reinitialisable = actif && filtres.statut === ''
@@ -43,6 +46,17 @@ export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProp
         <div>
           <StatusComboboxDiffere id="filtre-statut" valeur={filtres.statut} onChange={(statut) => onChange({ ...filtres, statut })} />
         </div>
+        <Field id="tri" label="Trier par">
+          {(c) => (
+            <select {...c} value={tri} onChange={(e) => onTri(lireTri(e.target.value))}>
+              {TRIS.map((t) => (
+                <option key={t} value={t}>
+                  {LIBELLES_TRI[t]}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
       </div>
       <div className={styles.pied}>
         <p className={styles.compte} aria-live="polite" aria-atomic="true">
