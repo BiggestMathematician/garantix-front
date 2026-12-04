@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
+import { classesBouton } from '../components/Button/classes'
 import { Rosette } from '../components/Rosette/Rosette'
 import { StatusBadge } from '../components/StatusBadge/StatusBadge'
 import { LIBELLES_CATEGORIE } from '../domain/achat'
@@ -15,6 +16,8 @@ type DetailProps = {
 
 export function Detail({ repository, aujourdhui }: DetailProps) {
   const { slug = '' } = useParams()
+  const { state } = useLocation()
+  const message = typeof state === 'object' && state !== null && 'message' in state && typeof state.message === 'string' ? state.message : null
   const achat = repository.trouver(slug)
   if (!achat) return <Introuvable />
 
@@ -34,7 +37,16 @@ export function Detail({ repository, aujourdhui }: DetailProps) {
         <p className={styles.meta}>
           {achat.marque} · {categorie}
         </p>
+        <Link to={`/achats/${achat.slug}/modifier`} className={classesBouton('ghost')}>
+          Modifier
+        </Link>
       </header>
+
+      {message && (
+        <p className={styles.message} role="status" tabIndex={-1} data-focus>
+          {message}
+        </p>
+      )}
 
       <div className={styles.grid}>
         <section className={styles.gauge} aria-labelledby="garantie-titre">
@@ -66,12 +78,14 @@ export function Detail({ repository, aujourdhui }: DetailProps) {
         </section>
 
         <div className={styles.body}>
-          <section className={styles.section} aria-labelledby="description-titre">
-            <h2 id="description-titre" className={styles.sectionTitle}>
-              Description
-            </h2>
-            <p className={styles.prose}>{achat.description}</p>
-          </section>
+          {achat.description && (
+            <section className={styles.section} aria-labelledby="description-titre">
+              <h2 id="description-titre" className={styles.sectionTitle}>
+                Description
+              </h2>
+              <p className={styles.prose}>{achat.description}</p>
+            </section>
+          )}
 
           <section className={styles.section} aria-labelledby="fiche-titre">
             <h2 id="fiche-titre" className={styles.sectionTitle}>
