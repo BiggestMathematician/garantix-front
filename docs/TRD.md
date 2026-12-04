@@ -6,7 +6,7 @@
 | Build et dev | Vite |
 | Langage | TypeScript, `strict: true`, `noUncheckedIndexedAccess: true` |
 | UI | React 19 |
-| Routing | React Router (mode déclaratif) |
+| Routing | React Router (mode déclaratif), `basename` = `base` de Vite ; `404.html` copié au build pour les liens profonds sur Pages |
 | Styles | CSS Modules + custom properties (`src/styles/tokens.css`) |
 | Documentation composants | Storybook 10 (React + Vite), addons a11y, docs et MCP |
 | Tests | Vitest (domaine et stores) |
