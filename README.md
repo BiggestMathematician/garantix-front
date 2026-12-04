@@ -15,6 +15,7 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-04 Garder ses favoris | « Épingler » sur chaque ligne et sur le détail ; les épinglés remontent en tête, leur nombre est dans le résumé du coffre |
 | EX-05 Proposer un élément | `/tracer` : formulaire validé de façon accessible, l'achat reste après rechargement |
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
+| EX-09 Régler l'affichage | Page Paramètres : thème, contraste renforcé (option, la charte reste l'affichage par défaut), raccourcis clavier |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
 | EX-08 Modifier un achat | « Modifier » sur le détail, même formulaire prérempli ; le JSON n'est jamais réécrit |
 
@@ -49,9 +50,14 @@ src/
 
 - **React + TypeScript strict avec Vite** : justifié dans l'ADR-001 de [`docs/TRD.md`](docs/TRD.md).
 - **Repository** : `CoffreRepository` réunit le catalogue JSON, ses modifications locales et les achats ajoutés ; les pages lisent et écrivent sans savoir où vivent les données.
-- **Observer** : `EpinglesStore` synchronise les épingles entre l'en-tête, la liste et le détail, et entre deux onglets (`useSyncExternalStore`).
+- **Observer** : `SujetPersistant` (classe abstraite) synchronise un état entre composants et onglets ; `EpinglesStore` et `PreferencesStore` en héritent (Template Method).
 - **Le statut n'est jamais stocké** : il est calculé avec la date du jour, passée en paramètre (testable).
 - **Données validées à la lecture** (`src/domain/lecture.ts`) : aucun cast sur le JSON ni sur le `localStorage`.
+
+## Accessibilité
+- Tout se fait au clavier : lien d'évitement, focus visible, titre de page annoncé aux lecteurs d'écran après chaque navigation.
+- Raccourcis : `/` recherche, `n` tracer, `c` coffre, `e` épingler, `m` modifier, `?` aide. Désactivables dans les Paramètres.
+- La charte graphique est l'affichage par défaut ; le contraste renforcé (AAA) s'active dans les Paramètres (ADR-006).
 
 ## SEO et GEO
 - Chaque page est pré-rendue en HTML au build : titre, description, lien canonique, Open Graph et contenu lisibles sans JavaScript, par les moteurs comme par les crawlers d'IA.
