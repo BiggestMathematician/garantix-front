@@ -1,0 +1,178 @@
+[
+  {
+    "slug": "casque-sony-wh-1000xm5",
+    "produit": "Casque WH-1000XM5",
+    "marque": "Sony",
+    "categorie": "image-son",
+    "vendeur": "Boulanger",
+    "prixCentimes": 37900,
+    "dateAchat": "2024-12-20",
+    "dureeGarantieAns": 2,
+    "description": "Casque sans fil à réduction de bruit, acheté pour les trajets en train. Garantie légale de conformité de deux ans."
+  },
+  {
+    "slug": "iphone-15",
+    "produit": "iPhone 15",
+    "marque": "Apple",
+    "categorie": "telephonie",
+    "vendeur": "Orange",
+    "prixCentimes": 96900,
+    "dateAchat": "2023-12-09",
+    "dureeGarantieAns": 3,
+    "description": "Smartphone pris avec un forfait, garantie étendue à trois ans par l'opérateur."
+  },
+  {
+    "slug": "pixel-9",
+    "produit": "Pixel 9",
+    "marque": "Google",
+    "categorie": "telephonie",
+    "vendeur": "Fnac",
+    "prixCentimes": 89900,
+    "dateAchat": "2024-12-28",
+    "dureeGarantieAns": 2,
+    "description": "Smartphone de remplacement, garantie légale de deux ans."
+  },
+  {
+    "slug": "aspirateur-dyson-v15",
+    "produit": "Aspirateur V15 Detect",
+    "marque": "Dyson",
+    "categorie": "maison",
+    "vendeur": "Dyson",
+    "prixCentimes": 69900,
+    "dateAchat": "2024-01-08",
+    "dureeGarantieAns": 2,
+    "description": "Aspirateur balai sans fil, acheté directement chez le fabricant avec deux ans de garantie."
+  },
+  {
+    "slug": "macbook-air-13",
+    "produit": "MacBook Air 13 pouces",
+    "marque": "Apple",
+    "categorie": "informatique",
+    "vendeur": "Apple Store",
+    "prixCentimes": 129900,
+    "dateAchat": "2025-09-02",
+    "dureeGarantieAns": 2,
+    "description": "Ordinateur portable pour le travail et les études, garantie légale de deux ans."
+  },
+  {
+    "slug": "ipad-air-11",
+    "produit": "iPad Air 11 pouces",
+    "marque": "Apple",
+    "categorie": "informatique",
+    "vendeur": "Fnac",
+    "prixCentimes": 69900,
+    "dateAchat": "2025-02-14",
+    "dureeGarantieAns": 2,
+    "description": "Tablette pour la lecture et la prise de notes, garantie légale de deux ans."
+  },
+  {
+    "slug": "refrigerateur-liebherr",
+    "produit": "Réfrigérateur combiné",
+    "marque": "Liebherr",
+    "categorie": "electromenager",
+    "vendeur": "Darty",
+    "prixCentimes": 104900,
+    "dateAchat": "2022-06-01",
+    "dureeGarantieAns": 5,
+    "description": "Réfrigérateur congélateur avec extension de garantie à cinq ans souscrite en magasin."
+  },
+  {
+    "slug": "expresso-delonghi-magnifica",
+    "produit": "Expresso Magnifica S",
+    "marque": "De'Longhi",
+    "categorie": "electromenager",
+    "vendeur": "Amazon",
+    "prixCentimes": 34900,
+    "dateAchat": "2025-11-29",
+    "dureeGarantieAns": 2,
+    "description": "Machine à café à grain, garantie légale de deux ans."
+  },
+  {
+    "slug": "lave-linge-bosch-serie-6",
+    "produit": "Lave-linge Série 6",
+    "marque": "Bosch",
+    "categorie": "electromenager",
+    "vendeur": "Darty",
+    "prixCentimes": 64900,
+    "dateAchat": "2024-03-12",
+    "dureeGarantieAns": 2,
+    "description": "Lave-linge hublot 9 kg. La garantie de deux ans est arrivée à son terme."
+  },
+  {
+    "slug": "velo-cargo-tern-gsd",
+    "produit": "Vélo cargo GSD",
+    "marque": "Tern",
+    "categorie": "mobilite",
+    "vendeur": "Cyclable",
+    "prixCentimes": 529000,
+    "dateAchat": "2023-05-20",
+    "dureeGarantieAns": 5,
+    "description": "Vélo cargo électrique pour les trajets en famille, cadre garanti cinq ans."
+  },
+  {
+    "slug": "trottinette-xiaomi-4-pro",
+    "produit": "Trottinette électrique 4 Pro",
+    "marque": "Xiaomi",
+    "categorie": "mobilite",
+    "vendeur": "Boulanger",
+    "prixCentimes": 69900,
+    "dateAchat": "2024-07-03",
+    "dureeGarantieAns": 2,
+    "description": "Trottinette électrique pliable. Garantie terminée depuis l'été 2026."
+  },
+  {
+    "slug": "televiseur-lg-oled-c3",
+    "produit": "Téléviseur OLED C3 55 pouces",
+    "marque": "LG",
+    "categorie": "image-son",
+    "vendeur": "Darty",
+    "prixCentimes": 149900,
+    "dateAchat": "2023-11-25",
+    "dureeGarantieAns": 2,
+    "description": "Téléviseur OLED de salon. La garantie légale de deux ans est échue."
+  },
+  {
+    "slug": "enceinte-sonos-era-100",
+    "produit": "Enceinte Era 100",
+    "marque": "Sonos",
+    "categorie": "image-son",
+    "vendeur": null,
+    "prixCentimes": null,
+    "dateAchat": "2025-06-21",
+    "dureeGarantieAns": 2,
+    "description": "Enceinte connectée reçue en cadeau, sans ticket de caisse mais avec la facture du fabricant."
+  },
+  {
+    "slug": "imprimante-epson-ecotank",
+    "produit": "Imprimante EcoTank ET-2850",
+    "marque": "Epson",
+    "categorie": "informatique",
+    "vendeur": "Darty",
+    "prixCentimes": 27900,
+    "dateAchat": "2023-03-02",
+    "dureeGarantieAns": 3,
+    "description": "Imprimante à réservoirs d'encre, garantie fabricant de trois ans après enregistrement. Échue."
+  },
+  {
+    "slug": "canape-soderhamn",
+    "produit": "Canapé 3 places Söderhamn",
+    "marque": "IKEA",
+    "categorie": "maison",
+    "vendeur": "IKEA",
+    "prixCentimes": 89900,
+    "dateAchat": "2021-04-10",
+    "dureeGarantieAns": 10,
+    "description": "Canapé modulable, structure garantie dix ans par le fabricant."
+  },
+  {
+    "slug": "perceuse-bosch-gsr-18v",
+    "produit": "Perceuse-visseuse GSR 18V",
+    "marque": "Bosch Professional",
+    "categorie": "maison",
+    "vendeur": "Leroy Merlin",
+    "prixCentimes": 18900,
+    "dateAchat": "2024-10-15",
+    "dureeGarantieAns": 3,
+    "description": "Perceuse sans fil, garantie portée à trois ans après enregistrement en ligne."
+  }
+]
