@@ -40,7 +40,7 @@ Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → 
 | 10.7 Focus visible | Contour de 2 px partout ; la ligne entière s'encadre quand son lien a le focus | Conforme | — |
 | 11.1 et 11.10 Formulaires | Libellés liés, `*` + `required`, erreurs liées par `aria-describedby`, focus sur le premier champ en erreur | Conforme | — |
 | 12.7 Lien d'évitement | « Aller au contenu », premier élément tabulable | Conforme | — |
-| 12.6 Zones | `header`, `nav` « Principale », `main`, `footer` | Conforme | `nav` ajouté au lot 3 |
+| 12.6 Zones | `header`, `nav` « Principale », `main` | Conforme | `nav` ajouté au lot 3 |
 | WCAG 2.1.4 Raccourcis à une touche | Ignorés pendant la saisie, désactivables dans les Paramètres, annoncés par `aria-keyshortcuts` | Conforme | — |
 
 Navigation au clavier (vérifiée le 04/12) : ordre de tabulation sur le coffre = lien d'évitement, Garantix, Paramètres, Tracer, recherche, statut, puis pour chaque ligne le produit et son épingle. Raccourcis testés : `/` (recherche), `n`, `c`, `e`, `m`, `?` (aide ; Échap ferme et rend le focus). Aucune frappe interceptée dans un champ texte. Rendu vérifié à 320, 768 et 1280 px, en clair, en sombre et en contraste renforcé. Revérifié après le chargement à la demande du combobox : focus conservé au clavier, liste ouverte au clic.

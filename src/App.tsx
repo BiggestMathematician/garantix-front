@@ -97,11 +97,6 @@ export default function App() {
           <Route path="*" element={<Introuvable />} />
         </Routes>
       </main>
-      <footer className={styles.footer}>
-        <button type="button" className={styles.lienBouton} onClick={() => setAideOuverte(true)}>
-          Raccourcis clavier
-        </button>
-      </footer>
       <p className="visually-hidden" aria-live="polite">
         {annonce}
       </p>
