@@ -1,0 +1,35 @@
+import { useNavigate } from 'react-router'
+import { SAISIE_VIDE } from '../domain/saisie'
+import type { AchatRepositoryModifiable } from '../services/AchatRepository'
+import styles from './Formulaire.module.css'
+import { PurchaseForm } from './PurchaseForm'
+
+type TracerProps = {
+  repository: AchatRepositoryModifiable
+  aujourdhui: Date
+}
+
+export function Tracer({ repository, aujourdhui }: TracerProps) {
+  const naviguer = useNavigate()
+
+  return (
+    <div className={styles.page}>
+      <title>Tracer une garantie — Garantix</title>
+      <meta name="description" content="Ajoutez un achat au coffre : Garantix calcule son échéance et vous dit, au jour près, s’il est encore couvert." />
+      <header className={styles.intro}>
+        <h1 className={styles.title}>Tracer une garantie</h1>
+        <p className={styles.lead}>Un achat, une date, une durée : Garantix calcule le reste.</p>
+      </header>
+      <PurchaseForm
+        initiale={SAISIE_VIDE}
+        aujourdhui={aujourdhui}
+        libelleEnvoi="Tracer la garantie"
+        annulerVers="/"
+        onValide={(donnees) => {
+          const achat = repository.ajouter(donnees)
+          naviguer(`/achats/${achat.slug}`, { state: { message: 'Garantie tracée. Elle est maintenant dans le coffre.' } })
+        }}
+      />
+    </div>
+  )
+}
