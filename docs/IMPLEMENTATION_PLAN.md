@@ -24,7 +24,8 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 | 6 ✅ | `FilterBar` : recherche (produit, marque, catégorie, vendeur) + `StatusCombobox` (Base UI, ADR-005), compteur `aria-live` | EX-02 | 04/12 |
 | 7 ✅ | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise` et `ItemList`, canonical, Open Graph, `404.html`, `sitemap.xml`, `robots.txt` | SEO, GEO | 04/12 |
 | 8 ✅ | Audits : EcoIndex avant et après, RGAA du parcours « trouver un achat → l'épingler → enregistrer un achat », Lighthouse, validation Schema.org ; corrections | Audits | 04/12 → 11/12 |
-| 9 | Bonus : mode sombre, page Mes épingles, tri | Bonus | si en avance |
+| 9 ✅ | Bonus : page Mes épingles, tri (échéance, nom, date d'achat, prix) gardé dans l'adresse ; le mode sombre était livré au lot 3 | Bonus | 04/12 |
+| 10 ✅ | Landing, connexion et inscription simulées (ADR-007), alignées sur l'app d'origine : `utilisateurs.json`, `ComptesRepository`, `SessionStore`, un coffre par compte, coffre déplacé à `/coffre` | Bonus | 04/12 |
 | — | Support de soutenance, gel du code | — | 11/12, 12h30 |
 
 ## Si je prends du retard
