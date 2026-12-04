@@ -30,7 +30,7 @@ export function Tracer({ repository, aujourdhui }: TracerProps) {
         aujourdhui={aujourdhui}
         categories={categoriesDistinctes(repository.lister())}
         libelleEnvoi="Tracer la garantie"
-        annulerVers="/"
+        annulerVers="/coffre"
         onValide={(donnees) => {
           const achat = repository.ajouter(donnees)
           naviguer(`/achats/${achat.slug}`, { state: { message: 'Garantie tracée. Elle est maintenant dans le coffre.' } })

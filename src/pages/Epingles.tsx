@@ -39,7 +39,7 @@ export function Epingles({ repository, epingles, aujourdhui }: EpinglesProps) {
         <EmptyState
           titre="Aucune épingle"
           action={
-            <Link to="/" className={classesBouton()}>
+            <Link to="/coffre" className={classesBouton()}>
               Ouvrir le coffre
             </Link>
           }

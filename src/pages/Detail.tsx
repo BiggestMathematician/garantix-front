@@ -42,7 +42,7 @@ export function Detail({ repository, epingles, aujourdhui, raccourcis }: DetailP
       />
 
       <header className={styles.head}>
-        <Link to="/" className={styles.back}>
+        <Link to="/coffre" className={styles.back}>
           ← Le coffre
         </Link>
         <h1 className={styles.title}>{achat.produit}</h1>

@@ -1,5 +1,15 @@
 import { EpinglesStore } from './EpinglesStore'
 import { localStorageDisponible } from './navigateur'
 
-// Au pré-rendu (Node), window n'existe pas : le store démarre vide et n'écoute rien.
-export const epingles = new EpinglesStore(localStorageDisponible(), 'garantix:epingles', typeof window === 'undefined' ? undefined : window)
+const stockage = localStorageDisponible()
+const stores = new Map<string, EpinglesStore>()
+
+/** Les épingles d'un compte, rangées sous son email ; sans compte (pré-rendu), un store vide qui n'écoute rien. */
+export function epinglesPour(email: string | null): EpinglesStore {
+  const cle = email ?? ''
+  const connu = stores.get(cle)
+  if (connu) return connu
+  const store = email ? new EpinglesStore(stockage, `garantix:${email}:epingles`, window) : new EpinglesStore(null, 'garantix:epingles')
+  stores.set(cle, store)
+  return store
+}

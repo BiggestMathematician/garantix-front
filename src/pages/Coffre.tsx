@@ -44,7 +44,7 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
       <Seo
         titre="Garantix — le coffre de vos garanties"
         description="Garantix tient le registre de ce que vous possédez et vous dit, au jour près, ce qui est encore couvert."
-        chemin="/"
+        chemin="/coffre"
         jsonLd={jsonLdCoffre(toutes.map(({ achat }) => achat))}
       />
       <header className={styles.intro}>
