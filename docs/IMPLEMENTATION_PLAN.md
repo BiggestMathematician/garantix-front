@@ -15,8 +15,8 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 
 | Lot | Contenu | Exigences | Date |
 |---|---|---|---|
-| 0 | Vite + React + TS strict, ESLint, Stylelint, `tokens.css`, Storybook qui démarre, `Button` et `StatusBadge` avec stories, `achats.json` (16 achats) et types, domaine garantie porté de Garantix avec tests | — | 27/11 |
-| 1 | Page Coffre : `AchatCard`, `EmptyState`, grille responsive, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
+| 0 ✅ | Vite + React + TS strict, ESLint, Stylelint, `tokens.css`, Storybook qui démarre, `Button` et `StatusBadge` avec stories, `achats.json` (16 achats) et types, domaine garantie porté de Garantix avec tests | — | 27/11 |
+| 1 ✅ | Page Coffre : `AchatCard`, `EmptyState`, grille responsive, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
 | 2 | Routing, page Détail avec `Rosette`, page Introuvable, titre et description par page | EX-03 | 04/12 |
 | 3 | Passe responsive et accessibilité sur Coffre et Détail ; lien d'évitement, focus visible, landmarks | EX-06 | 04/12 |
 | 4 | `AchatRepository` (pattern Repository), `Field`, formulaire Enregistrer avec validation accessible | EX-05 | 04/12 |
@@ -35,4 +35,6 @@ Ce que l'agent a raté et la règle ajoutée en réponse (sert à la soutenance,
 
 | Date | Ce qui a raté | Règle ajoutée |
 |---|---|---|
-| | | |
+| 27/11 | `storybook init` a ajouté Playwright, Chromatic et des stories d'exemple, impossibles à justifier ligne par ligne | Aucune dépendance sans ligne dans le TRD (AGENTS.md) |
+| 04/12 | Le token `--hatch` utilisait `var(--tone)`, inexistant sur `:root` : hachures invisibles | Un token de `:root` ne référence jamais une variable posée plus bas ; passer par `currentcolor` (AGENTS.md) |
+| 04/12 | `new Date()` appelé pendant le rendu, signalé par oxlint (fonction impure) | Date du jour lue une fois hors composant et passée en prop |
