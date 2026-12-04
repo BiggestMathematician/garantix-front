@@ -1,23 +1,19 @@
-import type { ChangeEvent } from 'react'
-import { AUCUN_FILTRE, filtreActif, lireStatut, type Filtres } from '../../domain/filtres'
-import { LIBELLES_STATUT, STATUTS } from '../../domain/garantie'
+import { AUCUN_FILTRE, filtreActif, type Filtres } from '../../domain/filtres'
 import { Button } from '../Button/Button'
 import { Field } from '../Field/Field'
+import { StatusCombobox } from '../StatusCombobox/StatusCombobox'
 import styles from './FilterBar.module.css'
 
 export type FilterBarProps = {
   filtres: Filtres
-  categories: string[]
   resultats: number
   total: number
   onChange: (filtres: Filtres) => void
 }
 
-/** Recherche, catégorie et statut, combinables ; le nombre de résultats est annoncé aux lecteurs d'écran. */
-export function FilterBar({ filtres, categories, resultats, total, onChange }: FilterBarProps) {
+/** Recherche et statut, combinables ; le nombre de résultats est annoncé aux lecteurs d'écran. */
+export function FilterBar({ filtres, resultats, total, onChange }: FilterBarProps) {
   const actif = filtreActif(filtres)
-  const changer = (cle: 'recherche' | 'categorie') => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    onChange({ ...filtres, [cle]: e.target.value })
 
   // Le bouton disparaît une fois les filtres vidés : le focus repart sur la recherche au lieu de se perdre.
   function reinitialiser() {
@@ -31,34 +27,20 @@ export function FilterBar({ filtres, categories, resultats, total, onChange }: F
         <div className={styles.recherche}>
           <Field id="filtre-recherche" label="Rechercher">
             {(c) => (
-              <input {...c} type="search" value={filtres.recherche} onChange={changer('recherche')} placeholder="Produit, marque, vendeur" autoComplete="off" />
+              <input
+                {...c}
+                type="search"
+                value={filtres.recherche}
+                onChange={(e) => onChange({ ...filtres, recherche: e.target.value })}
+                placeholder="Produit, marque, catégorie…"
+                autoComplete="off"
+              />
             )}
           </Field>
         </div>
-        <Field id="filtre-categorie" label="Catégorie">
-          {(c) => (
-            <select {...c} value={filtres.categorie} onChange={changer('categorie')}>
-              <option value="">Toutes</option>
-              {categories.map((categorie) => (
-                <option key={categorie} value={categorie}>
-                  {categorie}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
-        <Field id="filtre-statut" label="Statut">
-          {(c) => (
-            <select {...c} value={filtres.statut} onChange={(e) => onChange({ ...filtres, statut: lireStatut(e.target.value) })}>
-              <option value="">Tous</option>
-              {STATUTS.map((statut) => (
-                <option key={statut} value={statut}>
-                  {LIBELLES_STATUT[statut]}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
+        <div>
+          <StatusCombobox id="filtre-statut" valeur={filtres.statut} onChange={(statut) => onChange({ ...filtres, statut })} />
+        </div>
       </div>
       <div className={styles.pied}>
         <p className={styles.compte} aria-live="polite" aria-atomic="true">

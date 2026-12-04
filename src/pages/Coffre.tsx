@@ -4,7 +4,6 @@ import { EmptyState } from '../components/EmptyState/EmptyState'
 import { FilterBar } from '../components/FilterBar/FilterBar'
 import { PinToggle } from '../components/PinToggle/PinToggle'
 import { PurchaseRow } from '../components/PurchaseRow/PurchaseRow'
-import { categoriesDistinctes } from '../domain/categories'
 import { ecrireFiltres, filtrer, lireFiltres, type Filtres } from '../domain/filtres'
 import { dateLongue, resumeGarantie } from '../domain/format'
 import { etatGarantie } from '../domain/garantie'
@@ -63,14 +62,13 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
         <>
           <FilterBar
             filtres={filtres}
-            categories={categoriesDistinctes(achats)}
             resultats={lignes.length}
             total={toutes.length}
             onChange={changerFiltres}
           />
           {lignes.length === 0 ? (
             <EmptyState titre="Aucun achat ne correspond">
-              Essayez un autre mot, ou élargissez la catégorie et le statut avec « Réinitialiser ».
+              Essayez un autre mot ou un autre statut, ou repartez de zéro avec « Réinitialiser ».
             </EmptyState>
           ) : (
             <ol className={styles.list} aria-label="Achats : les épinglés d’abord, puis de l’échéance la plus proche à la plus ancienne">

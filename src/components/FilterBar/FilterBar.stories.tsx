@@ -9,7 +9,6 @@ const meta = {
   tags: ['autodocs'],
   args: {
     filtres: AUCUN_FILTRE,
-    categories: ['Électroménager', 'Image et son', 'Informatique', 'Maison'],
     resultats: 16,
     total: 16,
     onChange: () => {},
@@ -22,11 +21,11 @@ type Story = StoryObj<typeof meta>
 export const SansFiltre: Story = {}
 
 export const Filtre: Story = {
-  args: { filtres: { recherche: 'bosch', categorie: 'Électroménager', statut: '' }, resultats: 1 },
+  args: { filtres: { recherche: 'bosch', statut: '' }, resultats: 2 },
 }
 
 export const SansResultat: Story = {
-  args: { filtres: { recherche: 'frigo', categorie: 'Maison', statut: 'EXPIRE' }, resultats: 0 },
+  args: { filtres: { recherche: 'frigo', statut: 'EXPIRE' }, resultats: 0 },
 }
 
 function FilterBarInteractif(args: FilterBarProps) {
