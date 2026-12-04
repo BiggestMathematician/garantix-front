@@ -1,22 +1,46 @@
+import { useEffect, useRef } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router'
 import { Coffre } from './pages/Coffre'
+import { Detail } from './pages/Detail'
+import { Introuvable } from './pages/Introuvable'
 import { coffre } from './services/coffre'
 import styles from './App.module.css'
 
-// Date lue une fois au chargement : la frise ne bouge pas pendant la visite.
+// Date lue une fois au chargement : les statuts ne bougent pas pendant la visite.
 const aujourdhui = new Date()
 
 export default function App() {
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const premierRendu = useRef(true)
+
+  // Après une navigation, le focus va au contenu, comme lors d'un vrai changement de page.
+  useEffect(() => {
+    if (premierRendu.current) {
+      premierRendu.current = false
+      return
+    }
+    window.scrollTo(0, 0)
+    main.current?.focus()
+  }, [pathname])
+
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#contenu">
         Aller au contenu
       </a>
       <header className={styles.header}>
-        <p className={styles.brand}>Garantix</p>
+        <Link to="/" className={styles.brand}>
+          Garantix
+        </Link>
         <p className={styles.tagline}>Le coffre de vos garanties</p>
       </header>
-      <main id="contenu" className={styles.main} tabIndex={-1}>
-        <Coffre repository={coffre} aujourdhui={aujourdhui} />
+      <main id="contenu" ref={main} className={styles.main} tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Coffre repository={coffre} aujourdhui={aujourdhui} />} />
+          <Route path="/achats/:slug" element={<Detail repository={coffre} aujourdhui={aujourdhui} />} />
+          <Route path="*" element={<Introuvable />} />
+        </Routes>
       </main>
       <footer className={styles.footer}>
         <p>Achats fictifs de démonstration. Rien ne quitte votre navigateur.</p>
