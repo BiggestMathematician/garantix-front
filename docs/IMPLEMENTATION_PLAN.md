@@ -16,10 +16,10 @@ Ordre guidé par la priorité du sujet : liste, détail et mise en ligne d'abord
 | Lot | Contenu | Exigences | Date |
 |---|---|---|---|
 | 0 ✅ | Vite + React + TS strict, oxlint, Stylelint, `tokens.css`, Storybook qui démarre, `Button` et `StatusBadge` avec stories, `achats.json` (16 achats) et types, domaine garantie porté de Garantix avec tests | — | 27/11 |
-| 1 ✅ | Page Coffre : `CoverageAxis`, `CoverageRow`, `EmptyState`, frise responsive en container queries, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
-| 2 | Routing, page Détail avec `CoverageDetail`, page Introuvable, titre et description par page | EX-03 | 04/12 |
+| 1 ✅ | Page Coffre : `PurchaseRow` (une ligne cliquable par achat), `EmptyState`, en-tête et pied de page ; workflow GitHub Pages, adresse dans le README. La frise essayée d'abord a été retirée (trop chargée) | EX-01, EX-07 | 27/11 si possible, sinon 04/12 |
+| 2 ✅ | Routing, page Détail avec la `Rosette`, page Introuvable, titre et description par page | EX-03 | 04/12 |
 | 3 | Passe responsive et accessibilité sur Coffre et Détail ; lien d'évitement, focus visible, landmarks | EX-06 | 04/12 |
-| 4 | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible | EX-05 | 04/12 |
+| 4 | `AchatRepository` (pattern Repository), `Field`, formulaire « Tracer une garantie » avec validation accessible, réutilisé pour « Modifier » sur le détail | EX-05, EX-08 | 04/12 |
 | 5 | `SuivisStore` (pattern Observer), `FollowToggle` (« Épingler »), compteur dans l'en-tête | EX-04 | 04/12 |
 | 6 | `FilterBar` : catégorie + statut + recherche, compteur `aria-live` | EX-02 | 04/12 |
 | 7 | Pré-rendu statique des routes, JSON-LD `Product` / `Offer` / `WarrantyPromise`, `404.html` | SEO, GEO | 04/12 |
@@ -37,4 +37,5 @@ Ce que l'agent a raté et la règle ajoutée en réponse (sert à la soutenance,
 |---|---|---|
 | 27/11 | `storybook init` a ajouté Playwright, Chromatic et des stories d'exemple, impossibles à justifier ligne par ligne | Aucune dépendance sans ligne dans le TRD (AGENTS.md) |
 | 04/12 | Le token `--hatch` utilisait `var(--tone)`, inexistant sur `:root` : hachures invisibles | Un token de `:root` ne référence jamais une variable posée plus bas ; passer par `currentcolor` (AGENTS.md) |
+| 04/12 | La frise ajoutait des graduations d'années et des barres : rendu jugé surchargé à la relecture | Aucun trait ni graduation qui ne porte pas d'information (DESIGN_SYSTEM, principe 1) ; montrer un rendu avant d'empiler les composants |
 | 04/12 | `new Date()` appelé pendant le rendu, signalé par oxlint (fonction impure) | Date du jour lue une fois hors composant et passée en prop |
