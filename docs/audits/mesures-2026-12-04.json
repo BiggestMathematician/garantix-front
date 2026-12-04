@@ -1,0 +1,198 @@
+{
+  "outil": "lighthouse-plugin-ecoindex 7.4.2 (Lighthouse 13.4.1), Chrome local, cache vide, build servi par vite preview",
+  "date": "2026-12-04",
+  "versions": {
+    "avant": "a7ed70d",
+    "apres": "perf(eco) lot 8"
+  },
+  "mesures": {
+    "avant-coffre": {
+      "url": "http://localhost:4175/garantix-front/",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "ecoindex": {
+        "score": 0.8293702600474893,
+        "note": "A",
+        "elementsDom": 306,
+        "requetes": 6,
+        "poidsOctets": 225154,
+        "ges": "1.34 g eqCO2",
+        "eau": "2.01 cl"
+      },
+      "requetes": [
+        {
+          "fichier": "(page)",
+          "transfertKo": 4
+        },
+        {
+          "fichier": "index-DJT69kKa.js",
+          "transfertKo": 135
+        },
+        {
+          "fichier": "index-DXEBJeLL.css",
+          "transfertKo": 5
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "transfertKo": 41
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+          "transfertKo": 17
+        }
+      ],
+      "lcp": "0.5 s"
+    },
+    "apres-coffre": {
+      "url": "http://localhost:4174/garantix-front/",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "ecoindex": {
+        "score": 0.8444116775710324,
+        "note": "A",
+        "elementsDom": 273,
+        "requetes": 6,
+        "poidsOctets": 181250,
+        "ges": "1.31 g eqCO2",
+        "eau": "1.97 cl"
+      },
+      "requetes": [
+        {
+          "fichier": "(page)",
+          "transfertKo": 4
+        },
+        {
+          "fichier": "index-BDMDRNNT.js",
+          "transfertKo": 93
+        },
+        {
+          "fichier": "index-mSKlEJQm.css",
+          "transfertKo": 5
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "transfertKo": 41
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+          "transfertKo": 17
+        }
+      ],
+      "lcp": "0.5 s"
+    },
+    "avant-detail": {
+      "url": "http://localhost:4175/garantix-front/achats/pixel-9",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "ecoindex": {
+        "score": 0.8988149896110487,
+        "note": "A",
+        "elementsDom": 97,
+        "requetes": 7,
+        "poidsOctets": 247370,
+        "ges": "1.20 g eqCO2",
+        "eau": "1.80 cl"
+      },
+      "requetes": [
+        {
+          "fichier": "pixel-9",
+          "transfertKo": 14
+        },
+        {
+          "fichier": "index-DJT69kKa.js",
+          "transfertKo": 135
+        },
+        {
+          "fichier": "index-DXEBJeLL.css",
+          "transfertKo": 5
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "transfertKo": 41
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "chivo-mono-latin-400-normal-DZ3T-ph7.woff2",
+          "transfertKo": 12
+        }
+      ],
+      "lcp": "0.5 s"
+    },
+    "apres-detail": {
+      "url": "http://localhost:4174/garantix-front/achats/pixel-9",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "ecoindex": {
+        "score": 0.9008970598125778,
+        "note": "A",
+        "elementsDom": 97,
+        "requetes": 7,
+        "poidsOctets": 203689,
+        "ges": "1.20 g eqCO2",
+        "eau": "1.80 cl"
+      },
+      "requetes": [
+        {
+          "fichier": "pixel-9",
+          "transfertKo": 14
+        },
+        {
+          "fichier": "index-BDMDRNNT.js",
+          "transfertKo": 93
+        },
+        {
+          "fichier": "index-mSKlEJQm.css",
+          "transfertKo": 5
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "transfertKo": 41
+        },
+        {
+          "fichier": "atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+          "transfertKo": 17
+        },
+        {
+          "fichier": "chivo-mono-latin-400-normal-DZ3T-ph7.woff2",
+          "transfertKo": 12
+        }
+      ],
+      "lcp": "0.5 s"
+    }
+  }
+}
