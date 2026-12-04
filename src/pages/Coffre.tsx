@@ -49,10 +49,12 @@ export function Coffre({ repository, epingles, aujourdhui }: CoffreProps) {
       />
       <header className={styles.intro}>
         <h1 className={styles.title}>Le coffre</h1>
-        <p className={styles.lead}>
-          {toutes.length} achats, dont {couverts} encore couverts aujourd’hui.
-          {nbEpingles > 0 && ` ${nbEpingles} épinglé${nbEpingles > 1 ? 's' : ''}.`}
-        </p>
+        {toutes.length > 0 && (
+          <p className={styles.lead}>
+            {toutes.length} achat{toutes.length > 1 ? 's' : ''}, dont {couverts} encore couvert{couverts > 1 ? 's' : ''} aujourd’hui.
+            {nbEpingles > 0 && ` ${nbEpingles} épinglé${nbEpingles > 1 ? 's' : ''}.`}
+          </p>
+        )}
       </header>
 
       {toutes.length === 0 ? (
