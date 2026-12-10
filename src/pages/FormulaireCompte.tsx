@@ -11,6 +11,7 @@ import { Seo } from './Seo'
 const TEXTES = {
   connexion: {
     seo: 'Connexion — Garantix',
+    description: 'Connectez-vous pour retrouver votre coffre de garanties.',
     titre: 'Content de vous revoir',
     envoi: 'Se connecter',
     autre: 'Pas encore de coffre ? En ouvrir un',
@@ -18,6 +19,7 @@ const TEXTES = {
   },
   inscription: {
     seo: 'Inscription — Garantix',
+    description: 'Ouvrez un coffre Garantix : vos garanties comptées au jour près.',
     titre: 'Ouvrez votre coffre',
     envoi: 'Créer mon coffre',
     autre: 'Déjà un coffre ? Se connecter',
@@ -69,7 +71,7 @@ export function FormulaireCompte({ mode, connecte, comptes, session }: Formulair
 
   return (
     <div className={styles.page}>
-      <Seo titre={t.seo} description="Entrez dans votre coffre de garanties Garantix." chemin={`/${mode}`} indexer={false} />
+      <Seo titre={t.seo} description={t.description} chemin={`/${mode}`} />
       <div className={styles.side}>
         <h1 className={styles.title}>{t.titre}</h1>
         <Link to={t.vers} className={styles.autre}>
