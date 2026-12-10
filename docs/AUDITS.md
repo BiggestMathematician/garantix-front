@@ -1,11 +1,11 @@
 # Audits — Garantix Front
 
-Mesures du 4 décembre 2026, pages Coffre (`/`, devenue `/coffre` depuis l'ajout de la landing) et Détail (`/achats/pixel-9`). Données brutes : [`audits/mesures-2026-12-04.json`](audits/mesures-2026-12-04.json).
+Avant / après le 4 décembre 2026 sur le Coffre (alors à `/`, aujourd'hui `/coffre`) et le Détail (`/achats/pixel-9`) ; version finale mesurée le 11 décembre, en ligne. Données brutes : [`audits/mesures-2026-12-04.json`](audits/mesures-2026-12-04.json) et [`audits/mesures-2026-12-11.json`](audits/mesures-2026-12-11.json).
 
 ## Conditions de mesure
 - **Outil** : [lighthouse-plugin-ecoindex](https://github.com/cnumr/lighthouse-plugin-ecoindex) 7.4.2 du collectif Green IT, qui lance Lighthouse 13.4.1 et calcule l'EcoIndex dans la même passe.
 - **Navigateur** : Chrome local, profil vierge, cache vide, une page par mesure.
-- **Serveur** : build de production servi par `vite preview`. L'app est en ligne depuis le 04/12 ; les mesures seront refaites sur l'adresse publique.
+- **Serveur** : avant / après, build de production servi par `vite preview`. Version finale : l'adresse publique pour les pages ouvertes à tous ; pour le coffre et la fiche, qui demandent une session, le même build servi en local avec le compte de démo (voir plus bas).
 - **Avant** : commit `a7ed70d`, reconstruit à part dans un worktree. **Après** : les deux optimisations ci-dessous.
 - **Reproduire** : `npm run build && npx vite preview --port 4174`, puis `npx lighthouse-plugin-ecoindex@7.4.2 collect -u http://localhost:4174/garantix-front/ -o html`.
 
@@ -27,8 +27,23 @@ Poids transférés, JavaScript compris (avant 135 Ko, après 93 Ko compressés).
 - **Aucune image** : la Rosette et les icônes sont du SVG calculé ou inline.
 - **Données importées au build et pages pré-rendues** (ADR-003, ADR-004) : aucune requête de données à l'exécution, contenu lisible sans JavaScript.
 
+## Version finale — 11 décembre
+Après les lots 9 et 10 (tri, Mes épingles, landing, connexion et inscription), et un favicon SVG inline qui supprime la requête 404 vers `/favicon.ico`.
+
+| Page | Où | EcoIndex | Éléments | Requêtes | Poids | Lighthouse (perf · a11y · BP · SEO) |
+|---|---|---|---|---|---|---|
+| Landing `/` | en ligne | **92 / A** | 63 | 7 | 202 Ko | 100 · 100 · 100 · 100 |
+| Connexion | en ligne | **95 / A** | 56 | 1 | 2 Ko | 100 · 100 · 100 · 100 |
+| Inscription | en ligne | **95 / A** | 57 | 1 | 2 Ko | 100 · 100 · 100 · 100 |
+| Coffre `/coffre` | local, connecté | **84 / A** | 279 | 6 | 180 Ko | 100 · 100 · 100 · 100 |
+| Détail `/achats/pixel-9` | local, connecté | **90 / A** | 96 | 7 | 202 Ko | 100 · 100 · 100 · 100 |
+
+- Connexion et inscription sont mesurées dans la foulée de la landing, comme un vrai parcours : JS, CSS et polices sont déjà en cache, il ne reste que la page.
+- Le coffre gagne 6 éléments sur la mesure du 04/12 (273 → 279) : le sélecteur de tri et ses quatre options. La note ne bouge pas.
+- `collect` vide le `localStorage` entre deux pages, donc la session. Les pages protégées sont mesurées par [`audits/mesurer-connecte.mjs`](audits/mesurer-connecte.mjs) : même configuration Lighthouse que `collect`, session de démo posée une fois, cache HTTP vidé avant chaque page.
+
 ## Accessibilité — audit RGAA
-Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → tracer une nouvelle garantie.
+Parcours : se connecter → trouver un achat (filtres, tri) → ouvrir le détail → l'épingler → tracer une nouvelle garantie.
 
 | Critère | Constat | Statut | Correction |
 |---|---|---|---|
@@ -39,14 +54,15 @@ Parcours : trouver un achat (filtres) → ouvrir le détail → l'épingler → 
 | 7.5 Messages de statut | « 3 achats sur 16 » et confirmations en `aria-live` ; titre de page annoncé après navigation | Conforme | Annonce ajoutée au lot 3 |
 | 10.7 Focus visible | Contour de 2 px partout ; la ligne entière s'encadre quand son lien a le focus | Conforme | — |
 | 11.1 et 11.10 Formulaires | Libellés liés, `*` + `required`, erreurs liées par `aria-describedby`, focus sur le premier champ en erreur | Conforme | — |
+| 11.10 Connexion et inscription | Erreurs de saisie liées aux champs ; identifiants refusés annoncés par un message `role="alert"`, focus remis sur l'email ; `autocomplete` `email`, `current-password` et `new-password` | Conforme | Lot 10 |
 | 12.7 Lien d'évitement | « Aller au contenu », premier élément tabulable | Conforme | — |
 | 12.6 Zones | `header`, `nav` « Principale », `main` | Conforme | `nav` ajouté au lot 3 |
 | WCAG 2.1.4 Raccourcis à une touche | Ignorés pendant la saisie, désactivables dans les Paramètres, annoncés par `aria-keyshortcuts` | Conforme | — |
 
-Navigation au clavier (vérifiée le 04/12) : ordre de tabulation sur le coffre = lien d'évitement, Garantix, Paramètres, Tracer, recherche, statut, puis pour chaque ligne le produit et son épingle. Raccourcis testés : `/` (recherche), `n`, `c`, `e`, `m`, `?` (aide ; Échap ferme et rend le focus). Aucune frappe interceptée dans un champ texte. Rendu vérifié à 320, 768 et 1280 px, en clair, en sombre et en contraste renforcé. Revérifié après le chargement à la demande du combobox : focus conservé au clavier, liste ouverte au clic.
+Navigation au clavier (vérifiée le 04/12, connexion et inscription comprises : Entrée envoie, focus sur le champ à corriger, retour à la page demandée après connexion) : ordre de tabulation sur le coffre = lien d'évitement, Garantix, Paramètres, Tracer, recherche, statut, puis pour chaque ligne le produit et son épingle. Raccourcis testés : `/` (recherche), `n`, `c`, `e`, `m`, `?` (aide ; Échap ferme et rend le focus). Aucune frappe interceptée dans un champ texte. Rendu vérifié à 320, 768 et 1280 px, en clair, en sombre et en contraste renforcé. Revérifié après le chargement à la demande du combobox : focus conservé au clavier, liste ouverte au clic.
 
 ## Lighthouse
-Même passe que l'EcoIndex, avant comme après.
+Même passe que l'EcoIndex, avant comme après ; la version finale est dans le tableau du 11 décembre ci-dessus.
 
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP |
 |---|---|---|---|---|---|
