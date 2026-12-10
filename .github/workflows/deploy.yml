@@ -1,4 +1,4 @@
-# Construit l'app avec Vite et la publie sur GitHub Pages à chaque push sur main.
+# Construit l'app et Storybook (sous /storybook/), puis les publie sur GitHub Pages à chaque push sur main.
 name: Déploiement GitHub Pages
 
 on:
@@ -31,6 +31,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm run build-storybook -- -o dist/storybook --quiet
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
