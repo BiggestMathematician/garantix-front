@@ -17,6 +17,7 @@ Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front
 | EX-06 S'adapter à l'écran | De 320 à 1440 px, Flexbox et Grid |
 | EX-07 Être en ligne | GitHub Pages, à chaque push sur `main` |
 | EX-08 Modifier un achat | « Modifier » sur le détail, même formulaire prérempli ; le JSON n'est jamais réécrit |
+| EX-10 Entrer dans son coffre | Landing `/`, connexion et inscription simulées (ADR-007) ; un coffre par compte |
 | EX-09 Régler l'affichage | Page Paramètres : thème, contraste renforcé (option, la charte reste l'affichage par défaut), raccourcis clavier |
 
 Les achats sont fictifs (`src/data/achats.json`). Les achats ajoutés, les modifications et les épingles restent dans le `localStorage` du navigateur, rangés par compte.
@@ -82,7 +83,7 @@ Lighthouse 100 sur les quatre catégories ; EcoIndex A (84 sur le coffre, 90 sur
 Direction « le Registre » : palette et polices de la direction « Ligne de couverture » de [l'atelier de direction artistique](docs/design/atelier.html), liste sobre, Rosette de Garantix sur le détail. Palette cyanotype, polices auto-hébergées (Bricolage Grotesque, Atkinson Hyperlegible, Chivo Mono). Détail des tokens et contrastes : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 ## Code réutilisé
-De mon projet Garantix : la règle de calcul de l'échéance et du statut (`src/domain/garantie.ts`, réécrite en français avec ses tests), le seuil de 30 jours et la géométrie guilloché de la Rosette (`src/components/Rosette/geometrie.ts`).
+De mon projet Garantix : la règle de calcul de l'échéance et du statut (`src/domain/garantie.ts`, réécrite en français avec ses tests), le seuil de 30 jours et la géométrie guilloché de la Rosette (`src/components/Rosette/geometrie.ts`). Le titre de la landing et le parcours connexion / inscription suivent ceux de Garantix, réécrits avec ce design system.
 
 ## Crédits
 Icônes de statut : tracés de [Lucide](https://lucide.dev) (licence ISC), intégrés en SVG dans `StatusBadge` sans dépendance. Combobox du statut : structure du combobox de [shadcn/ui](https://ui.shadcn.com/docs/components/base/combobox), sur la primitive [Base UI](https://base-ui.com) (licence MIT).
