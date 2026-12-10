@@ -3,6 +3,7 @@
 Le coffre de vos garanties. Une ligne par achat, sa garantie résumée en une phrase : « Expire bientôt, jusqu'au 9 déc. 2026, plus que 5 jours ». Un clic ouvre l'achat et sa Rosette, une jauge guilloché qui s'éteint à mesure que la garantie passe.
 
 **App en ligne** : https://biggestmathematician.github.io/garantix-front/
+**Storybook en ligne** : https://biggestmathematician.github.io/garantix-front/storybook/
 
 Projet d'évaluation front-end (décembre 2026). Refonte, sans backend, du front de [Garantix](https://github.com/BiggestMathematician/garantix), une app Next.js + Prisma de portefeuille de garanties.
 
