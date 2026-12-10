@@ -44,3 +44,5 @@ Ce que l'agent a raté et la règle ajoutée en réponse (sert à la soutenance,
 | 04/12 | Les raccourcis étaient bloqués quand le focus était sur une case à cocher ou un radio (tout `INPUT` ignoré) ; vu en testant au clavier | Tester chaque raccourci au vrai clavier, sur chaque type de contrôle |
 | 04/12 | Le préchargement de Base UI au survol remplaçait l'aperçu juste avant le clic : le clic se perdait et la liste ne s'ouvrait pas | Charger au focus ou au clic seulement, mémoriser la demande d'ouverture ; tester chaque chemin (clavier, souris, lien partagé) |
 | 04/12 | `new Date()` appelé pendant le rendu, signalé par oxlint (fonction impure) | Date du jour lue une fois hors composant et passée en prop |
+| 04/12 | Un compte neuf voyait « 0 achats, dont 0 encore couverts » ; vu en testant l'inscription | Tester chaque page avec un coffre vide et avec un seul achat (accords) |
+| 04/12 | La connexion naviguait vers la page de retour pendant que la route redirigeait vers le coffre : deux navigations en concurrence | Une seule source de redirection : la page de connexion redirige elle-même une fois la session ouverte |
