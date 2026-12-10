@@ -79,7 +79,7 @@ src/
 - `sitemap.xml` et `robots.txt` générés au build.
 
 ## Audits
-Lighthouse 100 sur les quatre catégories ; EcoIndex A (84 sur le coffre, 90 sur une fiche). Base UI chargé à la demande et lignes allégées : −20 % de poids sur le coffre. Détail, RGAA et données structurées : [`docs/AUDITS.md`](docs/AUDITS.md).
+Lighthouse 100 sur les quatre catégories, sur chaque page mesurée ; EcoIndex A partout (landing 92, connexion 95, coffre 84, fiche 90). Base UI chargé à la demande et lignes allégées : −20 % de poids sur le coffre. Détail, RGAA et données structurées : [`docs/AUDITS.md`](docs/AUDITS.md).
 
 ## Design
 Direction « le Registre » : palette et polices de la direction « Ligne de couverture » de [l'atelier de direction artistique](docs/design/atelier.html), liste sobre, Rosette de Garantix sur le détail. Palette cyanotype, polices auto-hébergées (Bricolage Grotesque, Atkinson Hyperlegible, Chivo Mono). Détail des tokens et contrastes : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
