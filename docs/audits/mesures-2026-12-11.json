@@ -1,0 +1,107 @@
+{
+  "outil": "lighthouse-plugin-ecoindex 7.4.2 (Lighthouse 13.4.1)",
+  "date": "2026-12-11",
+  "version": "318aace",
+  "mesures": [
+    {
+      "url": "https://biggestmathematician.github.io/garantix-front/",
+      "mesure": "en ligne, sans session (collect)",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "lcpMs": 441
+      },
+      "ecoindex": {
+        "score": 92,
+        "note": "A",
+        "elementsDom": 63,
+        "requetes": 7,
+        "poidsKo": 202,
+        "gesG": "1.16",
+        "eauCl": "1.75"
+      }
+    },
+    {
+      "url": "https://biggestmathematician.github.io/garantix-front/connexion",
+      "mesure": "en ligne, sans session (collect)",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "lcpMs": 218
+      },
+      "ecoindex": {
+        "score": 95,
+        "note": "A",
+        "elementsDom": 56,
+        "requetes": 1,
+        "poidsKo": 2,
+        "gesG": "1.10",
+        "eauCl": "1.65"
+      }
+    },
+    {
+      "url": "https://biggestmathematician.github.io/garantix-front/inscription",
+      "mesure": "en ligne, sans session (collect)",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "lcpMs": 218
+      },
+      "ecoindex": {
+        "score": 95,
+        "note": "A",
+        "elementsDom": 57,
+        "requetes": 1,
+        "poidsKo": 2,
+        "gesG": "1.10",
+        "eauCl": "1.65"
+      }
+    },
+    {
+      "url": "http://localhost:4174/garantix-front/coffre",
+      "mesure": "local, vite preview, session de démo (docs/audits/mesurer-connecte.mjs)",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "lcpMs": 472
+      },
+      "ecoindex": {
+        "score": 84,
+        "note": "A",
+        "elementsDom": 279,
+        "requetes": 6,
+        "poidsKo": 180,
+        "gesG": "1.32",
+        "eauCl": "1.97"
+      }
+    },
+    {
+      "url": "http://localhost:4174/garantix-front/achats/pixel-9",
+      "mesure": "local, vite preview, session de démo (docs/audits/mesurer-connecte.mjs)",
+      "lighthouse": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "lcpMs": 504
+      },
+      "ecoindex": {
+        "score": 90,
+        "note": "A",
+        "elementsDom": 96,
+        "requetes": 7,
+        "poidsKo": 202,
+        "gesG": "1.20",
+        "eauCl": "1.80"
+      }
+    }
+  ]
+}
