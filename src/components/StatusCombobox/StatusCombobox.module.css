@@ -1,9 +1,13 @@
-/* Le champ garde le style de Field ; on lui réserve la place des deux boutons à droite. */
+/* Le champ garde le style de Field ; on lui réserve la place des boutons affichés à droite. */
 .champ {
   position: relative;
 }
 
 .champ input {
+  padding-inline-end: var(--target-min);
+}
+
+.champ:has(.boutons > :nth-child(2)) input {
   padding-inline-end: calc(var(--target-min) * 2);
 }
 
