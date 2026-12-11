@@ -3,20 +3,31 @@
   gap: var(--space-3);
 }
 
+/* Empilés sur mobile, recherche puis statut et tri côte à côte, puis une seule ligne : aucun libellé coupé. */
 .champs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   align-items: end;
   gap: var(--space-4);
 }
 
-.champs > * {
-  flex: 1 1 10rem;
-  min-width: 0;
+@media (width >= 40rem) {
+  .champs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recherche {
+    grid-column: 1 / -1;
+  }
 }
 
-.champs > .recherche {
-  flex: 2 1 16rem;
+@media (width >= 64rem) {
+  .champs {
+    grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 2fr));
+  }
+
+  .recherche {
+    grid-column: auto;
+  }
 }
 
 .pied {
